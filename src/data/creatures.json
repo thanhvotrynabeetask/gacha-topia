@@ -1,0 +1,5396 @@
+[
+  {
+    "id": "kim_be",
+    "name": "Thiết Giáp Bé",
+    "rarity": "C",
+    "element": "kim",
+    "cost": 2,
+    "frameSize": 64,
+    "spriteSheet": "/sprites/kim_be.png",
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 2,
+        "fps": 4
+      },
+      "attack": {
+        "row": 0,
+        "frames": 2,
+        "fps": 8
+      },
+      "hit": {
+        "row": 0,
+        "frames": 2,
+        "fps": 6
+      }
+    },
+    "evolutions": [
+      {
+        "stage": 1,
+        "name": "Thiết Giáp Bé",
+        "hp": 115,
+        "atk": 24,
+        "spd": 10,
+        "shardsRequired": 0
+      },
+      {
+        "stage": 2,
+        "name": "Thiết Giáp Chiến",
+        "hp": 165,
+        "atk": 35,
+        "spd": 12,
+        "shardsRequired": 2
+      },
+      {
+        "stage": 3,
+        "name": "Bá Vương Thép",
+        "hp": 230,
+        "atk": 49,
+        "spd": 15,
+        "shardsRequired": 3
+      }
+    ],
+    "skill": {
+      "name": "Húc Khiên Bạc",
+      "manaCost": 6,
+      "type": "damage",
+      "multiplier": 2.1,
+      "desc": "Gây sát thương hệ Kim bằng 210% ATK lên mục tiêu."
+    },
+    "lore": "Chiến thú tân thủ phủ lớp giáp sắt nhẹ, trung thành tuyệt đối với chủ nhân.",
+    "active": true,
+    "visualType": "spritesheet"
+  },
+  {
+    "id": "moc_mam",
+    "name": "Mầm Gai Nhỏ",
+    "rarity": "C",
+    "element": "moc",
+    "cost": 2,
+    "frameSize": 64,
+    "spriteSheet": "/sprites/moc_mam.png",
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 2,
+        "fps": 4
+      },
+      "attack": {
+        "row": 0,
+        "frames": 2,
+        "fps": 8
+      },
+      "hit": {
+        "row": 0,
+        "frames": 2,
+        "fps": 6
+      }
+    },
+    "evolutions": [
+      {
+        "stage": 1,
+        "name": "Mầm Gai Nhỏ",
+        "hp": 110,
+        "atk": 23,
+        "spd": 12,
+        "shardsRequired": 0
+      },
+      {
+        "stage": 2,
+        "name": "Dây Gai Rừng",
+        "hp": 155,
+        "atk": 34,
+        "spd": 14,
+        "shardsRequired": 2
+      },
+      {
+        "stage": 3,
+        "name": "Mộc Linh Cổ",
+        "hp": 220,
+        "atk": 47,
+        "spd": 17,
+        "shardsRequired": 3
+      }
+    ],
+    "skill": {
+      "name": "Hồi Sinh Lá Non",
+      "manaCost": 6,
+      "type": "heal",
+      "multiplier": 1.6,
+      "desc": "Hồi máu toàn đội bằng 160% ATK và gây nhẹ sát thương hệ Mộc."
+    },
+    "lore": "Nảy mầm từ rừng cổ thụ, có khả năng tỏa hương chữa lành vết thương.",
+    "active": true,
+    "visualType": "spritesheet"
+  },
+  {
+    "id": "thuy_bong",
+    "name": "Giọt Sương Xanh",
+    "rarity": "C",
+    "element": "thuy",
+    "cost": 2,
+    "frameSize": 64,
+    "spriteSheet": "/sprites/thuy_bong.png",
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 2,
+        "fps": 4
+      },
+      "attack": {
+        "row": 0,
+        "frames": 2,
+        "fps": 8
+      },
+      "hit": {
+        "row": 0,
+        "frames": 2,
+        "fps": 6
+      }
+    },
+    "evolutions": [
+      {
+        "stage": 1,
+        "name": "Giọt Sương Xanh",
+        "hp": 105,
+        "atk": 25,
+        "spd": 13,
+        "shardsRequired": 0
+      },
+      {
+        "stage": 2,
+        "name": "Thủy Tinh Cầu",
+        "hp": 150,
+        "atk": 37,
+        "spd": 15,
+        "shardsRequired": 2
+      },
+      {
+        "stage": 3,
+        "name": "Lam Triều Tinh",
+        "hp": 210,
+        "atk": 52,
+        "spd": 18,
+        "shardsRequired": 3
+      }
+    ],
+    "skill": {
+      "name": "Bong Bóng Áp Suất",
+      "manaCost": 6,
+      "type": "damage",
+      "multiplier": 2.15,
+      "desc": "Bắn chùm bóng nước gây 215% ATK sát thương hệ Thủy."
+    },
+    "lore": "Sinh linh nước tinh nghịch thích nhún nhảy mỗi khi nghe tiếng mưa.",
+    "active": true,
+    "visualType": "spritesheet"
+  },
+  {
+    "id": "tho_soi",
+    "name": "Cục Sỏi Lì",
+    "rarity": "C",
+    "element": "tho",
+    "cost": 2,
+    "frameSize": 64,
+    "spriteSheet": "/sprites/tho_soi.png",
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 2,
+        "fps": 4
+      },
+      "attack": {
+        "row": 0,
+        "frames": 2,
+        "fps": 8
+      },
+      "hit": {
+        "row": 0,
+        "frames": 2,
+        "fps": 6
+      }
+    },
+    "evolutions": [
+      {
+        "stage": 1,
+        "name": "Cục Sỏi Lì",
+        "hp": 130,
+        "atk": 21,
+        "spd": 8,
+        "shardsRequired": 0
+      },
+      {
+        "stage": 2,
+        "name": "Đá Tảng Cứng",
+        "hp": 185,
+        "atk": 31,
+        "spd": 10,
+        "shardsRequired": 2
+      },
+      {
+        "stage": 3,
+        "name": "Nham Khối Giáp",
+        "hp": 255,
+        "atk": 44,
+        "spd": 12,
+        "shardsRequired": 3
+      }
+    ],
+    "skill": {
+      "name": "Lá Chắn Địa Nham",
+      "manaCost": 7,
+      "type": "shield_heal",
+      "multiplier": 1.8,
+      "desc": "Cường hóa phòng thủ, hồi 140% ATK máu và đập đất 120% ATK."
+    },
+    "lore": "Trông nhỏ bé nhưng nặng trịch, cực kỳ lì đòn trước các đợt tấn công liên hoàn.",
+    "active": true,
+    "visualType": "spritesheet"
+  },
+  {
+    "id": "hoa_ti",
+    "name": "Tia Lửa Con",
+    "rarity": "B",
+    "element": "hoa",
+    "cost": 3,
+    "frameSize": 64,
+    "spriteSheet": "/sprites/hoa_ti.png",
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 2,
+        "fps": 4
+      },
+      "attack": {
+        "row": 0,
+        "frames": 2,
+        "fps": 8
+      },
+      "hit": {
+        "row": 0,
+        "frames": 2,
+        "fps": 6
+      }
+    },
+    "evolutions": [
+      {
+        "stage": 1,
+        "name": "Tia Lửa Con",
+        "hp": 128,
+        "atk": 33,
+        "spd": 15,
+        "shardsRequired": 0
+      },
+      {
+        "stage": 2,
+        "name": "Hỏa Hồ Tốc",
+        "hp": 182,
+        "atk": 47,
+        "spd": 18,
+        "shardsRequired": 2
+      },
+      {
+        "stage": 3,
+        "name": "Viêm Lang Vương",
+        "hp": 250,
+        "atk": 66,
+        "spd": 22,
+        "shardsRequired": 3
+      }
+    ],
+    "skill": {
+      "name": "Vuốt Lửa Chớp",
+      "manaCost": 7,
+      "type": "damage",
+      "multiplier": 2.45,
+      "desc": "Lao tới cào rực lửa gây 245% ATK sát thương hệ Hỏa."
+    },
+    "lore": "Đốm lửa sống động luôn chạy quanh, để lại tàn tro đỏ rực phía sau.",
+    "active": true,
+    "visualType": "spritesheet"
+  },
+  {
+    "id": "kim_ung",
+    "name": "Ưng Thép Bạc",
+    "rarity": "B",
+    "element": "kim",
+    "cost": 3,
+    "frameSize": 64,
+    "spriteSheet": "/sprites/kim_ung.png",
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 2,
+        "fps": 4
+      },
+      "attack": {
+        "row": 0,
+        "frames": 2,
+        "fps": 8
+      },
+      "hit": {
+        "row": 0,
+        "frames": 2,
+        "fps": 6
+      }
+    },
+    "evolutions": [
+      {
+        "stage": 1,
+        "name": "Ưng Thép Bạc",
+        "hp": 122,
+        "atk": 35,
+        "spd": 18,
+        "shardsRequired": 0
+      },
+      {
+        "stage": 2,
+        "name": "Diều Hâu Kiếm",
+        "hp": 175,
+        "atk": 50,
+        "spd": 21,
+        "shardsRequired": 2
+      },
+      {
+        "stage": 3,
+        "name": "Thiên Ưng Lưỡi",
+        "hp": 240,
+        "atk": 70,
+        "spd": 25,
+        "shardsRequired": 3
+      }
+    ],
+    "skill": {
+      "name": "Mưa Lông Thép",
+      "manaCost": 7,
+      "type": "aoe_burst",
+      "multiplier": 2.55,
+      "desc": "Phóng hàng loạt lông thép gây 255% ATK sát thương hệ Kim."
+    },
+    "lore": "Đôi cánh sắc như dao lam, thống trị tầng mây bằng tốc độ xé gió.",
+    "active": true,
+    "visualType": "spritesheet"
+  },
+  {
+    "id": "moc_ho",
+    "name": "Hồ Ly Rừng",
+    "rarity": "B",
+    "element": "moc",
+    "cost": 3,
+    "frameSize": 64,
+    "spriteSheet": "/sprites/moc_ho.png",
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 2,
+        "fps": 4
+      },
+      "attack": {
+        "row": 0,
+        "frames": 2,
+        "fps": 8
+      },
+      "hit": {
+        "row": 0,
+        "frames": 2,
+        "fps": 6
+      }
+    },
+    "evolutions": [
+      {
+        "stage": 1,
+        "name": "Hồ Ly Rừng",
+        "hp": 135,
+        "atk": 31,
+        "spd": 16,
+        "shardsRequired": 0
+      },
+      {
+        "stage": 2,
+        "name": "Thanh Hồ Mộc",
+        "hp": 192,
+        "atk": 45,
+        "spd": 19,
+        "shardsRequired": 2
+      },
+      {
+        "stage": 3,
+        "name": "Cửu Vĩ Thảo",
+        "hp": 265,
+        "atk": 63,
+        "spd": 23,
+        "shardsRequired": 3
+      }
+    ],
+    "skill": {
+      "name": "Vũ Điệu Rừng Xanh",
+      "manaCost": 7,
+      "type": "heal",
+      "multiplier": 1.95,
+      "desc": "Hồi 195% ATK máu cho cả đội và rút sinh lực đối thủ 130% ATK."
+    },
+    "lore": "Linh thú tinh ranh giữ bí mật của những tán lá phát sáng ban đêm.",
+    "active": true,
+    "visualType": "spritesheet"
+  },
+  {
+    "id": "tho_giap",
+    "name": "Tê Giác Đá",
+    "rarity": "B",
+    "element": "tho",
+    "cost": 3,
+    "frameSize": 64,
+    "spriteSheet": "/sprites/tho_giap.png",
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 2,
+        "fps": 4
+      },
+      "attack": {
+        "row": 0,
+        "frames": 2,
+        "fps": 8
+      },
+      "hit": {
+        "row": 0,
+        "frames": 2,
+        "fps": 6
+      }
+    },
+    "evolutions": [
+      {
+        "stage": 1,
+        "name": "Tê Giác Đá",
+        "hp": 165,
+        "atk": 29,
+        "spd": 11,
+        "shardsRequired": 0
+      },
+      {
+        "stage": 2,
+        "name": "Sừng Thạch Giáp",
+        "hp": 235,
+        "atk": 42,
+        "spd": 13,
+        "shardsRequired": 2
+      },
+      {
+        "stage": 3,
+        "name": "Địa Chấn Vương",
+        "hp": 325,
+        "atk": 58,
+        "spd": 16,
+        "shardsRequired": 3
+      }
+    ],
+    "skill": {
+      "name": "Động Đất Xung Kích",
+      "manaCost": 8,
+      "type": "shield_heal",
+      "multiplier": 2.3,
+      "desc": "Dậm chân rung chuyển gây 230% ATK và hồi 150% ATK máu toàn đội."
+    },
+    "lore": "Một cú húc của Tê Giác Đá đủ làm nứt cả tường thành cổ.",
+    "active": true,
+    "visualType": "spritesheet"
+  },
+  {
+    "id": "thuy_long",
+    "name": "Giao Long Băng",
+    "rarity": "A",
+    "element": "thuy",
+    "cost": 4,
+    "frameSize": 64,
+    "spriteSheet": "/sprites/thuy_long.png",
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 2,
+        "fps": 4
+      },
+      "attack": {
+        "row": 0,
+        "frames": 2,
+        "fps": 8
+      },
+      "hit": {
+        "row": 0,
+        "frames": 2,
+        "fps": 6
+      }
+    },
+    "evolutions": [
+      {
+        "stage": 1,
+        "name": "Giao Long Băng",
+        "hp": 170,
+        "atk": 43,
+        "spd": 20,
+        "shardsRequired": 0
+      },
+      {
+        "stage": 2,
+        "name": "Băng Long Vương",
+        "hp": 240,
+        "atk": 61,
+        "spd": 24,
+        "shardsRequired": 2
+      },
+      {
+        "stage": 3,
+        "name": "Hải Thần Long",
+        "hp": 335,
+        "atk": 85,
+        "spd": 28,
+        "shardsRequired": 3
+      }
+    ],
+    "skill": {
+      "name": "Hàn Triều Cuồng Nộ",
+      "manaCost": 8,
+      "type": "aoe_burst",
+      "multiplier": 3,
+      "desc": "Triệu hồi sóng băng cuồn cuộn gây 300% ATK sát thương hệ Thủy."
+    },
+    "lore": "Rồng nước ẩn mình dưới vực băng sâu, thức giấc mỗi khi mặt trăng tròn.",
+    "active": true,
+    "visualType": "spritesheet"
+  },
+  {
+    "id": "hoa_phung",
+    "name": "Xích Hỏa Điểu",
+    "rarity": "A",
+    "element": "hoa",
+    "cost": 4,
+    "frameSize": 64,
+    "spriteSheet": "/sprites/hoa_phung.png",
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 2,
+        "fps": 4
+      },
+      "attack": {
+        "row": 0,
+        "frames": 2,
+        "fps": 8
+      },
+      "hit": {
+        "row": 0,
+        "frames": 2,
+        "fps": 6
+      }
+    },
+    "evolutions": [
+      {
+        "stage": 1,
+        "name": "Xích Hỏa Điểu",
+        "hp": 162,
+        "atk": 46,
+        "spd": 22,
+        "shardsRequired": 0
+      },
+      {
+        "stage": 2,
+        "name": "Phượng Hoàng Lửa",
+        "hp": 230,
+        "atk": 65,
+        "spd": 26,
+        "shardsRequired": 2
+      },
+      {
+        "stage": 3,
+        "name": "Chu Tước Thiên",
+        "hp": 320,
+        "atk": 91,
+        "spd": 30,
+        "shardsRequired": 3
+      }
+    ],
+    "skill": {
+      "name": "Thiên Hỏa Vũ Khúc",
+      "manaCost": 8,
+      "type": "aoe_burst",
+      "multiplier": 3.1,
+      "desc": "Thả bão lửa từ trời cao gây 310% ATK sát thương hệ Hỏa."
+    },
+    "lore": "Đôi cánh nhuộm hoàng hôn cháy bỏng, tái sinh rực rỡ từ tro tàn.",
+    "active": true,
+    "visualType": "spritesheet"
+  },
+  {
+    "id": "kim_ky_lan",
+    "name": "Hoàng Kim Lân",
+    "rarity": "S",
+    "element": "kim",
+    "cost": 6,
+    "frameSize": 64,
+    "spriteSheet": "/sprites/kim_ky_lan.png",
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 2,
+        "fps": 4
+      },
+      "attack": {
+        "row": 0,
+        "frames": 2,
+        "fps": 8
+      },
+      "hit": {
+        "row": 0,
+        "frames": 2,
+        "fps": 6
+      }
+    },
+    "evolutions": [
+      {
+        "stage": 1,
+        "name": "Hoàng Kim Lân",
+        "hp": 215,
+        "atk": 56,
+        "spd": 25,
+        "shardsRequired": 0
+      },
+      {
+        "stage": 2,
+        "name": "Thánh Kim Lân",
+        "hp": 305,
+        "atk": 80,
+        "spd": 29,
+        "shardsRequired": 2
+      },
+      {
+        "stage": 3,
+        "name": "Chí Tôn Kỳ Lân",
+        "hp": 420,
+        "atk": 112,
+        "spd": 34,
+        "shardsRequired": 3
+      }
+    ],
+    "skill": {
+      "name": "Kim Quang Trảm Thế",
+      "manaCost": 9,
+      "type": "aoe_burst",
+      "multiplier": 3.7,
+      "desc": "Giáng chém ánh kim thần thánh gây 370% ATK sát thương hệ Kim."
+    },
+    "lore": "Huyền thoại cổ đại chỉ xuất hiện trước người mang tinh thần bất khuất.",
+    "active": true,
+    "visualType": "spritesheet"
+  },
+  {
+    "id": "hoa_de",
+    "name": "Hỏa Đế Vương",
+    "rarity": "S",
+    "element": "hoa",
+    "cost": 6,
+    "frameSize": 64,
+    "spriteSheet": "/sprites/hoa_de.png",
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 2,
+        "fps": 4
+      },
+      "attack": {
+        "row": 0,
+        "frames": 2,
+        "fps": 8
+      },
+      "hit": {
+        "row": 0,
+        "frames": 2,
+        "fps": 6
+      }
+    },
+    "evolutions": [
+      {
+        "stage": 1,
+        "name": "Hỏa Đế Vương",
+        "hp": 205,
+        "atk": 60,
+        "spd": 26,
+        "shardsRequired": 0
+      },
+      {
+        "stage": 2,
+        "name": "Viêm Đế Tối Thượng",
+        "hp": 290,
+        "atk": 86,
+        "spd": 30,
+        "shardsRequired": 2
+      },
+      {
+        "stage": 3,
+        "name": "Thái Dương Đế",
+        "hp": 405,
+        "atk": 120,
+        "spd": 35,
+        "shardsRequired": 3
+      }
+    ],
+    "skill": {
+      "name": "Siêu Tân Tinh Diệt",
+      "manaCost": 9,
+      "type": "aoe_burst",
+      "multiplier": 3.85,
+      "desc": "Kích nổ lõi mặt trời gây 385% ATK sát thương hệ Hỏa cực đại."
+    },
+    "lore": "Bá chủ ngọn lửa vĩnh cửu, nhịp thở làm sôi cả đại dương.",
+    "active": true,
+    "visualType": "spritesheet"
+  },
+  {
+    "id": "kim_de",
+    "name": "Thánh Kiếm Đế",
+    "rarity": "S",
+    "element": "kim",
+    "active": true,
+    "visualType": "spritesheet",
+    "cost": 6,
+    "frameSize": 64,
+    "spriteSheet": "/sprites/kim_de.png",
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 2,
+        "fps": 4
+      },
+      "attack": {
+        "row": 0,
+        "frames": 2,
+        "fps": 8
+      },
+      "hit": {
+        "row": 0,
+        "frames": 2,
+        "fps": 6
+      }
+    },
+    "evolutions": [
+      {
+        "stage": 1,
+        "name": "Thánh Kiếm Đế",
+        "hp": 212,
+        "atk": 59,
+        "spd": 23,
+        "shardsRequired": 0
+      },
+      {
+        "stage": 2,
+        "name": "Thiên Kiếm Thần",
+        "hp": 301,
+        "atk": 85,
+        "spd": 26,
+        "shardsRequired": 2
+      },
+      {
+        "stage": 3,
+        "name": "Vô Thượng Kiếm Tôn",
+        "hp": 420,
+        "atk": 119,
+        "spd": 30,
+        "shardsRequired": 3
+      }
+    ],
+    "skill": {
+      "name": "Kim Quang Trụ",
+      "manaCost": 9,
+      "type": "aoe_burst",
+      "multiplier": 3.85,
+      "desc": "Phóng tuyệt chiêu Kim Quang Trụ gây 385% ATK hệ KIM."
+    },
+    "lore": "Hóa thân của thanh kiếm cổ xẻ đôi tầng mây để bảo vệ lục địa."
+  },
+  {
+    "id": "kim_long_vuong",
+    "name": "Bạch Kim Thần Long",
+    "rarity": "S",
+    "element": "kim",
+    "active": true,
+    "visualType": "spritesheet",
+    "cost": 6,
+    "frameSize": 64,
+    "spriteSheet": "/sprites/kim_long_vuong.png",
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 2,
+        "fps": 4
+      },
+      "attack": {
+        "row": 0,
+        "frames": 2,
+        "fps": 8
+      },
+      "hit": {
+        "row": 0,
+        "frames": 2,
+        "fps": 6
+      }
+    },
+    "evolutions": [
+      {
+        "stage": 1,
+        "name": "Bạch Kim Thần Long",
+        "hp": 220,
+        "atk": 58,
+        "spd": 22,
+        "shardsRequired": 0
+      },
+      {
+        "stage": 2,
+        "name": "Thánh Long Tề Thiên",
+        "hp": 312,
+        "atk": 84,
+        "spd": 25,
+        "shardsRequired": 2
+      },
+      {
+        "stage": 3,
+        "name": "Vĩnh Hằng Kim Long",
+        "hp": 436,
+        "atk": 117,
+        "spd": 29,
+        "shardsRequired": 3
+      }
+    ],
+    "skill": {
+      "name": "Thiên Lôi Phạt",
+      "manaCost": 9,
+      "type": "aoe_burst",
+      "multiplier": 3.85,
+      "desc": "Phóng tuyệt chiêu Thiên Lôi Phạt gây 385% ATK hệ KIM."
+    },
+    "lore": "Rồng cổ đại có vảy rèn từ ánh sao và quặng trời."
+  },
+  {
+    "id": "moc_than",
+    "name": "Cổ Thụ Thần Vương",
+    "rarity": "S",
+    "element": "moc",
+    "active": true,
+    "visualType": "spritesheet",
+    "cost": 6,
+    "frameSize": 64,
+    "spriteSheet": "/sprites/moc_than.png",
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 2,
+        "fps": 4
+      },
+      "attack": {
+        "row": 0,
+        "frames": 2,
+        "fps": 8
+      },
+      "hit": {
+        "row": 0,
+        "frames": 2,
+        "fps": 6
+      }
+    },
+    "evolutions": [
+      {
+        "stage": 1,
+        "name": "Cổ Thụ Thần Vương",
+        "hp": 221,
+        "atk": 55,
+        "spd": 28,
+        "shardsRequired": 0
+      },
+      {
+        "stage": 2,
+        "name": "Lâm Giới Đại Đế",
+        "hp": 314,
+        "atk": 79,
+        "spd": 31,
+        "shardsRequired": 2
+      },
+      {
+        "stage": 3,
+        "name": "Sinh Mệnh Chí Tôn",
+        "hp": 438,
+        "atk": 111,
+        "spd": 35,
+        "shardsRequired": 3
+      }
+    ],
+    "skill": {
+      "name": "Bão Bào Tử",
+      "manaCost": 9,
+      "type": "aoe_burst",
+      "multiplier": 3.85,
+      "desc": "Phóng tuyệt chiêu Bão Bào Tử gây 385% ATK hệ MOC."
+    },
+    "lore": "Cây thần nghìn năm hóa hình, nuôi dưỡng mọi sinh linh rừng xanh."
+  },
+  {
+    "id": "moc_phung",
+    "name": "Thanh Phượng Rừng Thiêng",
+    "rarity": "S",
+    "element": "moc",
+    "active": true,
+    "visualType": "spritesheet",
+    "cost": 6,
+    "frameSize": 64,
+    "spriteSheet": "/sprites/moc_phung.png",
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 2,
+        "fps": 4
+      },
+      "attack": {
+        "row": 0,
+        "frames": 2,
+        "fps": 8
+      },
+      "hit": {
+        "row": 0,
+        "frames": 2,
+        "fps": 6
+      }
+    },
+    "evolutions": [
+      {
+        "stage": 1,
+        "name": "Thanh Phượng Rừng Thiêng",
+        "hp": 218,
+        "atk": 58,
+        "spd": 22,
+        "shardsRequired": 0
+      },
+      {
+        "stage": 2,
+        "name": "Bích Vũ Tiên Điểu",
+        "hp": 310,
+        "atk": 84,
+        "spd": 25,
+        "shardsRequired": 2
+      },
+      {
+        "stage": 3,
+        "name": "Thiên Mộc Phượng Hoàng",
+        "hp": 432,
+        "atk": 117,
+        "spd": 29,
+        "shardsRequired": 3
+      }
+    ],
+    "skill": {
+      "name": "Bão Bào Tử",
+      "manaCost": 9,
+      "type": "aoe_burst",
+      "multiplier": 3.85,
+      "desc": "Phóng tuyệt chiêu Bão Bào Tử gây 385% ATK hệ MOC."
+    },
+    "lore": "Phượng hoàng mang hạt giống vĩnh cửu đi qua những vùng đất cằn cỗi."
+  },
+  {
+    "id": "thuy_de",
+    "name": "Hải Hoàng Poseidon",
+    "rarity": "S",
+    "element": "thuy",
+    "active": true,
+    "visualType": "spritesheet",
+    "cost": 6,
+    "frameSize": 64,
+    "spriteSheet": "/sprites/thuy_de.png",
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 2,
+        "fps": 4
+      },
+      "attack": {
+        "row": 0,
+        "frames": 2,
+        "fps": 8
+      },
+      "hit": {
+        "row": 0,
+        "frames": 2,
+        "fps": 6
+      }
+    },
+    "evolutions": [
+      {
+        "stage": 1,
+        "name": "Hải Hoàng Poseidon",
+        "hp": 219,
+        "atk": 61,
+        "spd": 25,
+        "shardsRequired": 0
+      },
+      {
+        "stage": 2,
+        "name": "Thương Hải Đại Đế",
+        "hp": 311,
+        "atk": 88,
+        "spd": 28,
+        "shardsRequired": 2
+      },
+      {
+        "stage": 3,
+        "name": "Vô Tận Triều Vương",
+        "hp": 434,
+        "atk": 123,
+        "spd": 32,
+        "shardsRequired": 3
+      }
+    ],
+    "skill": {
+      "name": "Bão Băng Vĩnh Cửu",
+      "manaCost": 9,
+      "type": "aoe_burst",
+      "multiplier": 3.85,
+      "desc": "Phóng tuyệt chiêu Bão Băng Vĩnh Cửu gây 385% ATK hệ THUY."
+    },
+    "lore": "Người thống trị dòng hải lưu, ra lệnh cho cả sóng thần lẫn băng giá."
+  },
+  {
+    "id": "thuy_ky_lan",
+    "name": "Huyền Thủy Kỳ Lân",
+    "rarity": "S",
+    "element": "thuy",
+    "active": true,
+    "visualType": "spritesheet",
+    "cost": 6,
+    "frameSize": 64,
+    "spriteSheet": "/sprites/thuy_ky_lan.png",
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 2,
+        "fps": 4
+      },
+      "attack": {
+        "row": 0,
+        "frames": 2,
+        "fps": 8
+      },
+      "hit": {
+        "row": 0,
+        "frames": 2,
+        "fps": 6
+      }
+    },
+    "evolutions": [
+      {
+        "stage": 1,
+        "name": "Huyền Thủy Kỳ Lân",
+        "hp": 217,
+        "atk": 60,
+        "spd": 27,
+        "shardsRequired": 0
+      },
+      {
+        "stage": 2,
+        "name": "Băng Triều Thần Lân",
+        "hp": 308,
+        "atk": 86,
+        "spd": 30,
+        "shardsRequired": 2
+      },
+      {
+        "stage": 3,
+        "name": "Lam Hải Chí Tôn",
+        "hp": 430,
+        "atk": 121,
+        "spd": 34,
+        "shardsRequired": 3
+      }
+    ],
+    "skill": {
+      "name": "Sóng Thần Cuộn",
+      "manaCost": 9,
+      "type": "aoe_burst",
+      "multiplier": 3.85,
+      "desc": "Phóng tuyệt chiêu Sóng Thần Cuộn gây 385% ATK hệ THUY."
+    },
+    "lore": "Kỳ lân bước trên mặt biển đóng băng, nơi đi qua kết tinh thành pha lê."
+  },
+  {
+    "id": "hoa_long_chua",
+    "name": "Xích Long Mặt Trời",
+    "rarity": "S",
+    "element": "hoa",
+    "active": true,
+    "visualType": "spritesheet",
+    "cost": 6,
+    "frameSize": 64,
+    "spriteSheet": "/sprites/hoa_long_chua.png",
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 2,
+        "fps": 4
+      },
+      "attack": {
+        "row": 0,
+        "frames": 2,
+        "fps": 8
+      },
+      "hit": {
+        "row": 0,
+        "frames": 2,
+        "fps": 6
+      }
+    },
+    "evolutions": [
+      {
+        "stage": 1,
+        "name": "Xích Long Mặt Trời",
+        "hp": 210,
+        "atk": 62,
+        "spd": 28,
+        "shardsRequired": 0
+      },
+      {
+        "stage": 2,
+        "name": "Thái Dương Viêm Long",
+        "hp": 298,
+        "atk": 89,
+        "spd": 31,
+        "shardsRequired": 2
+      },
+      {
+        "stage": 3,
+        "name": "Hồng Liên Long Đế",
+        "hp": 416,
+        "atk": 125,
+        "spd": 35,
+        "shardsRequired": 3
+      }
+    ],
+    "skill": {
+      "name": "Đại Bộc Phá",
+      "manaCost": 9,
+      "type": "aoe_burst",
+      "multiplier": 3.85,
+      "desc": "Phóng tuyệt chiêu Đại Bộc Phá gây 385% ATK hệ HOA."
+    },
+    "lore": "Con rồng mang trái tim ngôi sao, bay qua đâu bầu trời rực đỏ tới đó."
+  },
+  {
+    "id": "hoa_ky_lan",
+    "name": "Viêm Hoàng Kỳ Lân",
+    "rarity": "S",
+    "element": "hoa",
+    "active": true,
+    "visualType": "spritesheet",
+    "cost": 6,
+    "frameSize": 64,
+    "spriteSheet": "/sprites/hoa_ky_lan.png",
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 2,
+        "fps": 4
+      },
+      "attack": {
+        "row": 0,
+        "frames": 2,
+        "fps": 8
+      },
+      "hit": {
+        "row": 0,
+        "frames": 2,
+        "fps": 6
+      }
+    },
+    "evolutions": [
+      {
+        "stage": 1,
+        "name": "Viêm Hoàng Kỳ Lân",
+        "hp": 218,
+        "atk": 54,
+        "spd": 24,
+        "shardsRequired": 0
+      },
+      {
+        "stage": 2,
+        "name": "Cửu Hỏa Thần Lân",
+        "hp": 310,
+        "atk": 78,
+        "spd": 27,
+        "shardsRequired": 2
+      },
+      {
+        "stage": 3,
+        "name": "Chí Hỏa Thiên Tôn",
+        "hp": 432,
+        "atk": 109,
+        "spd": 31,
+        "shardsRequired": 3
+      }
+    ],
+    "skill": {
+      "name": "Thiên Thạch Viêm",
+      "manaCost": 9,
+      "type": "aoe_burst",
+      "multiplier": 3.85,
+      "desc": "Phóng tuyệt chiêu Thiên Thạch Viêm gây 385% ATK hệ HOA."
+    },
+    "lore": "Thần thú chín đuôi lửa bảo vệ ngọn đuốc khởi nguyên."
+  },
+  {
+    "id": "tho_than",
+    "name": "Cự Nham Thái Tổ",
+    "rarity": "S",
+    "element": "tho",
+    "active": true,
+    "visualType": "spritesheet",
+    "cost": 6,
+    "frameSize": 64,
+    "spriteSheet": "/sprites/tho_than.png",
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 2,
+        "fps": 4
+      },
+      "attack": {
+        "row": 0,
+        "frames": 2,
+        "fps": 8
+      },
+      "hit": {
+        "row": 0,
+        "frames": 2,
+        "fps": 6
+      }
+    },
+    "evolutions": [
+      {
+        "stage": 1,
+        "name": "Cự Nham Thái Tổ",
+        "hp": 225,
+        "atk": 55,
+        "spd": 25,
+        "shardsRequired": 0
+      },
+      {
+        "stage": 2,
+        "name": "Sơn Hà Thần Tượng",
+        "hp": 320,
+        "atk": 79,
+        "spd": 28,
+        "shardsRequired": 2
+      },
+      {
+        "stage": 3,
+        "name": "Hoang Địa Chí Tôn",
+        "hp": 446,
+        "atk": 111,
+        "spd": 32,
+        "shardsRequired": 3
+      }
+    ],
+    "skill": {
+      "name": "Địa Chấn Tối Thượng",
+      "manaCost": 9,
+      "type": "aoe_burst",
+      "multiplier": 3.85,
+      "desc": "Phóng tuyệt chiêu Địa Chấn Tối Thượng gây 385% ATK hệ THO."
+    },
+    "lore": "Người khổng lồ bằng đá núi, chỉ một bước chân làm biến dạng cả bản đồ."
+  },
+  {
+    "id": "tho_huyen_vu",
+    "name": "Hoàng Thổ Huyền Vũ",
+    "rarity": "S",
+    "element": "tho",
+    "active": true,
+    "visualType": "spritesheet",
+    "cost": 6,
+    "frameSize": 64,
+    "spriteSheet": "/sprites/tho_huyen_vu.png",
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 2,
+        "fps": 4
+      },
+      "attack": {
+        "row": 0,
+        "frames": 2,
+        "fps": 8
+      },
+      "hit": {
+        "row": 0,
+        "frames": 2,
+        "fps": 6
+      }
+    },
+    "evolutions": [
+      {
+        "stage": 1,
+        "name": "Hoàng Thổ Huyền Vũ",
+        "hp": 224,
+        "atk": 56,
+        "spd": 26,
+        "shardsRequired": 0
+      },
+      {
+        "stage": 2,
+        "name": "Địa Linh Thần Quy",
+        "hp": 318,
+        "atk": 81,
+        "spd": 29,
+        "shardsRequired": 2
+      },
+      {
+        "stage": 3,
+        "name": "Vĩnh Cửu Quy Đế",
+        "hp": 444,
+        "atk": 113,
+        "spd": 33,
+        "shardsRequired": 3
+      }
+    ],
+    "skill": {
+      "name": "Bá Vương Nghiền Đá",
+      "manaCost": 9,
+      "type": "aoe_burst",
+      "multiplier": 3.85,
+      "desc": "Phóng tuyệt chiêu Bá Vương Nghiền Đá gây 385% ATK hệ THO."
+    },
+    "lore": "Thần rùa gánh cả ngôi đền đá cổ trên mai suốt hàng ngàn năm."
+  },
+  {
+    "id": "kim_ho",
+    "name": "Bạch Hổ Kiếm",
+    "rarity": "A",
+    "element": "kim",
+    "active": true,
+    "visualType": "spritesheet",
+    "cost": 4,
+    "frameSize": 64,
+    "spriteSheet": "/sprites/kim_ho.png",
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 2,
+        "fps": 4
+      },
+      "attack": {
+        "row": 0,
+        "frames": 2,
+        "fps": 8
+      },
+      "hit": {
+        "row": 0,
+        "frames": 2,
+        "fps": 6
+      }
+    },
+    "evolutions": [
+      {
+        "stage": 1,
+        "name": "Bạch Hổ Kiếm",
+        "hp": 180,
+        "atk": 48,
+        "spd": 22,
+        "shardsRequired": 0
+      },
+      {
+        "stage": 2,
+        "name": "Ngân Hổ Chiến",
+        "hp": 256,
+        "atk": 69,
+        "spd": 25,
+        "shardsRequired": 2
+      },
+      {
+        "stage": 3,
+        "name": "Thiên Sát Bạch Hổ",
+        "hp": 356,
+        "atk": 97,
+        "spd": 29,
+        "shardsRequired": 3
+      }
+    ],
+    "skill": {
+      "name": "Mưa Sao Bạch Kim",
+      "manaCost": 8,
+      "type": "aoe_burst",
+      "multiplier": 3.05,
+      "desc": "Phóng tuyệt chiêu Mưa Sao Bạch Kim gây 305% ATK hệ KIM."
+    },
+    "lore": "Hổ trắng với móng vuốt thép sắc như dao rèn nghìn lần."
+  },
+  {
+    "id": "kim_giap_tuong",
+    "name": "Chiến Tướng Quang Kim",
+    "rarity": "A",
+    "element": "kim",
+    "active": true,
+    "visualType": "spritesheet",
+    "cost": 4,
+    "frameSize": 64,
+    "spriteSheet": "/sprites/kim_giap_tuong.png",
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 2,
+        "fps": 4
+      },
+      "attack": {
+        "row": 0,
+        "frames": 2,
+        "fps": 8
+      },
+      "hit": {
+        "row": 0,
+        "frames": 2,
+        "fps": 6
+      }
+    },
+    "evolutions": [
+      {
+        "stage": 1,
+        "name": "Chiến Tướng Quang Kim",
+        "hp": 176,
+        "atk": 44,
+        "spd": 21,
+        "shardsRequired": 0
+      },
+      {
+        "stage": 2,
+        "name": "Hoàng Giáp Hiệp Sĩ",
+        "hp": 250,
+        "atk": 63,
+        "spd": 24,
+        "shardsRequired": 2
+      },
+      {
+        "stage": 3,
+        "name": "Thánh Quang Nguyên Soái",
+        "hp": 348,
+        "atk": 89,
+        "spd": 28,
+        "shardsRequired": 3
+      }
+    ],
+    "skill": {
+      "name": "Thiên Lôi Phạt",
+      "manaCost": 8,
+      "type": "aoe_burst",
+      "multiplier": 3.05,
+      "desc": "Phóng tuyệt chiêu Thiên Lôi Phạt gây 305% ATK hệ KIM."
+    },
+    "lore": "Hiệp sĩ bọc giáp vàng canh giữ cổng đền cổ."
+  },
+  {
+    "id": "kim_kiet",
+    "name": "Lôi Ưng Tốc Đạn",
+    "rarity": "A",
+    "element": "kim",
+    "active": true,
+    "visualType": "spritesheet",
+    "cost": 4,
+    "frameSize": 64,
+    "spriteSheet": "/sprites/kim_kiet.png",
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 2,
+        "fps": 4
+      },
+      "attack": {
+        "row": 0,
+        "frames": 2,
+        "fps": 8
+      },
+      "hit": {
+        "row": 0,
+        "frames": 2,
+        "fps": 6
+      }
+    },
+    "evolutions": [
+      {
+        "stage": 1,
+        "name": "Lôi Ưng Tốc Đạn",
+        "hp": 163,
+        "atk": 44,
+        "spd": 17,
+        "shardsRequired": 0
+      },
+      {
+        "stage": 2,
+        "name": "Điện Ưng Vô Ảnh",
+        "hp": 231,
+        "atk": 63,
+        "spd": 20,
+        "shardsRequired": 2
+      },
+      {
+        "stage": 3,
+        "name": "Bão Sét Thiên Ưng",
+        "hp": 323,
+        "atk": 89,
+        "spd": 24,
+        "shardsRequired": 3
+      }
+    ],
+    "skill": {
+      "name": "Thiên Lôi Phạt",
+      "manaCost": 8,
+      "type": "aoe_burst",
+      "multiplier": 3.05,
+      "desc": "Phóng tuyệt chiêu Thiên Lôi Phạt gây 305% ATK hệ KIM."
+    },
+    "lore": "Chú chim săn mồi mang điện tích thép, bổ nhào nhanh hơn tia chớp."
+  },
+  {
+    "id": "moc_long",
+    "name": "Mộc Long Cổ Tự",
+    "rarity": "A",
+    "element": "moc",
+    "active": true,
+    "visualType": "spritesheet",
+    "cost": 4,
+    "frameSize": 64,
+    "spriteSheet": "/sprites/moc_long.png",
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 2,
+        "fps": 4
+      },
+      "attack": {
+        "row": 0,
+        "frames": 2,
+        "fps": 8
+      },
+      "hit": {
+        "row": 0,
+        "frames": 2,
+        "fps": 6
+      }
+    },
+    "evolutions": [
+      {
+        "stage": 1,
+        "name": "Mộc Long Cổ Tự",
+        "hp": 177,
+        "atk": 48,
+        "spd": 18,
+        "shardsRequired": 0
+      },
+      {
+        "stage": 2,
+        "name": "Thanh Đằng Giao Long",
+        "hp": 251,
+        "atk": 69,
+        "spd": 21,
+        "shardsRequired": 2
+      },
+      {
+        "stage": 3,
+        "name": "Đại Ngàn Long Vương",
+        "hp": 350,
+        "atk": 97,
+        "spd": 25,
+        "shardsRequired": 3
+      }
+    ],
+    "skill": {
+      "name": "Phước Lành Đại Ngàn",
+      "manaCost": 8,
+      "type": "heal",
+      "multiplier": 3.05,
+      "desc": "Hồi máu toàn diện bằng 214% ATK và tạo hào quang bảo hộ."
+    },
+    "lore": "Rồng thân gỗ quấn đầy hoa dạ quang ngủ sâu dưới tán rừng."
+  },
+  {
+    "id": "moc_chien_binh",
+    "name": "Kỵ Sĩ Gai Xanh",
+    "rarity": "A",
+    "element": "moc",
+    "active": true,
+    "visualType": "spritesheet",
+    "cost": 4,
+    "frameSize": 64,
+    "spriteSheet": "/sprites/moc_chien_binh.png",
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 2,
+        "fps": 4
+      },
+      "attack": {
+        "row": 0,
+        "frames": 2,
+        "fps": 8
+      },
+      "hit": {
+        "row": 0,
+        "frames": 2,
+        "fps": 6
+      }
+    },
+    "evolutions": [
+      {
+        "stage": 1,
+        "name": "Kỵ Sĩ Gai Xanh",
+        "hp": 167,
+        "atk": 41,
+        "spd": 20,
+        "shardsRequired": 0
+      },
+      {
+        "stage": 2,
+        "name": "Thảo Mộc Thống Lĩnh",
+        "hp": 237,
+        "atk": 59,
+        "spd": 23,
+        "shardsRequired": 2
+      },
+      {
+        "stage": 3,
+        "name": "Vương Giả Rừng Xanh",
+        "hp": 331,
+        "atk": 83,
+        "spd": 27,
+        "shardsRequired": 3
+      }
+    ],
+    "skill": {
+      "name": "Màn Độc Cổ Thụ",
+      "manaCost": 8,
+      "type": "aoe_burst",
+      "multiplier": 3.05,
+      "desc": "Phóng tuyệt chiêu Màn Độc Cổ Thụ gây 305% ATK hệ MOC."
+    },
+    "lore": "Chiến binh mang khiên lá cổ và trường giáo gai độc."
+  },
+  {
+    "id": "moc_diep",
+    "name": "Tiên Bướm Dạ Quang",
+    "rarity": "A",
+    "element": "moc",
+    "active": true,
+    "visualType": "spritesheet",
+    "cost": 4,
+    "frameSize": 64,
+    "spriteSheet": "/sprites/moc_diep.png",
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 2,
+        "fps": 4
+      },
+      "attack": {
+        "row": 0,
+        "frames": 2,
+        "fps": 8
+      },
+      "hit": {
+        "row": 0,
+        "frames": 2,
+        "fps": 6
+      }
+    },
+    "evolutions": [
+      {
+        "stage": 1,
+        "name": "Tiên Bướm Dạ Quang",
+        "hp": 180,
+        "atk": 45,
+        "spd": 18,
+        "shardsRequired": 0
+      },
+      {
+        "stage": 2,
+        "name": "Linh Điệp Bảy Sắc",
+        "hp": 256,
+        "atk": 65,
+        "spd": 21,
+        "shardsRequired": 2
+      },
+      {
+        "stage": 3,
+        "name": "Mộng Điệp Nữ Hoàng",
+        "hp": 356,
+        "atk": 91,
+        "spd": 25,
+        "shardsRequired": 3
+      }
+    ],
+    "skill": {
+      "name": "Phước Lành Đại Ngàn",
+      "manaCost": 8,
+      "type": "heal",
+      "multiplier": 3.05,
+      "desc": "Hồi máu toàn diện bằng 214% ATK và tạo hào quang bảo hộ."
+    },
+    "lore": "Bướm khổng lồ rải phấn sáng ru ngủ kẻ thù giữa màn đêm."
+  },
+  {
+    "id": "thuy_huyen",
+    "name": "Hải Xà Bóng Đêm",
+    "rarity": "A",
+    "element": "thuy",
+    "active": true,
+    "visualType": "spritesheet",
+    "cost": 4,
+    "frameSize": 64,
+    "spriteSheet": "/sprites/thuy_huyen.png",
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 2,
+        "fps": 4
+      },
+      "attack": {
+        "row": 0,
+        "frames": 2,
+        "fps": 8
+      },
+      "hit": {
+        "row": 0,
+        "frames": 2,
+        "fps": 6
+      }
+    },
+    "evolutions": [
+      {
+        "stage": 1,
+        "name": "Hải Xà Bóng Đêm",
+        "hp": 169,
+        "atk": 47,
+        "spd": 22,
+        "shardsRequired": 0
+      },
+      {
+        "stage": 2,
+        "name": "Giao Xà U Thủy",
+        "hp": 240,
+        "atk": 68,
+        "spd": 25,
+        "shardsRequired": 2
+      },
+      {
+        "stage": 3,
+        "name": "Vực Thẳm Hải Vương",
+        "hp": 335,
+        "atk": 95,
+        "spd": 29,
+        "shardsRequired": 3
+      }
+    ],
+    "skill": {
+      "name": "Sóng Thần Cuộn",
+      "manaCost": 8,
+      "type": "aoe_burst",
+      "multiplier": 3.05,
+      "desc": "Phóng tuyệt chiêu Sóng Thần Cuộn gây 305% ATK hệ THUY."
+    },
+    "lore": "Rắn biển khổng lồ bơi giữa dòng nước lạnh áp suất cực đại."
+  },
+  {
+    "id": "thuy_bach_tuoc",
+    "name": "Bạch Tuộc Tinh Quang",
+    "rarity": "A",
+    "element": "thuy",
+    "active": true,
+    "visualType": "spritesheet",
+    "cost": 4,
+    "frameSize": 64,
+    "spriteSheet": "/sprites/thuy_bach_tuoc.png",
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 2,
+        "fps": 4
+      },
+      "attack": {
+        "row": 0,
+        "frames": 2,
+        "fps": 8
+      },
+      "hit": {
+        "row": 0,
+        "frames": 2,
+        "fps": 6
+      }
+    },
+    "evolutions": [
+      {
+        "stage": 1,
+        "name": "Bạch Tuộc Tinh Quang",
+        "hp": 177,
+        "atk": 48,
+        "spd": 21,
+        "shardsRequired": 0
+      },
+      {
+        "stage": 2,
+        "name": "Thủy Quái Tám Tay",
+        "hp": 251,
+        "atk": 69,
+        "spd": 24,
+        "shardsRequired": 2
+      },
+      {
+        "stage": 3,
+        "name": "Hải Ma Triều Tối",
+        "hp": 350,
+        "atk": 97,
+        "spd": 28,
+        "shardsRequired": 3
+      }
+    ],
+    "skill": {
+      "name": "Bão Băng Vĩnh Cửu",
+      "manaCost": 8,
+      "type": "aoe_burst",
+      "multiplier": 3.05,
+      "desc": "Phóng tuyệt chiêu Bão Băng Vĩnh Cửu gây 305% ATK hệ THUY."
+    },
+    "lore": "Sinh vật đại dương biết phun mực băng đóng cứng mọi thứ."
+  },
+  {
+    "id": "thuy_bang_hau",
+    "name": "Tuyết Lang Băng Giá",
+    "rarity": "A",
+    "element": "thuy",
+    "active": true,
+    "visualType": "spritesheet",
+    "cost": 4,
+    "frameSize": 64,
+    "spriteSheet": "/sprites/thuy_bang_hau.png",
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 2,
+        "fps": 4
+      },
+      "attack": {
+        "row": 0,
+        "frames": 2,
+        "fps": 8
+      },
+      "hit": {
+        "row": 0,
+        "frames": 2,
+        "fps": 6
+      }
+    },
+    "evolutions": [
+      {
+        "stage": 1,
+        "name": "Tuyết Lang Băng Giá",
+        "hp": 180,
+        "atk": 47,
+        "spd": 19,
+        "shardsRequired": 0
+      },
+      {
+        "stage": 2,
+        "name": "Hàn Lang Chúa Tể",
+        "hp": 256,
+        "atk": 68,
+        "spd": 22,
+        "shardsRequired": 2
+      },
+      {
+        "stage": 3,
+        "name": "Bắc Cực Lang Vương",
+        "hp": 356,
+        "atk": 95,
+        "spd": 26,
+        "shardsRequired": 3
+      }
+    ],
+    "skill": {
+      "name": "Bão Băng Vĩnh Cửu",
+      "manaCost": 8,
+      "type": "aoe_burst",
+      "multiplier": 3.05,
+      "desc": "Phóng tuyệt chiêu Bão Băng Vĩnh Cửu gây 305% ATK hệ THUY."
+    },
+    "lore": "Sói tuyết săn theo ánh cực quang với bộ lông phản xạ băng."
+  },
+  {
+    "id": "hoa_kiem_si",
+    "name": "Hỏa Kiếm Hiệp Khách",
+    "rarity": "A",
+    "element": "hoa",
+    "active": true,
+    "visualType": "spritesheet",
+    "cost": 4,
+    "frameSize": 64,
+    "spriteSheet": "/sprites/hoa_kiem_si.png",
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 2,
+        "fps": 4
+      },
+      "attack": {
+        "row": 0,
+        "frames": 2,
+        "fps": 8
+      },
+      "hit": {
+        "row": 0,
+        "frames": 2,
+        "fps": 6
+      }
+    },
+    "evolutions": [
+      {
+        "stage": 1,
+        "name": "Hỏa Kiếm Hiệp Khách",
+        "hp": 180,
+        "atk": 48,
+        "spd": 17,
+        "shardsRequired": 0
+      },
+      {
+        "stage": 2,
+        "name": "Viêm Sĩ Bộc Phá",
+        "hp": 256,
+        "atk": 69,
+        "spd": 20,
+        "shardsRequired": 2
+      },
+      {
+        "stage": 3,
+        "name": "Xích Viêm Kiếm Thánh",
+        "hp": 356,
+        "atk": 97,
+        "spd": 24,
+        "shardsRequired": 3
+      }
+    ],
+    "skill": {
+      "name": "Cột Lửa Địa Ngục",
+      "manaCost": 8,
+      "type": "aoe_burst",
+      "multiplier": 3.05,
+      "desc": "Phóng tuyệt chiêu Cột Lửa Địa Ngục gây 305% ATK hệ HOA."
+    },
+    "lore": "Kiếm khách vung thanh đao nung đỏ để lại vòng lửa sau mỗi nhát chém."
+  },
+  {
+    "id": "hoa_bo_cap",
+    "name": "Bọ Cạp Hỏa Diệm",
+    "rarity": "A",
+    "element": "hoa",
+    "active": true,
+    "visualType": "spritesheet",
+    "cost": 4,
+    "frameSize": 64,
+    "spriteSheet": "/sprites/hoa_bo_cap.png",
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 2,
+        "fps": 4
+      },
+      "attack": {
+        "row": 0,
+        "frames": 2,
+        "fps": 8
+      },
+      "hit": {
+        "row": 0,
+        "frames": 2,
+        "fps": 6
+      }
+    },
+    "evolutions": [
+      {
+        "stage": 1,
+        "name": "Bọ Cạp Hỏa Diệm",
+        "hp": 169,
+        "atk": 46,
+        "spd": 21,
+        "shardsRequired": 0
+      },
+      {
+        "stage": 2,
+        "name": "Xích Hạt Chiến Tướng",
+        "hp": 240,
+        "atk": 66,
+        "spd": 24,
+        "shardsRequired": 2
+      },
+      {
+        "stage": 3,
+        "name": "Địa Ngục Hạt Vương",
+        "hp": 335,
+        "atk": 93,
+        "spd": 28,
+        "shardsRequired": 3
+      }
+    ],
+    "skill": {
+      "name": "Thiên Thạch Viêm",
+      "manaCost": 8,
+      "type": "aoe_burst",
+      "multiplier": 3.05,
+      "desc": "Phóng tuyệt chiêu Thiên Thạch Viêm gây 305% ATK hệ HOA."
+    },
+    "lore": "Bọ cạp có đuôi chứa nọc lửa thiêu đốt cả giáp sắt."
+  },
+  {
+    "id": "hoa_te_giac",
+    "name": "Tê Giác Nham Thạch",
+    "rarity": "A",
+    "element": "hoa",
+    "active": true,
+    "visualType": "spritesheet",
+    "cost": 4,
+    "frameSize": 64,
+    "spriteSheet": "/sprites/hoa_te_giac.png",
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 2,
+        "fps": 4
+      },
+      "attack": {
+        "row": 0,
+        "frames": 2,
+        "fps": 8
+      },
+      "hit": {
+        "row": 0,
+        "frames": 2,
+        "fps": 6
+      }
+    },
+    "evolutions": [
+      {
+        "stage": 1,
+        "name": "Tê Giác Nham Thạch",
+        "hp": 178,
+        "atk": 40,
+        "spd": 17,
+        "shardsRequired": 0
+      },
+      {
+        "stage": 2,
+        "name": "Dung Nham Cự Giác",
+        "hp": 253,
+        "atk": 58,
+        "spd": 20,
+        "shardsRequired": 2
+      },
+      {
+        "stage": 3,
+        "name": "Hỏa Sơn Bá Vương",
+        "hp": 352,
+        "atk": 81,
+        "spd": 24,
+        "shardsRequired": 3
+      }
+    ],
+    "skill": {
+      "name": "Cột Lửa Địa Ngục",
+      "manaCost": 8,
+      "type": "aoe_burst",
+      "multiplier": 3.05,
+      "desc": "Phóng tuyệt chiêu Cột Lửa Địa Ngục gây 305% ATK hệ HOA."
+    },
+    "lore": "Tê giác sống giữa hồ dung nham với chiếc sừng nóng chảy."
+  },
+  {
+    "id": "tho_su_tu",
+    "name": "Sư Tử Sa Mạc",
+    "rarity": "A",
+    "element": "tho",
+    "active": true,
+    "visualType": "spritesheet",
+    "cost": 4,
+    "frameSize": 64,
+    "spriteSheet": "/sprites/tho_su_tu.png",
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 2,
+        "fps": 4
+      },
+      "attack": {
+        "row": 0,
+        "frames": 2,
+        "fps": 8
+      },
+      "hit": {
+        "row": 0,
+        "frames": 2,
+        "fps": 6
+      }
+    },
+    "evolutions": [
+      {
+        "stage": 1,
+        "name": "Sư Tử Sa Mạc",
+        "hp": 173,
+        "atk": 42,
+        "spd": 18,
+        "shardsRequired": 0
+      },
+      {
+        "stage": 2,
+        "name": "Hoàng Nham Sư Vương",
+        "hp": 246,
+        "atk": 60,
+        "spd": 21,
+        "shardsRequired": 2
+      },
+      {
+        "stage": 3,
+        "name": "Đại Mạc Chí Tôn",
+        "hp": 343,
+        "atk": 85,
+        "spd": 25,
+        "shardsRequired": 3
+      }
+    ],
+    "skill": {
+      "name": "Bá Vương Nghiền Đá",
+      "manaCost": 8,
+      "type": "aoe_burst",
+      "multiplier": 3.05,
+      "desc": "Phóng tuyệt chiêu Bá Vương Nghiền Đá gây 305% ATK hệ THO."
+    },
+    "lore": "Sư tử bờm đá gầm vang như bão cát đổ bộ."
+  },
+  {
+    "id": "tho_ma_thuat",
+    "name": "Phù Thủy Cổ Địa",
+    "rarity": "A",
+    "element": "tho",
+    "active": true,
+    "visualType": "spritesheet",
+    "cost": 4,
+    "frameSize": 64,
+    "spriteSheet": "/sprites/tho_ma_thuat.png",
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 2,
+        "fps": 4
+      },
+      "attack": {
+        "row": 0,
+        "frames": 2,
+        "fps": 8
+      },
+      "hit": {
+        "row": 0,
+        "frames": 2,
+        "fps": 6
+      }
+    },
+    "evolutions": [
+      {
+        "stage": 1,
+        "name": "Phù Thủy Cổ Địa",
+        "hp": 165,
+        "atk": 44,
+        "spd": 22,
+        "shardsRequired": 0
+      },
+      {
+        "stage": 2,
+        "name": "Thạch Sư Pháp Vương",
+        "hp": 234,
+        "atk": 63,
+        "spd": 25,
+        "shardsRequired": 2
+      },
+      {
+        "stage": 3,
+        "name": "Địa Tâm Hiền Triết",
+        "hp": 327,
+        "atk": 89,
+        "spd": 29,
+        "shardsRequired": 3
+      }
+    ],
+    "skill": {
+      "name": "Địa Chấn Tối Thượng",
+      "manaCost": 8,
+      "type": "aoe_burst",
+      "multiplier": 3.05,
+      "desc": "Phóng tuyệt chiêu Địa Chấn Tối Thượng gây 305% ATK hệ THO."
+    },
+    "lore": "Sinh linh đá biết vẽ trận pháp trọng lực nghiền nát đối thủ."
+  },
+  {
+    "id": "tho_chim_da",
+    "name": "Điểu Đá Thiên Niên",
+    "rarity": "A",
+    "element": "tho",
+    "active": true,
+    "visualType": "spritesheet",
+    "cost": 4,
+    "frameSize": 64,
+    "spriteSheet": "/sprites/tho_chim_da.png",
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 2,
+        "fps": 4
+      },
+      "attack": {
+        "row": 0,
+        "frames": 2,
+        "fps": 8
+      },
+      "hit": {
+        "row": 0,
+        "frames": 2,
+        "fps": 6
+      }
+    },
+    "evolutions": [
+      {
+        "stage": 1,
+        "name": "Điểu Đá Thiên Niên",
+        "hp": 165,
+        "atk": 48,
+        "spd": 20,
+        "shardsRequired": 0
+      },
+      {
+        "stage": 2,
+        "name": "Cự Điểu Hộ Sơn",
+        "hp": 234,
+        "atk": 69,
+        "spd": 23,
+        "shardsRequired": 2
+      },
+      {
+        "stage": 3,
+        "name": "Bão Cát Thần Điểu",
+        "hp": 327,
+        "atk": 97,
+        "spd": 27,
+        "shardsRequired": 3
+      }
+    ],
+    "skill": {
+      "name": "Thiên Nham Gai",
+      "manaCost": 8,
+      "type": "aoe_burst",
+      "multiplier": 3.05,
+      "desc": "Phóng tuyệt chiêu Thiên Nham Gai gây 305% ATK hệ THO."
+    },
+    "lore": "Chim khổng lồ ghép từ các mảnh đá bay lơ lửng nhờ từ trường đất."
+  },
+  {
+    "id": "kim_kiem_nho",
+    "name": "Kiếm Sĩ Chì",
+    "rarity": "B",
+    "element": "kim",
+    "active": true,
+    "visualType": "spritesheet",
+    "cost": 3,
+    "frameSize": 64,
+    "spriteSheet": "/sprites/kim_kiem_nho.png",
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 2,
+        "fps": 4
+      },
+      "attack": {
+        "row": 0,
+        "frames": 2,
+        "fps": 8
+      },
+      "hit": {
+        "row": 0,
+        "frames": 2,
+        "fps": 6
+      }
+    },
+    "evolutions": [
+      {
+        "stage": 1,
+        "name": "Kiếm Sĩ Chì",
+        "hp": 142,
+        "atk": 29,
+        "spd": 14,
+        "shardsRequired": 0
+      },
+      {
+        "stage": 2,
+        "name": "Thiết Kiếm Khách",
+        "hp": 202,
+        "atk": 42,
+        "spd": 17,
+        "shardsRequired": 2
+      },
+      {
+        "stage": 3,
+        "name": "Bạch Kiếm Tinh Anh",
+        "hp": 281,
+        "atk": 59,
+        "spd": 21,
+        "shardsRequired": 3
+      }
+    ],
+    "skill": {
+      "name": "Thiên Lôi Phạt",
+      "manaCost": 7,
+      "type": "aoe_burst",
+      "multiplier": 2.5,
+      "desc": "Phóng tuyệt chiêu Thiên Lôi Phạt gây 250% ATK hệ KIM."
+    },
+    "lore": "Chú hiệp sĩ nhỏ cầm thanh kiếm gỉ tự đánh bóng mỗi sáng."
+  },
+  {
+    "id": "kim_nhen",
+    "name": "Nhện Thép Bạc",
+    "rarity": "B",
+    "element": "kim",
+    "active": true,
+    "visualType": "spritesheet",
+    "cost": 3,
+    "frameSize": 64,
+    "spriteSheet": "/sprites/kim_nhen.png",
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 2,
+        "fps": 4
+      },
+      "attack": {
+        "row": 0,
+        "frames": 2,
+        "fps": 8
+      },
+      "hit": {
+        "row": 0,
+        "frames": 2,
+        "fps": 6
+      }
+    },
+    "evolutions": [
+      {
+        "stage": 1,
+        "name": "Nhện Thép Bạc",
+        "hp": 138,
+        "atk": 36,
+        "spd": 16,
+        "shardsRequired": 0
+      },
+      {
+        "stage": 2,
+        "name": "Cơ Khí Tri Chu",
+        "hp": 196,
+        "atk": 52,
+        "spd": 19,
+        "shardsRequired": 2
+      },
+      {
+        "stage": 3,
+        "name": "Kim Tơ Nhện Chúa",
+        "hp": 273,
+        "atk": 73,
+        "spd": 23,
+        "shardsRequired": 3
+      }
+    ],
+    "skill": {
+      "name": "Mưa Sao Bạch Kim",
+      "manaCost": 7,
+      "type": "aoe_burst",
+      "multiplier": 2.5,
+      "desc": "Phóng tuyệt chiêu Mưa Sao Bạch Kim gây 250% ATK hệ KIM."
+    },
+    "lore": "Nhện đan mạng bằng sợi thép mỏng cực bền."
+  },
+  {
+    "id": "kim_slime",
+    "name": "Slime Thủy Ngân",
+    "rarity": "B",
+    "element": "kim",
+    "active": true,
+    "visualType": "spritesheet",
+    "cost": 3,
+    "frameSize": 64,
+    "spriteSheet": "/sprites/kim_slime.png",
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 2,
+        "fps": 4
+      },
+      "attack": {
+        "row": 0,
+        "frames": 2,
+        "fps": 8
+      },
+      "hit": {
+        "row": 0,
+        "frames": 2,
+        "fps": 6
+      }
+    },
+    "evolutions": [
+      {
+        "stage": 1,
+        "name": "Slime Thủy Ngân",
+        "hp": 130,
+        "atk": 33,
+        "spd": 18,
+        "shardsRequired": 0
+      },
+      {
+        "stage": 2,
+        "name": "Kim Lỏng Tinh",
+        "hp": 185,
+        "atk": 48,
+        "spd": 21,
+        "shardsRequired": 2
+      },
+      {
+        "stage": 3,
+        "name": "Ngân Cầu Vương",
+        "hp": 257,
+        "atk": 67,
+        "spd": 25,
+        "shardsRequired": 3
+      }
+    ],
+    "skill": {
+      "name": "Kim Quang Trụ",
+      "manaCost": 7,
+      "type": "aoe_burst",
+      "multiplier": 2.5,
+      "desc": "Phóng tuyệt chiêu Kim Quang Trụ gây 250% ATK hệ KIM."
+    },
+    "lore": "Slime kim loại sáng bóng có thể trượt xuyên khe giáp."
+  },
+  {
+    "id": "kim_bo_hung",
+    "name": "Bọ Hung Đồng Thau",
+    "rarity": "B",
+    "element": "kim",
+    "active": true,
+    "visualType": "spritesheet",
+    "cost": 3,
+    "frameSize": 64,
+    "spriteSheet": "/sprites/kim_bo_hung.png",
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 2,
+        "fps": 4
+      },
+      "attack": {
+        "row": 0,
+        "frames": 2,
+        "fps": 8
+      },
+      "hit": {
+        "row": 0,
+        "frames": 2,
+        "fps": 6
+      }
+    },
+    "evolutions": [
+      {
+        "stage": 1,
+        "name": "Bọ Hung Đồng Thau",
+        "hp": 147,
+        "atk": 28,
+        "spd": 18,
+        "shardsRequired": 0
+      },
+      {
+        "stage": 2,
+        "name": "Giáp Đồng Xung Kích",
+        "hp": 209,
+        "atk": 40,
+        "spd": 21,
+        "shardsRequired": 2
+      },
+      {
+        "stage": 3,
+        "name": "Đại Giáp Hoàng Kim",
+        "hp": 291,
+        "atk": 57,
+        "spd": 25,
+        "shardsRequired": 3
+      }
+    ],
+    "skill": {
+      "name": "Kim Quang Trụ",
+      "manaCost": 7,
+      "type": "aoe_burst",
+      "multiplier": 2.5,
+      "desc": "Phóng tuyệt chiêu Kim Quang Trụ gây 250% ATK hệ KIM."
+    },
+    "lore": "Bọ giáp bóng loáng chuyên húc đổ chướng ngại."
+  },
+  {
+    "id": "moc_sau",
+    "name": "Sâu Gai Bích",
+    "rarity": "B",
+    "element": "moc",
+    "active": true,
+    "visualType": "spritesheet",
+    "cost": 3,
+    "frameSize": 64,
+    "spriteSheet": "/sprites/moc_sau.png",
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 2,
+        "fps": 4
+      },
+      "attack": {
+        "row": 0,
+        "frames": 2,
+        "fps": 8
+      },
+      "hit": {
+        "row": 0,
+        "frames": 2,
+        "fps": 6
+      }
+    },
+    "evolutions": [
+      {
+        "stage": 1,
+        "name": "Sâu Gai Bích",
+        "hp": 140,
+        "atk": 32,
+        "spd": 17,
+        "shardsRequired": 0
+      },
+      {
+        "stage": 2,
+        "name": "Bướm Lục Tinh",
+        "hp": 199,
+        "atk": 46,
+        "spd": 20,
+        "shardsRequired": 2
+      },
+      {
+        "stage": 3,
+        "name": "Thanh Diệp Tiên",
+        "hp": 277,
+        "atk": 65,
+        "spd": 24,
+        "shardsRequired": 3
+      }
+    ],
+    "skill": {
+      "name": "Bão Bào Tử",
+      "manaCost": 7,
+      "type": "aoe_burst",
+      "multiplier": 2.5,
+      "desc": "Phóng tuyệt chiêu Bão Bào Tử gây 250% ATK hệ MOC."
+    },
+    "lore": "Chú sâu xanh mang chùm gai mềm để tự vệ trước chim."
+  },
+  {
+    "id": "moc_ong",
+    "name": "Ong Rừng Mật Vàng",
+    "rarity": "B",
+    "element": "moc",
+    "active": true,
+    "visualType": "spritesheet",
+    "cost": 3,
+    "frameSize": 64,
+    "spriteSheet": "/sprites/moc_ong.png",
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 2,
+        "fps": 4
+      },
+      "attack": {
+        "row": 0,
+        "frames": 2,
+        "fps": 8
+      },
+      "hit": {
+        "row": 0,
+        "frames": 2,
+        "fps": 6
+      }
+    },
+    "evolutions": [
+      {
+        "stage": 1,
+        "name": "Ong Rừng Mật Vàng",
+        "hp": 135,
+        "atk": 34,
+        "spd": 15,
+        "shardsRequired": 0
+      },
+      {
+        "stage": 2,
+        "name": "Chiến Ong Kim Châm",
+        "hp": 192,
+        "atk": 49,
+        "spd": 18,
+        "shardsRequired": 2
+      },
+      {
+        "stage": 3,
+        "name": "Ong Chúa Rừng Xanh",
+        "hp": 267,
+        "atk": 69,
+        "spd": 22,
+        "shardsRequired": 3
+      }
+    ],
+    "skill": {
+      "name": "Bão Bào Tử",
+      "manaCost": 7,
+      "type": "aoe_burst",
+      "multiplier": 2.5,
+      "desc": "Phóng tuyệt chiêu Bão Bào Tử gây 250% ATK hệ MOC."
+    },
+    "lore": "Ong rừng bảo vệ tổ bằng những cú phóng kim nhanh thoăn thoắt."
+  },
+  {
+    "id": "moc_rua",
+    "name": "Rùa Rêu Lục",
+    "rarity": "B",
+    "element": "moc",
+    "active": true,
+    "visualType": "spritesheet",
+    "cost": 3,
+    "frameSize": 64,
+    "spriteSheet": "/sprites/moc_rua.png",
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 2,
+        "fps": 4
+      },
+      "attack": {
+        "row": 0,
+        "frames": 2,
+        "fps": 8
+      },
+      "hit": {
+        "row": 0,
+        "frames": 2,
+        "fps": 6
+      }
+    },
+    "evolutions": [
+      {
+        "stage": 1,
+        "name": "Rùa Rêu Lục",
+        "hp": 148,
+        "atk": 31,
+        "spd": 14,
+        "shardsRequired": 0
+      },
+      {
+        "stage": 2,
+        "name": "Thảo Giáp Quy",
+        "hp": 210,
+        "atk": 45,
+        "spd": 17,
+        "shardsRequired": 2
+      },
+      {
+        "stage": 3,
+        "name": "Cổ Mộc Đại Quy",
+        "hp": 293,
+        "atk": 63,
+        "spd": 21,
+        "shardsRequired": 3
+      }
+    ],
+    "skill": {
+      "name": "Bão Bào Tử",
+      "manaCost": 7,
+      "type": "aoe_burst",
+      "multiplier": 2.5,
+      "desc": "Phóng tuyệt chiêu Bão Bào Tử gây 250% ATK hệ MOC."
+    },
+    "lore": "Rùa mang thảm rêu tươi trên lưng, bơi cực êm."
+  },
+  {
+    "id": "moc_ran",
+    "name": "Rắn Cỏ Xanh",
+    "rarity": "B",
+    "element": "moc",
+    "active": true,
+    "visualType": "spritesheet",
+    "cost": 3,
+    "frameSize": 64,
+    "spriteSheet": "/sprites/moc_ran.png",
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 2,
+        "fps": 4
+      },
+      "attack": {
+        "row": 0,
+        "frames": 2,
+        "fps": 8
+      },
+      "hit": {
+        "row": 0,
+        "frames": 2,
+        "fps": 6
+      }
+    },
+    "evolutions": [
+      {
+        "stage": 1,
+        "name": "Rắn Cỏ Xanh",
+        "hp": 140,
+        "atk": 34,
+        "spd": 15,
+        "shardsRequired": 0
+      },
+      {
+        "stage": 2,
+        "name": "Thanh Xà Rừng Sâu",
+        "hp": 199,
+        "atk": 49,
+        "spd": 18,
+        "shardsRequired": 2
+      },
+      {
+        "stage": 3,
+        "name": "Lục Mộc Mãnh Xà",
+        "hp": 277,
+        "atk": 69,
+        "spd": 22,
+        "shardsRequired": 3
+      }
+    ],
+    "skill": {
+      "name": "Phước Lành Đại Ngàn",
+      "manaCost": 7,
+      "type": "heal",
+      "multiplier": 2.5,
+      "desc": "Hồi máu toàn diện bằng 175% ATK và tạo hào quang bảo hộ."
+    },
+    "lore": "Rắn xanh hòa lẫn hoàn hảo vào lá tre non."
+  },
+  {
+    "id": "thuy_cua",
+    "name": "Cua Càng Băng",
+    "rarity": "B",
+    "element": "thuy",
+    "active": true,
+    "visualType": "spritesheet",
+    "cost": 3,
+    "frameSize": 64,
+    "spriteSheet": "/sprites/thuy_cua.png",
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 2,
+        "fps": 4
+      },
+      "attack": {
+        "row": 0,
+        "frames": 2,
+        "fps": 8
+      },
+      "hit": {
+        "row": 0,
+        "frames": 2,
+        "fps": 6
+      }
+    },
+    "evolutions": [
+      {
+        "stage": 1,
+        "name": "Cua Càng Băng",
+        "hp": 128,
+        "atk": 28,
+        "spd": 12,
+        "shardsRequired": 0
+      },
+      {
+        "stage": 2,
+        "name": "Giáp Cua Thủy Triều",
+        "hp": 182,
+        "atk": 40,
+        "spd": 15,
+        "shardsRequired": 2
+      },
+      {
+        "stage": 3,
+        "name": "Cự Giải Băng Vương",
+        "hp": 253,
+        "atk": 57,
+        "spd": 19,
+        "shardsRequired": 3
+      }
+    ],
+    "skill": {
+      "name": "Hải Trụ Phun Trào",
+      "manaCost": 7,
+      "type": "aoe_burst",
+      "multiplier": 2.5,
+      "desc": "Phóng tuyệt chiêu Hải Trụ Phun Trào gây 250% ATK hệ THUY."
+    },
+    "lore": "Cua xanh sở hữu chiếc càng kẹp vỡ cả vỏ sò cứng."
+  },
+  {
+    "id": "thuy_ech",
+    "name": "Ếch Sương Lam",
+    "rarity": "B",
+    "element": "thuy",
+    "active": true,
+    "visualType": "spritesheet",
+    "cost": 3,
+    "frameSize": 64,
+    "spriteSheet": "/sprites/thuy_ech.png",
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 2,
+        "fps": 4
+      },
+      "attack": {
+        "row": 0,
+        "frames": 2,
+        "fps": 8
+      },
+      "hit": {
+        "row": 0,
+        "frames": 2,
+        "fps": 6
+      }
+    },
+    "evolutions": [
+      {
+        "stage": 1,
+        "name": "Ếch Sương Lam",
+        "hp": 140,
+        "atk": 29,
+        "spd": 13,
+        "shardsRequired": 0
+      },
+      {
+        "stage": 2,
+        "name": "Hàn Oa Nhảy Cao",
+        "hp": 199,
+        "atk": 42,
+        "spd": 16,
+        "shardsRequired": 2
+      },
+      {
+        "stage": 3,
+        "name": "Lam Triều Oa Vương",
+        "hp": 277,
+        "atk": 59,
+        "spd": 20,
+        "shardsRequired": 3
+      }
+    ],
+    "skill": {
+      "name": "Bão Băng Vĩnh Cửu",
+      "manaCost": 7,
+      "type": "aoe_burst",
+      "multiplier": 2.5,
+      "desc": "Phóng tuyệt chiêu Bão Băng Vĩnh Cửu gây 250% ATK hệ THUY."
+    },
+    "lore": "Ếch xanh biết phóng lưỡi nước kéo đối thủ lại gần."
+  },
+  {
+    "id": "thuy_chim_canh_cut",
+    "name": "Chim Cánh Cụt Băng",
+    "rarity": "B",
+    "element": "thuy",
+    "active": true,
+    "visualType": "spritesheet",
+    "cost": 3,
+    "frameSize": 64,
+    "spriteSheet": "/sprites/thuy_chim_canh_cut.png",
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 2,
+        "fps": 4
+      },
+      "attack": {
+        "row": 0,
+        "frames": 2,
+        "fps": 8
+      },
+      "hit": {
+        "row": 0,
+        "frames": 2,
+        "fps": 6
+      }
+    },
+    "evolutions": [
+      {
+        "stage": 1,
+        "name": "Chim Cánh Cụt Băng",
+        "hp": 129,
+        "atk": 32,
+        "spd": 17,
+        "shardsRequired": 0
+      },
+      {
+        "stage": 2,
+        "name": "Hải Băng Hiệp Sĩ",
+        "hp": 183,
+        "atk": 46,
+        "spd": 20,
+        "shardsRequired": 2
+      },
+      {
+        "stage": 3,
+        "name": "Đế Vương Tuyết Trắng",
+        "hp": 255,
+        "atk": 65,
+        "spd": 24,
+        "shardsRequired": 3
+      }
+    ],
+    "skill": {
+      "name": "Bão Băng Vĩnh Cửu",
+      "manaCost": 7,
+      "type": "aoe_burst",
+      "multiplier": 2.5,
+      "desc": "Phóng tuyệt chiêu Bão Băng Vĩnh Cửu gây 250% ATK hệ THUY."
+    },
+    "lore": "Trượt trên băng nhanh hơn cả ngựa chạy trên đồng."
+  },
+  {
+    "id": "thuy_ca_map",
+    "name": "Cá Mập Sóng Nhỏ",
+    "rarity": "B",
+    "element": "thuy",
+    "active": true,
+    "visualType": "spritesheet",
+    "cost": 3,
+    "frameSize": 64,
+    "spriteSheet": "/sprites/thuy_ca_map.png",
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 2,
+        "fps": 4
+      },
+      "attack": {
+        "row": 0,
+        "frames": 2,
+        "fps": 8
+      },
+      "hit": {
+        "row": 0,
+        "frames": 2,
+        "fps": 6
+      }
+    },
+    "evolutions": [
+      {
+        "stage": 1,
+        "name": "Cá Mập Sóng Nhỏ",
+        "hp": 131,
+        "atk": 30,
+        "spd": 16,
+        "shardsRequired": 0
+      },
+      {
+        "stage": 2,
+        "name": "Lam Ngư Chiến Binh",
+        "hp": 186,
+        "atk": 43,
+        "spd": 19,
+        "shardsRequired": 2
+      },
+      {
+        "stage": 3,
+        "name": "Cuồng Sa Ngư Vương",
+        "hp": 259,
+        "atk": 61,
+        "spd": 23,
+        "shardsRequired": 3
+      }
+    ],
+    "skill": {
+      "name": "Bão Băng Vĩnh Cửu",
+      "manaCost": 7,
+      "type": "aoe_burst",
+      "multiplier": 2.5,
+      "desc": "Phóng tuyệt chiêu Bão Băng Vĩnh Cửu gây 250% ATK hệ THUY."
+    },
+    "lore": "Cá mập con tinh nghịch thích lao xuyên các vòng sóng."
+  },
+  {
+    "id": "hoa_doi",
+    "name": "Dơi Than Hồng",
+    "rarity": "B",
+    "element": "hoa",
+    "active": true,
+    "visualType": "spritesheet",
+    "cost": 3,
+    "frameSize": 64,
+    "spriteSheet": "/sprites/hoa_doi.png",
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 2,
+        "fps": 4
+      },
+      "attack": {
+        "row": 0,
+        "frames": 2,
+        "fps": 8
+      },
+      "hit": {
+        "row": 0,
+        "frames": 2,
+        "fps": 6
+      }
+    },
+    "evolutions": [
+      {
+        "stage": 1,
+        "name": "Dơi Than Hồng",
+        "hp": 144,
+        "atk": 34,
+        "spd": 17,
+        "shardsRequired": 0
+      },
+      {
+        "stage": 2,
+        "name": "Hỏa Dực Ma Dơi",
+        "hp": 204,
+        "atk": 49,
+        "spd": 20,
+        "shardsRequired": 2
+      },
+      {
+        "stage": 3,
+        "name": "Dạ Viêm Vương Dơi",
+        "hp": 285,
+        "atk": 69,
+        "spd": 24,
+        "shardsRequired": 3
+      }
+    ],
+    "skill": {
+      "name": "Thiên Thạch Viêm",
+      "manaCost": 7,
+      "type": "aoe_burst",
+      "multiplier": 2.5,
+      "desc": "Phóng tuyệt chiêu Thiên Thạch Viêm gây 250% ATK hệ HOA."
+    },
+    "lore": "Dơi vỗ cánh thả bụi than ấm áp giữa đêm lạnh."
+  },
+  {
+    "id": "hoa_ky_nhong",
+    "name": "Kỳ Nhông Lửa",
+    "rarity": "B",
+    "element": "hoa",
+    "active": true,
+    "visualType": "spritesheet",
+    "cost": 3,
+    "frameSize": 64,
+    "spriteSheet": "/sprites/hoa_ky_nhong.png",
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 2,
+        "fps": 4
+      },
+      "attack": {
+        "row": 0,
+        "frames": 2,
+        "fps": 8
+      },
+      "hit": {
+        "row": 0,
+        "frames": 2,
+        "fps": 6
+      }
+    },
+    "evolutions": [
+      {
+        "stage": 1,
+        "name": "Kỳ Nhông Lửa",
+        "hp": 144,
+        "atk": 29,
+        "spd": 18,
+        "shardsRequired": 0
+      },
+      {
+        "stage": 2,
+        "name": "Hỏa Tích Thạch",
+        "hp": 204,
+        "atk": 42,
+        "spd": 21,
+        "shardsRequired": 2
+      },
+      {
+        "stage": 3,
+        "name": "Dung Nham Kỳ Nhông",
+        "hp": 285,
+        "atk": 59,
+        "spd": 25,
+        "shardsRequired": 3
+      }
+    ],
+    "skill": {
+      "name": "Đại Bộc Phá",
+      "manaCost": 7,
+      "type": "aoe_burst",
+      "multiplier": 2.5,
+      "desc": "Phóng tuyệt chiêu Đại Bộc Phá gây 250% ATK hệ HOA."
+    },
+    "lore": "Kỳ nhông tích nhiệt mặt trời trên sống lưng đỏ."
+  },
+  {
+    "id": "hoa_slime",
+    "name": "Slime Dung Nham",
+    "rarity": "B",
+    "element": "hoa",
+    "active": true,
+    "visualType": "spritesheet",
+    "cost": 3,
+    "frameSize": 64,
+    "spriteSheet": "/sprites/hoa_slime.png",
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 2,
+        "fps": 4
+      },
+      "attack": {
+        "row": 0,
+        "frames": 2,
+        "fps": 8
+      },
+      "hit": {
+        "row": 0,
+        "frames": 2,
+        "fps": 6
+      }
+    },
+    "evolutions": [
+      {
+        "stage": 1,
+        "name": "Slime Dung Nham",
+        "hp": 134,
+        "atk": 32,
+        "spd": 14,
+        "shardsRequired": 0
+      },
+      {
+        "stage": 2,
+        "name": "Nhiệt Cầu Tinh",
+        "hp": 190,
+        "atk": 46,
+        "spd": 17,
+        "shardsRequired": 2
+      },
+      {
+        "stage": 3,
+        "name": "Hỏa Hồn Ma Vương",
+        "hp": 265,
+        "atk": 65,
+        "spd": 21,
+        "shardsRequired": 3
+      }
+    ],
+    "skill": {
+      "name": "Đại Bộc Phá",
+      "manaCost": 7,
+      "type": "aoe_burst",
+      "multiplier": 2.5,
+      "desc": "Phóng tuyệt chiêu Đại Bộc Phá gây 250% ATK hệ HOA."
+    },
+    "lore": "Slime ấm như chiếc lò sưởi di động vào mùa đông."
+  },
+  {
+    "id": "hoa_khi",
+    "name": "Khỉ Lửa Tinh Nghịch",
+    "rarity": "B",
+    "element": "hoa",
+    "active": true,
+    "visualType": "spritesheet",
+    "cost": 3,
+    "frameSize": 64,
+    "spriteSheet": "/sprites/hoa_khi.png",
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 2,
+        "fps": 4
+      },
+      "attack": {
+        "row": 0,
+        "frames": 2,
+        "fps": 8
+      },
+      "hit": {
+        "row": 0,
+        "frames": 2,
+        "fps": 6
+      }
+    },
+    "evolutions": [
+      {
+        "stage": 1,
+        "name": "Khỉ Lửa Tinh Nghịch",
+        "hp": 143,
+        "atk": 32,
+        "spd": 12,
+        "shardsRequired": 0
+      },
+      {
+        "stage": 2,
+        "name": "Viêm Hầu Võ Sĩ",
+        "hp": 203,
+        "atk": 46,
+        "spd": 15,
+        "shardsRequired": 2
+      },
+      {
+        "stage": 3,
+        "name": "Tề Thiên Hỏa Hầu",
+        "hp": 283,
+        "atk": 65,
+        "spd": 19,
+        "shardsRequired": 3
+      }
+    ],
+    "skill": {
+      "name": "Thiên Thạch Viêm",
+      "manaCost": 7,
+      "type": "aoe_burst",
+      "multiplier": 2.5,
+      "desc": "Phóng tuyệt chiêu Thiên Thạch Viêm gây 250% ATK hệ HOA."
+    },
+    "lore": "Chú khỉ đuôi lửa thích nhảy múa trên cành cây khô."
+  },
+  {
+    "id": "tho_oc_sen",
+    "name": "Ốc Sên Đá Cuội",
+    "rarity": "B",
+    "element": "tho",
+    "active": true,
+    "visualType": "spritesheet",
+    "cost": 3,
+    "frameSize": 64,
+    "spriteSheet": "/sprites/tho_oc_sen.png",
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 2,
+        "fps": 4
+      },
+      "attack": {
+        "row": 0,
+        "frames": 2,
+        "fps": 8
+      },
+      "hit": {
+        "row": 0,
+        "frames": 2,
+        "fps": 6
+      }
+    },
+    "evolutions": [
+      {
+        "stage": 1,
+        "name": "Ốc Sên Đá Cuội",
+        "hp": 138,
+        "atk": 35,
+        "spd": 12,
+        "shardsRequired": 0
+      },
+      {
+        "stage": 2,
+        "name": "Thạch Oa Giáp",
+        "hp": 196,
+        "atk": 50,
+        "spd": 15,
+        "shardsRequired": 2
+      },
+      {
+        "stage": 3,
+        "name": "Nham Giáp Ốc Vương",
+        "hp": 273,
+        "atk": 71,
+        "spd": 19,
+        "shardsRequired": 3
+      }
+    ],
+    "skill": {
+      "name": "Địa Chấn Tối Thượng",
+      "manaCost": 7,
+      "type": "aoe_burst",
+      "multiplier": 2.5,
+      "desc": "Phóng tuyệt chiêu Địa Chấn Tối Thượng gây 250% ATK hệ THO."
+    },
+    "lore": "Ốc sên mang vỏ đá vôi cực cứng bảo vệ thân mềm."
+  },
+  {
+    "id": "tho_chuot",
+    "name": "Chuột Chũi Đào Hầm",
+    "rarity": "B",
+    "element": "tho",
+    "active": true,
+    "visualType": "spritesheet",
+    "cost": 3,
+    "frameSize": 64,
+    "spriteSheet": "/sprites/tho_chuot.png",
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 2,
+        "fps": 4
+      },
+      "attack": {
+        "row": 0,
+        "frames": 2,
+        "fps": 8
+      },
+      "hit": {
+        "row": 0,
+        "frames": 2,
+        "fps": 6
+      }
+    },
+    "evolutions": [
+      {
+        "stage": 1,
+        "name": "Chuột Chũi Đào Hầm",
+        "hp": 137,
+        "atk": 28,
+        "spd": 16,
+        "shardsRequired": 0
+      },
+      {
+        "stage": 2,
+        "name": "Địa Thử Khai Phá",
+        "hp": 195,
+        "atk": 40,
+        "spd": 19,
+        "shardsRequired": 2
+      },
+      {
+        "stage": 3,
+        "name": "Đại Địa Thử Vương",
+        "hp": 271,
+        "atk": 57,
+        "spd": 23,
+        "shardsRequired": 3
+      }
+    ],
+    "skill": {
+      "name": "Thiên Nham Gai",
+      "manaCost": 7,
+      "type": "aoe_burst",
+      "multiplier": 2.5,
+      "desc": "Phóng tuyệt chiêu Thiên Nham Gai gây 250% ATK hệ THO."
+    },
+    "lore": "Đào được cả đường hầm dài trong vài giây nhờ móng đá."
+  },
+  {
+    "id": "tho_cu",
+    "name": "Cú Đá Cổ Thụ",
+    "rarity": "B",
+    "element": "tho",
+    "active": true,
+    "visualType": "spritesheet",
+    "cost": 3,
+    "frameSize": 64,
+    "spriteSheet": "/sprites/tho_cu.png",
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 2,
+        "fps": 4
+      },
+      "attack": {
+        "row": 0,
+        "frames": 2,
+        "fps": 8
+      },
+      "hit": {
+        "row": 0,
+        "frames": 2,
+        "fps": 6
+      }
+    },
+    "evolutions": [
+      {
+        "stage": 1,
+        "name": "Cú Đá Cổ Thụ",
+        "hp": 135,
+        "atk": 31,
+        "spd": 15,
+        "shardsRequired": 0
+      },
+      {
+        "stage": 2,
+        "name": "Huyền Điểu Nham",
+        "hp": 192,
+        "atk": 45,
+        "spd": 18,
+        "shardsRequired": 2
+      },
+      {
+        "stage": 3,
+        "name": "Thạch Điểu Tri Thức",
+        "hp": 267,
+        "atk": 63,
+        "spd": 22,
+        "shardsRequired": 3
+      }
+    ],
+    "skill": {
+      "name": "Địa Chấn Tối Thượng",
+      "manaCost": 7,
+      "type": "aoe_burst",
+      "multiplier": 2.5,
+      "desc": "Phóng tuyệt chiêu Địa Chấn Tối Thượng gây 250% ATK hệ THO."
+    },
+    "lore": "Con cú màu đất ngồi bất động như tượng điêu khắc."
+  },
+  {
+    "id": "tho_ca_sau",
+    "name": "Cá Sấu Bùn Đá",
+    "rarity": "B",
+    "element": "tho",
+    "active": true,
+    "visualType": "spritesheet",
+    "cost": 3,
+    "frameSize": 64,
+    "spriteSheet": "/sprites/tho_ca_sau.png",
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 2,
+        "fps": 4
+      },
+      "attack": {
+        "row": 0,
+        "frames": 2,
+        "fps": 8
+      },
+      "hit": {
+        "row": 0,
+        "frames": 2,
+        "fps": 6
+      }
+    },
+    "evolutions": [
+      {
+        "stage": 1,
+        "name": "Cá Sấu Bùn Đá",
+        "hp": 137,
+        "atk": 29,
+        "spd": 13,
+        "shardsRequired": 0
+      },
+      {
+        "stage": 2,
+        "name": "Nham Ngạc Săn Mồi",
+        "hp": 195,
+        "atk": 42,
+        "spd": 16,
+        "shardsRequired": 2
+      },
+      {
+        "stage": 3,
+        "name": "Hoang Đầm Cự Ngạc",
+        "hp": 271,
+        "atk": 59,
+        "spd": 20,
+        "shardsRequired": 3
+      }
+    ],
+    "skill": {
+      "name": "Bá Vương Nghiền Đá",
+      "manaCost": 7,
+      "type": "aoe_burst",
+      "multiplier": 2.5,
+      "desc": "Phóng tuyệt chiêu Bá Vương Nghiền Đá gây 250% ATK hệ THO."
+    },
+    "lore": "Nằm im dưới bùn giống hệt một dải đá ngầm."
+  },
+  {
+    "id": "kim_oc_vit",
+    "name": "Ốc Vít Tí Hon",
+    "rarity": "C",
+    "element": "kim",
+    "active": true,
+    "visualType": "spritesheet",
+    "cost": 2,
+    "frameSize": 64,
+    "spriteSheet": "/sprites/kim_oc_vit.png",
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 2,
+        "fps": 4
+      },
+      "attack": {
+        "row": 0,
+        "frames": 2,
+        "fps": 8
+      },
+      "hit": {
+        "row": 0,
+        "frames": 2,
+        "fps": 6
+      }
+    },
+    "evolutions": [
+      {
+        "stage": 1,
+        "name": "Ốc Vít Tí Hon",
+        "hp": 104,
+        "atk": 27,
+        "spd": 10,
+        "shardsRequired": 0
+      },
+      {
+        "stage": 2,
+        "name": "Đinh Thép Nhanh",
+        "hp": 148,
+        "atk": 39,
+        "spd": 13,
+        "shardsRequired": 2
+      },
+      {
+        "stage": 3,
+        "name": "Bu Lông Đại Ca",
+        "hp": 206,
+        "atk": 55,
+        "spd": 17,
+        "shardsRequired": 3
+      }
+    ],
+    "skill": {
+      "name": "Thiên Lôi Phạt",
+      "manaCost": 7,
+      "type": "aoe_burst",
+      "multiplier": 2.2,
+      "desc": "Phóng tuyệt chiêu Thiên Lôi Phạt gây 220% ATK hệ KIM."
+    },
+    "lore": "Sinh vật kim loại nhỏ xíu hay lăn tròn khắp sàn nhà."
+  },
+  {
+    "id": "kim_chot",
+    "name": "Chốt Giáp Nhỏ",
+    "rarity": "C",
+    "element": "kim",
+    "active": true,
+    "visualType": "spritesheet",
+    "cost": 2,
+    "frameSize": 64,
+    "spriteSheet": "/sprites/kim_chot.png",
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 2,
+        "fps": 4
+      },
+      "attack": {
+        "row": 0,
+        "frames": 2,
+        "fps": 8
+      },
+      "hit": {
+        "row": 0,
+        "frames": 2,
+        "fps": 6
+      }
+    },
+    "evolutions": [
+      {
+        "stage": 1,
+        "name": "Chốt Giáp Nhỏ",
+        "hp": 104,
+        "atk": 27,
+        "spd": 11,
+        "shardsRequired": 0
+      },
+      {
+        "stage": 2,
+        "name": "Đội Trưởng Thép",
+        "hp": 148,
+        "atk": 39,
+        "spd": 14,
+        "shardsRequired": 2
+      },
+      {
+        "stage": 3,
+        "name": "Thủ Vệ Bạc",
+        "hp": 206,
+        "atk": 55,
+        "spd": 18,
+        "shardsRequired": 3
+      }
+    ],
+    "skill": {
+      "name": "Mưa Sao Bạch Kim",
+      "manaCost": 7,
+      "type": "aoe_burst",
+      "multiplier": 2.2,
+      "desc": "Phóng tuyệt chiêu Mưa Sao Bạch Kim gây 220% ATK hệ KIM."
+    },
+    "lore": "Tập làm lính canh từ nhỏ với chiếc nón sắt quá khổ."
+  },
+  {
+    "id": "kim_se",
+    "name": "Chim Sẻ Thép",
+    "rarity": "C",
+    "element": "kim",
+    "active": true,
+    "visualType": "spritesheet",
+    "cost": 2,
+    "frameSize": 64,
+    "spriteSheet": "/sprites/kim_se.png",
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 2,
+        "fps": 4
+      },
+      "attack": {
+        "row": 0,
+        "frames": 2,
+        "fps": 8
+      },
+      "hit": {
+        "row": 0,
+        "frames": 2,
+        "fps": 6
+      }
+    },
+    "evolutions": [
+      {
+        "stage": 1,
+        "name": "Chim Sẻ Thép",
+        "hp": 113,
+        "atk": 25,
+        "spd": 10,
+        "shardsRequired": 0
+      },
+      {
+        "stage": 2,
+        "name": "Én Bạc Sắc",
+        "hp": 160,
+        "atk": 36,
+        "spd": 13,
+        "shardsRequired": 2
+      },
+      {
+        "stage": 3,
+        "name": "Phi Yến Quang",
+        "hp": 224,
+        "atk": 51,
+        "spd": 17,
+        "shardsRequired": 3
+      }
+    ],
+    "skill": {
+      "name": "Mưa Sao Bạch Kim",
+      "manaCost": 7,
+      "type": "aoe_burst",
+      "multiplier": 2.2,
+      "desc": "Phóng tuyệt chiêu Mưa Sao Bạch Kim gây 220% ATK hệ KIM."
+    },
+    "lore": "Sẻ nhỏ có đôi cánh lấp lánh như giấy bạc."
+  },
+  {
+    "id": "kim_cao_con",
+    "name": "Cáo Chì Tinh",
+    "rarity": "C",
+    "element": "kim",
+    "active": true,
+    "visualType": "spritesheet",
+    "cost": 2,
+    "frameSize": 64,
+    "spriteSheet": "/sprites/kim_cao_con.png",
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 2,
+        "fps": 4
+      },
+      "attack": {
+        "row": 0,
+        "frames": 2,
+        "fps": 8
+      },
+      "hit": {
+        "row": 0,
+        "frames": 2,
+        "fps": 6
+      }
+    },
+    "evolutions": [
+      {
+        "stage": 1,
+        "name": "Cáo Chì Tinh",
+        "hp": 121,
+        "atk": 23,
+        "spd": 8,
+        "shardsRequired": 0
+      },
+      {
+        "stage": 2,
+        "name": "Cáo Thép Bóng",
+        "hp": 172,
+        "atk": 33,
+        "spd": 11,
+        "shardsRequired": 2
+      },
+      {
+        "stage": 3,
+        "name": "Ngân Hồ Chiến",
+        "hp": 240,
+        "atk": 46,
+        "spd": 15,
+        "shardsRequired": 3
+      }
+    ],
+    "skill": {
+      "name": "Kim Quang Trụ",
+      "manaCost": 7,
+      "type": "aoe_burst",
+      "multiplier": 2.2,
+      "desc": "Phóng tuyệt chiêu Kim Quang Trụ gây 220% ATK hệ KIM."
+    },
+    "lore": "Cáo con có chiếc đuôi giống cây ăng-ten bắt tín hiệu."
+  },
+  {
+    "id": "kim_cuc",
+    "name": "Cục Nam Châm",
+    "rarity": "C",
+    "element": "kim",
+    "active": true,
+    "visualType": "spritesheet",
+    "cost": 2,
+    "frameSize": 64,
+    "spriteSheet": "/sprites/kim_cuc.png",
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 2,
+        "fps": 4
+      },
+      "attack": {
+        "row": 0,
+        "frames": 2,
+        "fps": 8
+      },
+      "hit": {
+        "row": 0,
+        "frames": 2,
+        "fps": 6
+      }
+    },
+    "evolutions": [
+      {
+        "stage": 1,
+        "name": "Cục Nam Châm",
+        "hp": 106,
+        "atk": 28,
+        "spd": 9,
+        "shardsRequired": 0
+      },
+      {
+        "stage": 2,
+        "name": "Từ Trường Tinh",
+        "hp": 151,
+        "atk": 40,
+        "spd": 12,
+        "shardsRequired": 2
+      },
+      {
+        "stage": 3,
+        "name": "Nam Châm Đại Sư",
+        "hp": 210,
+        "atk": 57,
+        "spd": 16,
+        "shardsRequired": 3
+      }
+    ],
+    "skill": {
+      "name": "Mưa Sao Bạch Kim",
+      "manaCost": 7,
+      "type": "aoe_burst",
+      "multiplier": 2.2,
+      "desc": "Phóng tuyệt chiêu Mưa Sao Bạch Kim gây 220% ATK hệ KIM."
+    },
+    "lore": "Sinh linh đá sắt tự hút thìa và đồng xu gần đó."
+  },
+  {
+    "id": "kim_trung",
+    "name": "Trùng Ánh Bạc",
+    "rarity": "C",
+    "element": "kim",
+    "active": true,
+    "visualType": "spritesheet",
+    "cost": 2,
+    "frameSize": 64,
+    "spriteSheet": "/sprites/kim_trung.png",
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 2,
+        "fps": 4
+      },
+      "attack": {
+        "row": 0,
+        "frames": 2,
+        "fps": 8
+      },
+      "hit": {
+        "row": 0,
+        "frames": 2,
+        "fps": 6
+      }
+    },
+    "evolutions": [
+      {
+        "stage": 1,
+        "name": "Trùng Ánh Bạc",
+        "hp": 103,
+        "atk": 22,
+        "spd": 9,
+        "shardsRequired": 0
+      },
+      {
+        "stage": 2,
+        "name": "Giáp Trùng Sắt",
+        "hp": 146,
+        "atk": 32,
+        "spd": 12,
+        "shardsRequired": 2
+      },
+      {
+        "stage": 3,
+        "name": "Ngân Giáp Vương",
+        "hp": 204,
+        "atk": 44,
+        "spd": 16,
+        "shardsRequired": 3
+      }
+    ],
+    "skill": {
+      "name": "Mưa Sao Bạch Kim",
+      "manaCost": 7,
+      "type": "aoe_burst",
+      "multiplier": 2.2,
+      "desc": "Phóng tuyệt chiêu Mưa Sao Bạch Kim gây 220% ATK hệ KIM."
+    },
+    "lore": "Bọ cánh bạc bò thẳng đứng trên mặt phẳng kim loại."
+  },
+  {
+    "id": "moc_nam",
+    "name": "Nấm Nhỏ Đỏ Chấm",
+    "rarity": "C",
+    "element": "moc",
+    "active": true,
+    "visualType": "spritesheet",
+    "cost": 2,
+    "frameSize": 64,
+    "spriteSheet": "/sprites/moc_nam.png",
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 2,
+        "fps": 4
+      },
+      "attack": {
+        "row": 0,
+        "frames": 2,
+        "fps": 8
+      },
+      "hit": {
+        "row": 0,
+        "frames": 2,
+        "fps": 6
+      }
+    },
+    "evolutions": [
+      {
+        "stage": 1,
+        "name": "Nấm Nhỏ Đỏ Chấm",
+        "hp": 108,
+        "atk": 23,
+        "spd": 12,
+        "shardsRequired": 0
+      },
+      {
+        "stage": 2,
+        "name": "Nấm Rừng Tươi",
+        "hp": 153,
+        "atk": 33,
+        "spd": 15,
+        "shardsRequired": 2
+      },
+      {
+        "stage": 3,
+        "name": "Nấm Hoàng Đế",
+        "hp": 214,
+        "atk": 46,
+        "spd": 19,
+        "shardsRequired": 3
+      }
+    ],
+    "skill": {
+      "name": "Bão Bào Tử",
+      "manaCost": 7,
+      "type": "aoe_burst",
+      "multiplier": 2.2,
+      "desc": "Phóng tuyệt chiêu Bão Bào Tử gây 220% ATK hệ MOC."
+    },
+    "lore": "Chiếc nấm di động thích núp dưới lá rụng khi trời nắng."
+  },
+  {
+    "id": "moc_la",
+    "name": "Lá Non Biết Bay",
+    "rarity": "C",
+    "element": "moc",
+    "active": true,
+    "visualType": "spritesheet",
+    "cost": 2,
+    "frameSize": 64,
+    "spriteSheet": "/sprites/moc_la.png",
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 2,
+        "fps": 4
+      },
+      "attack": {
+        "row": 0,
+        "frames": 2,
+        "fps": 8
+      },
+      "hit": {
+        "row": 0,
+        "frames": 2,
+        "fps": 6
+      }
+    },
+    "evolutions": [
+      {
+        "stage": 1,
+        "name": "Lá Non Biết Bay",
+        "hp": 108,
+        "atk": 21,
+        "spd": 11,
+        "shardsRequired": 0
+      },
+      {
+        "stage": 2,
+        "name": "Phong Điệp Tinh",
+        "hp": 153,
+        "atk": 30,
+        "spd": 14,
+        "shardsRequired": 2
+      },
+      {
+        "stage": 3,
+        "name": "Cổ Diệp Thần",
+        "hp": 214,
+        "atk": 42,
+        "spd": 18,
+        "shardsRequired": 3
+      }
+    ],
+    "skill": {
+      "name": "Bão Bào Tử",
+      "manaCost": 7,
+      "type": "aoe_burst",
+      "multiplier": 2.2,
+      "desc": "Phóng tuyệt chiêu Bão Bào Tử gây 220% ATK hệ MOC."
+    },
+    "lore": "Chiếc lá bé xíu tự lượn theo gió mùa thu."
+  },
+  {
+    "id": "moc_co_nho",
+    "name": "Cỏ Ba Lá",
+    "rarity": "C",
+    "element": "moc",
+    "active": true,
+    "visualType": "spritesheet",
+    "cost": 2,
+    "frameSize": 64,
+    "spriteSheet": "/sprites/moc_co_nho.png",
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 2,
+        "fps": 4
+      },
+      "attack": {
+        "row": 0,
+        "frames": 2,
+        "fps": 8
+      },
+      "hit": {
+        "row": 0,
+        "frames": 2,
+        "fps": 6
+      }
+    },
+    "evolutions": [
+      {
+        "stage": 1,
+        "name": "Cỏ Ba Lá",
+        "hp": 117,
+        "atk": 24,
+        "spd": 10,
+        "shardsRequired": 0
+      },
+      {
+        "stage": 2,
+        "name": "Cỏ May Mắn",
+        "hp": 166,
+        "atk": 35,
+        "spd": 13,
+        "shardsRequired": 2
+      },
+      {
+        "stage": 3,
+        "name": "Lộc Thảo Tinh",
+        "hp": 232,
+        "atk": 48,
+        "spd": 17,
+        "shardsRequired": 3
+      }
+    ],
+    "skill": {
+      "name": "Bão Bào Tử",
+      "manaCost": 7,
+      "type": "aoe_burst",
+      "multiplier": 2.2,
+      "desc": "Phóng tuyệt chiêu Bão Bào Tử gây 220% ATK hệ MOC."
+    },
+    "lore": "Người gặp được nó thường quay Gacha hên hơn chút xíu!"
+  },
+  {
+    "id": "moc_hat_de",
+    "name": "Hạt Dẻ Lăn",
+    "rarity": "C",
+    "element": "moc",
+    "active": true,
+    "visualType": "spritesheet",
+    "cost": 2,
+    "frameSize": 64,
+    "spriteSheet": "/sprites/moc_hat_de.png",
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 2,
+        "fps": 4
+      },
+      "attack": {
+        "row": 0,
+        "frames": 2,
+        "fps": 8
+      },
+      "hit": {
+        "row": 0,
+        "frames": 2,
+        "fps": 6
+      }
+    },
+    "evolutions": [
+      {
+        "stage": 1,
+        "name": "Hạt Dẻ Lăn",
+        "hp": 107,
+        "atk": 22,
+        "spd": 8,
+        "shardsRequired": 0
+      },
+      {
+        "stage": 2,
+        "name": "Đấu Sĩ Hạt Dẻ",
+        "hp": 152,
+        "atk": 32,
+        "spd": 11,
+        "shardsRequired": 2
+      },
+      {
+        "stage": 3,
+        "name": "Đại Mộc Quả",
+        "hp": 212,
+        "atk": 44,
+        "spd": 15,
+        "shardsRequired": 3
+      }
+    ],
+    "skill": {
+      "name": "Phước Lành Đại Ngàn",
+      "manaCost": 7,
+      "type": "heal",
+      "multiplier": 2.2,
+      "desc": "Hồi máu toàn diện bằng 154% ATK và tạo hào quang bảo hộ."
+    },
+    "lore": "Hạt dẻ tròn vo bật nảy như quả bóng mỗi khi giật mình."
+  },
+  {
+    "id": "moc_bo_que",
+    "name": "Bọ Que Ngụy Trang",
+    "rarity": "C",
+    "element": "moc",
+    "active": true,
+    "visualType": "spritesheet",
+    "cost": 2,
+    "frameSize": 64,
+    "spriteSheet": "/sprites/moc_bo_que.png",
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 2,
+        "fps": 4
+      },
+      "attack": {
+        "row": 0,
+        "frames": 2,
+        "fps": 8
+      },
+      "hit": {
+        "row": 0,
+        "frames": 2,
+        "fps": 6
+      }
+    },
+    "evolutions": [
+      {
+        "stage": 1,
+        "name": "Bọ Que Ngụy Trang",
+        "hp": 104,
+        "atk": 21,
+        "spd": 11,
+        "shardsRequired": 0
+      },
+      {
+        "stage": 2,
+        "name": "Chiến Bọ Cành",
+        "hp": 148,
+        "atk": 30,
+        "spd": 14,
+        "shardsRequired": 2
+      },
+      {
+        "stage": 3,
+        "name": "Mộc Ảnh Bọ",
+        "hp": 206,
+        "atk": 42,
+        "spd": 18,
+        "shardsRequired": 3
+      }
+    ],
+    "skill": {
+      "name": "Màn Độc Cổ Thụ",
+      "manaCost": 7,
+      "type": "aoe_burst",
+      "multiplier": 2.2,
+      "desc": "Phóng tuyệt chiêu Màn Độc Cổ Thụ gây 220% ATK hệ MOC."
+    },
+    "lore": "Đứng im một chỗ khiến ai cũng tưởng chỉ là nhánh cây."
+  },
+  {
+    "id": "moc_ech_co",
+    "name": "Ếch Lá Non",
+    "rarity": "C",
+    "element": "moc",
+    "active": true,
+    "visualType": "spritesheet",
+    "cost": 2,
+    "frameSize": 64,
+    "spriteSheet": "/sprites/moc_ech_co.png",
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 2,
+        "fps": 4
+      },
+      "attack": {
+        "row": 0,
+        "frames": 2,
+        "fps": 8
+      },
+      "hit": {
+        "row": 0,
+        "frames": 2,
+        "fps": 6
+      }
+    },
+    "evolutions": [
+      {
+        "stage": 1,
+        "name": "Ếch Lá Non",
+        "hp": 111,
+        "atk": 26,
+        "spd": 10,
+        "shardsRequired": 0
+      },
+      {
+        "stage": 2,
+        "name": "Thanh Oa Nhảy",
+        "hp": 158,
+        "atk": 37,
+        "spd": 13,
+        "shardsRequired": 2
+      },
+      {
+        "stage": 3,
+        "name": "Thảo Oa Vương",
+        "hp": 220,
+        "atk": 53,
+        "spd": 17,
+        "shardsRequired": 3
+      }
+    ],
+    "skill": {
+      "name": "Phước Lành Đại Ngàn",
+      "manaCost": 7,
+      "type": "heal",
+      "multiplier": 2.2,
+      "desc": "Hồi máu toàn diện bằng 154% ATK và tạo hào quang bảo hộ."
+    },
+    "lore": "Ếch bé màu xanh cốm hay ngồi lên lá sen làm thuyền."
+  },
+  {
+    "id": "thuy_giot",
+    "name": "Bong Bóng Nhỏ",
+    "rarity": "C",
+    "element": "thuy",
+    "active": true,
+    "visualType": "spritesheet",
+    "cost": 2,
+    "frameSize": 64,
+    "spriteSheet": "/sprites/thuy_giot.png",
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 2,
+        "fps": 4
+      },
+      "attack": {
+        "row": 0,
+        "frames": 2,
+        "fps": 8
+      },
+      "hit": {
+        "row": 0,
+        "frames": 2,
+        "fps": 6
+      }
+    },
+    "evolutions": [
+      {
+        "stage": 1,
+        "name": "Bong Bóng Nhỏ",
+        "hp": 108,
+        "atk": 23,
+        "spd": 13,
+        "shardsRequired": 0
+      },
+      {
+        "stage": 2,
+        "name": "Thủy Cầu Mượt",
+        "hp": 153,
+        "atk": 33,
+        "spd": 16,
+        "shardsRequired": 2
+      },
+      {
+        "stage": 3,
+        "name": "Lam Bào Vương",
+        "hp": 214,
+        "atk": 46,
+        "spd": 20,
+        "shardsRequired": 3
+      }
+    ],
+    "skill": {
+      "name": "Sóng Thần Cuộn",
+      "manaCost": 7,
+      "type": "aoe_burst",
+      "multiplier": 2.2,
+      "desc": "Phóng tuyệt chiêu Sóng Thần Cuộn gây 220% ATK hệ THUY."
+    },
+    "lore": "Bong bóng nước nảy nhẹ không vỡ khi chạm cỏ."
+  },
+  {
+    "id": "thuy_ca_vang",
+    "name": "Cá Vàng Bé",
+    "rarity": "C",
+    "element": "thuy",
+    "active": true,
+    "visualType": "spritesheet",
+    "cost": 2,
+    "frameSize": 64,
+    "spriteSheet": "/sprites/thuy_ca_vang.png",
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 2,
+        "fps": 4
+      },
+      "attack": {
+        "row": 0,
+        "frames": 2,
+        "fps": 8
+      },
+      "hit": {
+        "row": 0,
+        "frames": 2,
+        "fps": 6
+      }
+    },
+    "evolutions": [
+      {
+        "stage": 1,
+        "name": "Cá Vàng Bé",
+        "hp": 121,
+        "atk": 23,
+        "spd": 10,
+        "shardsRequired": 0
+      },
+      {
+        "stage": 2,
+        "name": "Lý Ngư Xanh",
+        "hp": 172,
+        "atk": 33,
+        "spd": 13,
+        "shardsRequired": 2
+      },
+      {
+        "stage": 3,
+        "name": "Thủy Long Ngư",
+        "hp": 240,
+        "atk": 46,
+        "spd": 17,
+        "shardsRequired": 3
+      }
+    ],
+    "skill": {
+      "name": "Sóng Thần Cuộn",
+      "manaCost": 7,
+      "type": "aoe_burst",
+      "multiplier": 2.2,
+      "desc": "Phóng tuyệt chiêu Sóng Thần Cuộn gây 220% ATK hệ THUY."
+    },
+    "lore": "Cá con thích bơi ngược dòng tập luyện mỗi ngày."
+  },
+  {
+    "id": "thuy_so",
+    "name": "Sò Ngọc Bé",
+    "rarity": "C",
+    "element": "thuy",
+    "active": true,
+    "visualType": "spritesheet",
+    "cost": 2,
+    "frameSize": 64,
+    "spriteSheet": "/sprites/thuy_so.png",
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 2,
+        "fps": 4
+      },
+      "attack": {
+        "row": 0,
+        "frames": 2,
+        "fps": 8
+      },
+      "hit": {
+        "row": 0,
+        "frames": 2,
+        "fps": 6
+      }
+    },
+    "evolutions": [
+      {
+        "stage": 1,
+        "name": "Sò Ngọc Bé",
+        "hp": 119,
+        "atk": 20,
+        "spd": 12,
+        "shardsRequired": 0
+      },
+      {
+        "stage": 2,
+        "name": "Bối Giáp Xanh",
+        "hp": 169,
+        "atk": 29,
+        "spd": 15,
+        "shardsRequired": 2
+      },
+      {
+        "stage": 3,
+        "name": "Hải Châu Vương",
+        "hp": 236,
+        "atk": 40,
+        "spd": 19,
+        "shardsRequired": 3
+      }
+    ],
+    "skill": {
+      "name": "Hải Trụ Phun Trào",
+      "manaCost": 7,
+      "type": "aoe_burst",
+      "multiplier": 2.2,
+      "desc": "Phóng tuyệt chiêu Hải Trụ Phun Trào gây 220% ATK hệ THUY."
+    },
+    "lore": "Đóng chặt vỏ khi ngại và mở ra khoe viên ngọc nhỏ."
+  },
+  {
+    "id": "thuy_su",
+    "name": "Sứa Trôi Sương",
+    "rarity": "C",
+    "element": "thuy",
+    "active": true,
+    "visualType": "spritesheet",
+    "cost": 2,
+    "frameSize": 64,
+    "spriteSheet": "/sprites/thuy_su.png",
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 2,
+        "fps": 4
+      },
+      "attack": {
+        "row": 0,
+        "frames": 2,
+        "fps": 8
+      },
+      "hit": {
+        "row": 0,
+        "frames": 2,
+        "fps": 6
+      }
+    },
+    "evolutions": [
+      {
+        "stage": 1,
+        "name": "Sứa Trôi Sương",
+        "hp": 111,
+        "atk": 27,
+        "spd": 9,
+        "shardsRequired": 0
+      },
+      {
+        "stage": 2,
+        "name": "Sứa Pha Lê",
+        "hp": 158,
+        "atk": 39,
+        "spd": 12,
+        "shardsRequired": 2
+      },
+      {
+        "stage": 3,
+        "name": "Lam Hải Mẫu",
+        "hp": 220,
+        "atk": 55,
+        "spd": 16,
+        "shardsRequired": 3
+      }
+    ],
+    "skill": {
+      "name": "Sóng Thần Cuộn",
+      "manaCost": 7,
+      "type": "aoe_burst",
+      "multiplier": 2.2,
+      "desc": "Phóng tuyệt chiêu Sóng Thần Cuộn gây 220% ATK hệ THUY."
+    },
+    "lore": "Sứa trong suốt trôi dạt như chiếc ô bé xíu."
+  },
+  {
+    "id": "thuy_vit",
+    "name": "Vịt Mưa Vàng",
+    "rarity": "C",
+    "element": "thuy",
+    "active": true,
+    "visualType": "spritesheet",
+    "cost": 2,
+    "frameSize": 64,
+    "spriteSheet": "/sprites/thuy_vit.png",
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 2,
+        "fps": 4
+      },
+      "attack": {
+        "row": 0,
+        "frames": 2,
+        "fps": 8
+      },
+      "hit": {
+        "row": 0,
+        "frames": 2,
+        "fps": 6
+      }
+    },
+    "evolutions": [
+      {
+        "stage": 1,
+        "name": "Vịt Mưa Vàng",
+        "hp": 111,
+        "atk": 26,
+        "spd": 13,
+        "shardsRequired": 0
+      },
+      {
+        "stage": 2,
+        "name": "Hải Âu Xanh",
+        "hp": 158,
+        "atk": 37,
+        "spd": 16,
+        "shardsRequired": 2
+      },
+      {
+        "stage": 3,
+        "name": "Thủy Điểu Vương",
+        "hp": 220,
+        "atk": 53,
+        "spd": 20,
+        "shardsRequired": 3
+      }
+    ],
+    "skill": {
+      "name": "Hải Trụ Phun Trào",
+      "manaCost": 7,
+      "type": "aoe_burst",
+      "multiplier": 2.2,
+      "desc": "Phóng tuyệt chiêu Hải Trụ Phun Trào gây 220% ATK hệ THUY."
+    },
+    "lore": "Vịt con thích vẫy nước làm ướt cả sổ tay nghiên cứu."
+  },
+  {
+    "id": "thuy_tuyet",
+    "name": "Bông Tuyết Sống",
+    "rarity": "C",
+    "element": "thuy",
+    "active": true,
+    "visualType": "spritesheet",
+    "cost": 2,
+    "frameSize": 64,
+    "spriteSheet": "/sprites/thuy_tuyet.png",
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 2,
+        "fps": 4
+      },
+      "attack": {
+        "row": 0,
+        "frames": 2,
+        "fps": 8
+      },
+      "hit": {
+        "row": 0,
+        "frames": 2,
+        "fps": 6
+      }
+    },
+    "evolutions": [
+      {
+        "stage": 1,
+        "name": "Bông Tuyết Sống",
+        "hp": 119,
+        "atk": 26,
+        "spd": 13,
+        "shardsRequired": 0
+      },
+      {
+        "stage": 2,
+        "name": "Tuyết Tinh Linh",
+        "hp": 169,
+        "atk": 37,
+        "spd": 16,
+        "shardsRequired": 2
+      },
+      {
+        "stage": 3,
+        "name": "Hàn Tinh Vương",
+        "hp": 236,
+        "atk": 53,
+        "spd": 20,
+        "shardsRequired": 3
+      }
+    ],
+    "skill": {
+      "name": "Hải Trụ Phun Trào",
+      "manaCost": 7,
+      "type": "aoe_burst",
+      "multiplier": 2.2,
+      "desc": "Phóng tuyệt chiêu Hải Trụ Phun Trào gây 220% ATK hệ THUY."
+    },
+    "lore": "Hạt tuyết có hai mắt đen tròn lơ lửng giữa trời lạnh."
+  },
+  {
+    "id": "hoa_dom",
+    "name": "Đốm Lửa Nhỏ",
+    "rarity": "C",
+    "element": "hoa",
+    "active": true,
+    "visualType": "spritesheet",
+    "cost": 2,
+    "frameSize": 64,
+    "spriteSheet": "/sprites/hoa_dom.png",
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 2,
+        "fps": 4
+      },
+      "attack": {
+        "row": 0,
+        "frames": 2,
+        "fps": 8
+      },
+      "hit": {
+        "row": 0,
+        "frames": 2,
+        "fps": 6
+      }
+    },
+    "evolutions": [
+      {
+        "stage": 1,
+        "name": "Đốm Lửa Nhỏ",
+        "hp": 119,
+        "atk": 21,
+        "spd": 13,
+        "shardsRequired": 0
+      },
+      {
+        "stage": 2,
+        "name": "Ngọn Nến Sống",
+        "hp": 169,
+        "atk": 30,
+        "spd": 16,
+        "shardsRequired": 2
+      },
+      {
+        "stage": 3,
+        "name": "Hỏa Đăng Vương",
+        "hp": 236,
+        "atk": 42,
+        "spd": 20,
+        "shardsRequired": 3
+      }
+    ],
+    "skill": {
+      "name": "Thiên Thạch Viêm",
+      "manaCost": 7,
+      "type": "aoe_burst",
+      "multiplier": 2.2,
+      "desc": "Phóng tuyệt chiêu Thiên Thạch Viêm gây 220% ATK hệ HOA."
+    },
+    "lore": "Tàn lửa nhảy nhót vui vẻ khi nghe tiếng củi nổ lách tách."
+  },
+  {
+    "id": "hoa_ga",
+    "name": "Gà Chíp Lửa",
+    "rarity": "C",
+    "element": "hoa",
+    "active": true,
+    "visualType": "spritesheet",
+    "cost": 2,
+    "frameSize": 64,
+    "spriteSheet": "/sprites/hoa_ga.png",
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 2,
+        "fps": 4
+      },
+      "attack": {
+        "row": 0,
+        "frames": 2,
+        "fps": 8
+      },
+      "hit": {
+        "row": 0,
+        "frames": 2,
+        "fps": 6
+      }
+    },
+    "evolutions": [
+      {
+        "stage": 1,
+        "name": "Gà Chíp Lửa",
+        "hp": 113,
+        "atk": 21,
+        "spd": 13,
+        "shardsRequired": 0
+      },
+      {
+        "stage": 2,
+        "name": "Kê Chiến Đỏ",
+        "hp": 160,
+        "atk": 30,
+        "spd": 16,
+        "shardsRequired": 2
+      },
+      {
+        "stage": 3,
+        "name": "Phượng Kê Vương",
+        "hp": 224,
+        "atk": 42,
+        "spd": 20,
+        "shardsRequired": 3
+      }
+    ],
+    "skill": {
+      "name": "Đại Bộc Phá",
+      "manaCost": 7,
+      "type": "aoe_burst",
+      "multiplier": 2.2,
+      "desc": "Phóng tuyệt chiêu Đại Bộc Phá gây 220% ATK hệ HOA."
+    },
+    "lore": "Chú gà lông cam đỏ gáy to gọi bình minh rực rỡ."
+  },
+  {
+    "id": "hoa_bo",
+    "name": "Bọ Than Đỏ",
+    "rarity": "C",
+    "element": "hoa",
+    "active": true,
+    "visualType": "spritesheet",
+    "cost": 2,
+    "frameSize": 64,
+    "spriteSheet": "/sprites/hoa_bo.png",
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 2,
+        "fps": 4
+      },
+      "attack": {
+        "row": 0,
+        "frames": 2,
+        "fps": 8
+      },
+      "hit": {
+        "row": 0,
+        "frames": 2,
+        "fps": 6
+      }
+    },
+    "evolutions": [
+      {
+        "stage": 1,
+        "name": "Bọ Than Đỏ",
+        "hp": 115,
+        "atk": 22,
+        "spd": 14,
+        "shardsRequired": 0
+      },
+      {
+        "stage": 2,
+        "name": "Thiết Giáp Tro",
+        "hp": 163,
+        "atk": 32,
+        "spd": 17,
+        "shardsRequired": 2
+      },
+      {
+        "stage": 3,
+        "name": "Viêm Giáp Vương",
+        "hp": 228,
+        "atk": 44,
+        "spd": 21,
+        "shardsRequired": 3
+      }
+    ],
+    "skill": {
+      "name": "Đại Bộc Phá",
+      "manaCost": 7,
+      "type": "aoe_burst",
+      "multiplier": 2.2,
+      "desc": "Phóng tuyệt chiêu Đại Bộc Phá gây 220% ATK hệ HOA."
+    },
+    "lore": "Lưng đỏ như hòn than nóng mỗi khi chạy nhanh."
+  },
+  {
+    "id": "hoa_soc",
+    "name": "Sóc Hạt Lửa",
+    "rarity": "C",
+    "element": "hoa",
+    "active": true,
+    "visualType": "spritesheet",
+    "cost": 2,
+    "frameSize": 64,
+    "spriteSheet": "/sprites/hoa_soc.png",
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 2,
+        "fps": 4
+      },
+      "attack": {
+        "row": 0,
+        "frames": 2,
+        "fps": 8
+      },
+      "hit": {
+        "row": 0,
+        "frames": 2,
+        "fps": 6
+      }
+    },
+    "evolutions": [
+      {
+        "stage": 1,
+        "name": "Sóc Hạt Lửa",
+        "hp": 116,
+        "atk": 24,
+        "spd": 14,
+        "shardsRequired": 0
+      },
+      {
+        "stage": 2,
+        "name": "Viêm Thử Nhanh",
+        "hp": 165,
+        "atk": 35,
+        "spd": 17,
+        "shardsRequired": 2
+      },
+      {
+        "stage": 3,
+        "name": "Xích Sóc Đại Ca",
+        "hp": 230,
+        "atk": 48,
+        "spd": 21,
+        "shardsRequired": 3
+      }
+    ],
+    "skill": {
+      "name": "Thiên Thạch Viêm",
+      "manaCost": 7,
+      "type": "aoe_burst",
+      "multiplier": 2.2,
+      "desc": "Phóng tuyệt chiêu Thiên Thạch Viêm gây 220% ATK hệ HOA."
+    },
+    "lore": "Ôm hạt thông cháy ấm trên tay suốt mùa đông."
+  },
+  {
+    "id": "hoa_than",
+    "name": "Cục Than Biết Cười",
+    "rarity": "C",
+    "element": "hoa",
+    "active": true,
+    "visualType": "spritesheet",
+    "cost": 2,
+    "frameSize": 64,
+    "spriteSheet": "/sprites/hoa_than.png",
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 2,
+        "fps": 4
+      },
+      "attack": {
+        "row": 0,
+        "frames": 2,
+        "fps": 8
+      },
+      "hit": {
+        "row": 0,
+        "frames": 2,
+        "fps": 6
+      }
+    },
+    "evolutions": [
+      {
+        "stage": 1,
+        "name": "Cục Than Biết Cười",
+        "hp": 103,
+        "atk": 27,
+        "spd": 12,
+        "shardsRequired": 0
+      },
+      {
+        "stage": 2,
+        "name": "Hỏa Khối Lớn",
+        "hp": 146,
+        "atk": 39,
+        "spd": 15,
+        "shardsRequired": 2
+      },
+      {
+        "stage": 3,
+        "name": "Nham Lửa Đại Nhân",
+        "hp": 204,
+        "atk": 55,
+        "spd": 19,
+        "shardsRequired": 3
+      }
+    ],
+    "skill": {
+      "name": "Đại Bộc Phá",
+      "manaCost": 7,
+      "type": "aoe_burst",
+      "multiplier": 2.2,
+      "desc": "Phóng tuyệt chiêu Đại Bộc Phá gây 220% ATK hệ HOA."
+    },
+    "lore": "Trông lem luốc nhưng lúc nào cũng mỉm cười tươi rói."
+  },
+  {
+    "id": "hoa_ran_con",
+    "name": "Rắn Tro Nhỏ",
+    "rarity": "C",
+    "element": "hoa",
+    "active": true,
+    "visualType": "spritesheet",
+    "cost": 2,
+    "frameSize": 64,
+    "spriteSheet": "/sprites/hoa_ran_con.png",
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 2,
+        "fps": 4
+      },
+      "attack": {
+        "row": 0,
+        "frames": 2,
+        "fps": 8
+      },
+      "hit": {
+        "row": 0,
+        "frames": 2,
+        "fps": 6
+      }
+    },
+    "evolutions": [
+      {
+        "stage": 1,
+        "name": "Rắn Tro Nhỏ",
+        "hp": 104,
+        "atk": 22,
+        "spd": 14,
+        "shardsRequired": 0
+      },
+      {
+        "stage": 2,
+        "name": "Xích Xà Nhanh",
+        "hp": 148,
+        "atk": 32,
+        "spd": 17,
+        "shardsRequired": 2
+      },
+      {
+        "stage": 3,
+        "name": "Viêm Xà Chúa",
+        "hp": 206,
+        "atk": 44,
+        "spd": 21,
+        "shardsRequired": 3
+      }
+    ],
+    "skill": {
+      "name": "Cột Lửa Địa Ngục",
+      "manaCost": 7,
+      "type": "aoe_burst",
+      "multiplier": 2.2,
+      "desc": "Phóng tuyệt chiêu Cột Lửa Địa Ngục gây 220% ATK hệ HOA."
+    },
+    "lore": "Uốn lượn mềm mại qua từng vệt nắng cháy."
+  },
+  {
+    "id": "tho_cat",
+    "name": "Cục Cát Bé",
+    "rarity": "C",
+    "element": "tho",
+    "active": true,
+    "visualType": "spritesheet",
+    "cost": 2,
+    "frameSize": 64,
+    "spriteSheet": "/sprites/tho_cat.png",
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 2,
+        "fps": 4
+      },
+      "attack": {
+        "row": 0,
+        "frames": 2,
+        "fps": 8
+      },
+      "hit": {
+        "row": 0,
+        "frames": 2,
+        "fps": 6
+      }
+    },
+    "evolutions": [
+      {
+        "stage": 1,
+        "name": "Cục Cát Bé",
+        "hp": 122,
+        "atk": 25,
+        "spd": 14,
+        "shardsRequired": 0
+      },
+      {
+        "stage": 2,
+        "name": "Bão Cát Nhỏ",
+        "hp": 173,
+        "atk": 36,
+        "spd": 17,
+        "shardsRequired": 2
+      },
+      {
+        "stage": 3,
+        "name": "Sa Mạc Tinh",
+        "hp": 242,
+        "atk": 51,
+        "spd": 21,
+        "shardsRequired": 3
+      }
+    ],
+    "skill": {
+      "name": "Bá Vương Nghiền Đá",
+      "manaCost": 7,
+      "type": "aoe_burst",
+      "multiplier": 2.2,
+      "desc": "Phóng tuyệt chiêu Bá Vương Nghiền Đá gây 220% ATK hệ THO."
+    },
+    "lore": "Cục cát tròn vo rất khoái được gió đẩy đi dạo."
+  },
+  {
+    "id": "tho_kien",
+    "name": "Kiến Đất Chăm Chỉ",
+    "rarity": "C",
+    "element": "tho",
+    "active": true,
+    "visualType": "spritesheet",
+    "cost": 2,
+    "frameSize": 64,
+    "spriteSheet": "/sprites/tho_kien.png",
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 2,
+        "fps": 4
+      },
+      "attack": {
+        "row": 0,
+        "frames": 2,
+        "fps": 8
+      },
+      "hit": {
+        "row": 0,
+        "frames": 2,
+        "fps": 6
+      }
+    },
+    "evolutions": [
+      {
+        "stage": 1,
+        "name": "Kiến Đất Chăm Chỉ",
+        "hp": 103,
+        "atk": 20,
+        "spd": 10,
+        "shardsRequired": 0
+      },
+      {
+        "stage": 2,
+        "name": "Kiến Chiến Đỏ",
+        "hp": 146,
+        "atk": 29,
+        "spd": 13,
+        "shardsRequired": 2
+      },
+      {
+        "stage": 3,
+        "name": "Nghị Vương Đất",
+        "hp": 204,
+        "atk": 40,
+        "spd": 17,
+        "shardsRequired": 3
+      }
+    ],
+    "skill": {
+      "name": "Thiên Nham Gai",
+      "manaCost": 7,
+      "type": "aoe_burst",
+      "multiplier": 2.2,
+      "desc": "Phóng tuyệt chiêu Thiên Nham Gai gây 220% ATK hệ THO."
+    },
+    "lore": "Nhỏ bé nhưng nâng được viên sỏi nặng gấp 10 lần thân."
+  },
+  {
+    "id": "tho_cuc_dat",
+    "name": "Củ Khoai Đá",
+    "rarity": "C",
+    "element": "tho",
+    "active": true,
+    "visualType": "spritesheet",
+    "cost": 2,
+    "frameSize": 64,
+    "spriteSheet": "/sprites/tho_cuc_dat.png",
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 2,
+        "fps": 4
+      },
+      "attack": {
+        "row": 0,
+        "frames": 2,
+        "fps": 8
+      },
+      "hit": {
+        "row": 0,
+        "frames": 2,
+        "fps": 6
+      }
+    },
+    "evolutions": [
+      {
+        "stage": 1,
+        "name": "Củ Khoai Đá",
+        "hp": 114,
+        "atk": 22,
+        "spd": 11,
+        "shardsRequired": 0
+      },
+      {
+        "stage": 2,
+        "name": "Địa Nhục Tinh",
+        "hp": 162,
+        "atk": 32,
+        "spd": 14,
+        "shardsRequired": 2
+      },
+      {
+        "stage": 3,
+        "name": "Thổ Linh Cổ",
+        "hp": 226,
+        "atk": 44,
+        "spd": 18,
+        "shardsRequired": 3
+      }
+    ],
+    "skill": {
+      "name": "Bá Vương Nghiền Đá",
+      "manaCost": 7,
+      "type": "aoe_burst",
+      "multiplier": 2.2,
+      "desc": "Phóng tuyệt chiêu Bá Vương Nghiền Đá gây 220% ATK hệ THO."
+    },
+    "lore": "Nhìn giống củ khoai mọc mắt, ngủ vùi trong luống đất."
+  },
+  {
+    "id": "tho_chim_dat",
+    "name": "Chim Đất Nâu",
+    "rarity": "C",
+    "element": "tho",
+    "active": true,
+    "visualType": "spritesheet",
+    "cost": 2,
+    "frameSize": 64,
+    "spriteSheet": "/sprites/tho_chim_dat.png",
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 2,
+        "fps": 4
+      },
+      "attack": {
+        "row": 0,
+        "frames": 2,
+        "fps": 8
+      },
+      "hit": {
+        "row": 0,
+        "frames": 2,
+        "fps": 6
+      }
+    },
+    "evolutions": [
+      {
+        "stage": 1,
+        "name": "Chim Đất Nâu",
+        "hp": 105,
+        "atk": 26,
+        "spd": 14,
+        "shardsRequired": 0
+      },
+      {
+        "stage": 2,
+        "name": "Ưng Nâu Gió",
+        "hp": 149,
+        "atk": 37,
+        "spd": 17,
+        "shardsRequired": 2
+      },
+      {
+        "stage": 3,
+        "name": "Địa Ưng Vương",
+        "hp": 208,
+        "atk": 53,
+        "spd": 21,
+        "shardsRequired": 3
+      }
+    ],
+    "skill": {
+      "name": "Thiên Nham Gai",
+      "manaCost": 7,
+      "type": "aoe_burst",
+      "multiplier": 2.2,
+      "desc": "Phóng tuyệt chiêu Thiên Nham Gai gây 220% ATK hệ THO."
+    },
+    "lore": "Lông màu đất giúp ẩn mình cực giỏi giữa bụi cỏ vàng."
+  },
+  {
+    "id": "tho_te_con",
+    "name": "Tê Giác Con",
+    "rarity": "C",
+    "element": "tho",
+    "active": true,
+    "visualType": "spritesheet",
+    "cost": 2,
+    "frameSize": 64,
+    "spriteSheet": "/sprites/tho_te_con.png",
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 2,
+        "fps": 4
+      },
+      "attack": {
+        "row": 0,
+        "frames": 2,
+        "fps": 8
+      },
+      "hit": {
+        "row": 0,
+        "frames": 2,
+        "fps": 6
+      }
+    },
+    "evolutions": [
+      {
+        "stage": 1,
+        "name": "Tê Giác Con",
+        "hp": 114,
+        "atk": 21,
+        "spd": 9,
+        "shardsRequired": 0
+      },
+      {
+        "stage": 2,
+        "name": "Giác Thạch Nhỏ",
+        "hp": 162,
+        "atk": 30,
+        "spd": 12,
+        "shardsRequired": 2
+      },
+      {
+        "stage": 3,
+        "name": "Địa Giác Chiến",
+        "hp": 226,
+        "atk": 42,
+        "spd": 16,
+        "shardsRequired": 3
+      }
+    ],
+    "skill": {
+      "name": "Địa Chấn Tối Thượng",
+      "manaCost": 7,
+      "type": "aoe_burst",
+      "multiplier": 2.2,
+      "desc": "Phóng tuyệt chiêu Địa Chấn Tối Thượng gây 220% ATK hệ THO."
+    },
+    "lore": "Chưa mọc đủ sừng nhưng rất thích tập húc bao cát."
+  },
+  {
+    "id": "tho_cao_cat",
+    "name": "Cáo Cát Nhỏ",
+    "rarity": "C",
+    "element": "tho",
+    "active": true,
+    "visualType": "spritesheet",
+    "cost": 2,
+    "frameSize": 64,
+    "spriteSheet": "/sprites/tho_cao_cat.png",
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 2,
+        "fps": 4
+      },
+      "attack": {
+        "row": 0,
+        "frames": 2,
+        "fps": 8
+      },
+      "hit": {
+        "row": 0,
+        "frames": 2,
+        "fps": 6
+      }
+    },
+    "evolutions": [
+      {
+        "stage": 1,
+        "name": "Cáo Cát Nhỏ",
+        "hp": 117,
+        "atk": 24,
+        "spd": 12,
+        "shardsRequired": 0
+      },
+      {
+        "stage": 2,
+        "name": "Sa Hồ Nhanh",
+        "hp": 166,
+        "atk": 35,
+        "spd": 15,
+        "shardsRequired": 2
+      },
+      {
+        "stage": 3,
+        "name": "Hoàng Sa Linh Hồ",
+        "hp": 232,
+        "atk": 48,
+        "spd": 19,
+        "shardsRequired": 3
+      }
+    ],
+    "skill": {
+      "name": "Bá Vương Nghiền Đá",
+      "manaCost": 7,
+      "type": "aoe_burst",
+      "multiplier": 2.2,
+      "desc": "Phóng tuyệt chiêu Bá Vương Nghiền Đá gây 220% ATK hệ THO."
+    },
+    "lore": "Đôi tai to vểnh giúp nghe tiếng bước chân từ xa."
+  }
+]

@@ -1,0 +1,339 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-be-vietnam-pro), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+  --font-hand: var(--font-patrick-hand), cursive, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background-color: #070b18;
+  color: #f1f5f9;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Subtle retro arcade dot-grid backdrop */
+.arcade-bg {
+  background-color: #070b18;
+  background-image:
+    radial-gradient(circle at 18% 0%, rgba(56, 189, 248, 0.14), transparent 36%),
+    radial-gradient(circle at 82% 12%, rgba(192, 132, 252, 0.12), transparent 34%),
+    radial-gradient(circle at 50% 100%, rgba(250, 204, 21, 0.08), transparent 42%),
+    radial-gradient(rgba(148, 163, 184, 0.11) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px;
+}
+
+.pixelated {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Sprite sheet horizontal frame step animation (pixel-exact via --sprite-end) */
+@keyframes sprite-steps {
+  from {
+    background-position-x: 0px;
+  }
+  to {
+    background-position-x: var(--sprite-end, -128px);
+  }
+}
+
+/* Fallback idle bounce when frames === 1 */
+@keyframes sprite-bob {
+  0%,
+  100% {
+    transform: translateY(0px) scaleY(1);
+  }
+  50% {
+    transform: translateY(-4px) scaleY(0.95);
+  }
+}
+
+@keyframes sprite-attack {
+  0% {
+    transform: translateX(0) scale(1);
+  }
+  35% {
+    transform: translateX(-6px) scale(0.96);
+  }
+  65% {
+    transform: translateX(18px) scale(1.12);
+    filter: brightness(1.35);
+  }
+  100% {
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes sprite-attack-left {
+  0% {
+    transform: translateX(0) scale(1);
+  }
+  35% {
+    transform: translateX(6px) scale(0.96);
+  }
+  65% {
+    transform: translateX(-18px) scale(1.12);
+    filter: brightness(1.35);
+  }
+  100% {
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes sprite-hit {
+  0%,
+  100% {
+    transform: translateX(0);
+    filter: brightness(1);
+  }
+  20%,
+  60% {
+    transform: translateX(-6px);
+    filter: brightness(1.8) sepia(0.8) hue-rotate(-50deg) saturate(4);
+  }
+  40%,
+  80% {
+    transform: translateX(6px);
+  }
+}
+
+@keyframes gacha-shake {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  15% {
+    transform: translate(-6px, 2px) rotate(-3deg);
+  }
+  30% {
+    transform: translate(7px, -3px) rotate(3deg);
+  }
+  45% {
+    transform: translate(-7px, -2px) rotate(-4deg);
+  }
+  60% {
+    transform: translate(6px, 3px) rotate(3deg);
+  }
+  75% {
+    transform: translate(-4px, 1px) rotate(-2deg);
+  }
+  90% {
+    transform: translate(4px, -1px) rotate(2deg);
+  }
+}
+
+@keyframes capsule-drop {
+  0% {
+    transform: translateY(-90px) scale(0.65);
+    opacity: 0;
+  }
+  60% {
+    transform: translateY(8px) scale(1.08);
+    opacity: 1;
+  }
+  80% {
+    transform: translateY(-6px) scale(0.97);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes rarity-glow-s {
+  0%,
+  100% {
+    box-shadow: 0 0 14px rgba(250, 204, 21, 0.35), inset 0 0 10px rgba(250, 204, 21, 0.14);
+  }
+  50% {
+    box-shadow: 0 0 28px rgba(250, 204, 21, 0.72), inset 0 0 16px rgba(250, 204, 21, 0.25);
+  }
+}
+
+@keyframes pop-in {
+  0% {
+    transform: scale(0.7);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.05);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes gem-pop {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.22);
+    opacity: 0.9;
+    filter: brightness(1.7);
+  }
+  100% {
+    transform: scale(0.2);
+    opacity: 0;
+  }
+}
+
+@keyframes float-damage {
+  0% {
+    transform: translate(-50%, 0) scale(0.8);
+    opacity: 0;
+  }
+  20% {
+    transform: translate(-50%, -12px) scale(1.15);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -44px) scale(0.95);
+    opacity: 0;
+  }
+}
+
+.animate-gacha-shake {
+  animation: gacha-shake 0.55s ease-in-out infinite;
+}
+
+.animate-capsule-drop {
+  animation: capsule-drop 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-legendary-glow {
+  animation: rarity-glow-s 2.2s ease-in-out infinite;
+}
+
+.animate-pop-in {
+  animation: pop-in 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-gem-pop {
+  animation: gem-pop 0.26s ease-out forwards;
+}
+
+.animate-float-damage {
+  animation: float-damage 0.95s ease-out forwards;
+}
+
+.animate-sprite-bob {
+  animation: sprite-bob 1.5s ease-in-out infinite;
+}
+
+.animate-sprite-attack {
+  animation: sprite-attack 0.42s ease-out;
+}
+
+.animate-sprite-attack-left {
+  animation: sprite-attack-left 0.42s ease-out;
+}
+
+.animate-sprite-hit {
+  animation: sprite-hit 0.42s ease-out;
+}
+
+/* ==================== Field Journal / Scrapbook Bestiary ==================== */
+.journal-cover {
+  background:
+    radial-gradient(circle at 12% 18%, rgba(180, 120, 60, 0.25), transparent 45%),
+    linear-gradient(135deg, #3b2618 0%, #2b1a10 50%, #3a2315 100%);
+  box-shadow:
+    0 20px 55px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 224, 178, 0.25);
+}
+
+.journal-page {
+  background-color: #f3e6c8;
+  background-image:
+    radial-gradient(ellipse at 20% 10%, rgba(255, 252, 240, 0.7), transparent 55%),
+    radial-gradient(ellipse at 85% 90%, rgba(168, 130, 82, 0.22), transparent 50%),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 27px,
+      rgba(120, 90, 52, 0.14) 28px
+    );
+  color: #2f2014;
+  box-shadow: inset 0 0 28px rgba(102, 70, 34, 0.18);
+}
+
+.journal-spine {
+  background: linear-gradient(
+    to right,
+    rgba(64, 40, 20, 0.32) 0%,
+    rgba(255, 244, 214, 0.18) 38%,
+    rgba(50, 30, 14, 0.42) 50%,
+    rgba(255, 244, 214, 0.15) 62%,
+    rgba(64, 40, 20, 0.32) 100%
+  );
+}
+
+.journal-tape {
+  background: linear-gradient(
+    90deg,
+    rgba(244, 232, 186, 0.75) 0%,
+    rgba(232, 214, 152, 0.85) 50%,
+    rgba(244, 232, 186, 0.72) 100%
+  );
+  box-shadow: 0 1px 3px rgba(40, 25, 10, 0.25);
+  border-left: 1px dashed rgba(150, 120, 70, 0.35);
+  border-right: 1px dashed rgba(150, 120, 70, 0.35);
+}
+
+.journal-sticky {
+  background: linear-gradient(180deg, #fef08a 0%, #fde047 100%);
+  box-shadow: 2px 4px 10px rgba(45, 28, 10, 0.26);
+}
+
+.journal-polaroid {
+  background: #fdf9ef;
+  box-shadow:
+    0 4px 14px rgba(45, 28, 10, 0.25),
+    0 1px 2px rgba(45, 28, 10, 0.2);
+}
+
+.journal-stamp {
+  border: 2px solid currentColor;
+  box-shadow: inset 0 0 0 1px currentColor;
+  opacity: 0.88;
+}
+
+@keyframes legendary-flash {
+  0% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.animate-legendary-flash {
+  animation: legendary-flash 0.75s ease-out forwards;
+}
+
+/* Custom thin dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0b1124;
+}
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}

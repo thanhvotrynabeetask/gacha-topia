@@ -1,0 +1,50 @@
+[
+  {
+    "id": "standard",
+    "name": "Máy Gacha Thường",
+    "subtitle": "Tiết kiệm Xu • Phù hợp tân thủ tích mảnh tiến hóa",
+    "singleCost": 100,
+    "multiCost": 450,
+    "multiCount": 5,
+    "rates": {
+      "C": 60,
+      "B": 28,
+      "A": 10,
+      "S": 2
+    },
+    "pityB": 10,
+    "pityS": 30,
+    "accentColor": "#38bdf8",
+    "badgeText": "TIẾT KIỆM -10%",
+    "dupeRefundCoins": {
+      "C": 40,
+      "B": 80,
+      "A": 180,
+      "S": 400
+    }
+  },
+  {
+    "id": "premium",
+    "name": "Máy Gacha Cao Cấp",
+    "subtitle": "Tỷ lệ A/S gấp 3 lần • Bảo hiểm S sớm chỉ 20 lượt",
+    "singleCost": 250,
+    "multiCost": 1125,
+    "multiCount": 5,
+    "rates": {
+      "C": 25,
+      "B": 45,
+      "A": 24,
+      "S": 6
+    },
+    "pityB": 10,
+    "pityS": 20,
+    "accentColor": "#facc15",
+    "badgeText": "S x3 • PITY 20",
+    "dupeRefundCoins": {
+      "C": 40,
+      "B": 80,
+      "A": 180,
+      "S": 400
+    }
+  }
+]
