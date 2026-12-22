@@ -1,7 +1,11 @@
 "use client";
 
 import React, { useCallback, useEffect, useState } from "react";
-import { BookOpen, Sparkles, Swords } from "lucide-react";
+import {
+  PxBookOpen,
+  PxSparkles,
+  PxSword,
+} from "@/components/PixelIcons";
 import type { PlayerSaveState } from "@/types/game";
 import { getSaveRepository } from "@/repositories";
 import {
@@ -14,6 +18,7 @@ import {
 import { sfx } from "@/lib/sfx";
 import { TopBar } from "@/components/TopBar";
 import { DailyModal } from "@/components/DailyModal";
+import { SettingsModal } from "@/components/SettingsModal";
 import { GachaTab } from "@/components/GachaTab";
 import { BestiaryTab } from "@/components/BestiaryTab";
 import { PuzzleTab } from "@/components/PuzzleTab";
@@ -30,6 +35,7 @@ export function GachaGameApp() {
   const [save, setSave] = useState<PlayerSaveState | null>(null);
   const [activeTab, setActiveTab] = useState<ActiveTab>("gacha");
   const [dailyOpen, setDailyOpen] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(false);
   const [toast, setToast] = useState<ToastMessage | null>(null);
   const [, setCatalogTick] = useState(0);
 
@@ -79,7 +85,7 @@ export function GachaGameApp() {
         sfxEnabled: nextEnabled,
       },
     });
-    notify(nextEnabled ? "Đã bật âm thanh 8-bit." : "Đã tắt âm thanh.", "info");
+    notify(nextEnabled ? "Đã bật âm thanh ZzFX." : "Đã tắt âm thanh.", "info");
   };
 
   const handleClaimDaily = () => {
@@ -125,11 +131,11 @@ export function GachaGameApp() {
 
   if (!save) {
     return (
-      <div className="flex min-h-screen items-center justify-center">
-        <div className="flex flex-col items-center gap-3 text-center">
-          <div className="h-12 w-12 animate-spin rounded-full border-4 border-slate-700 border-t-yellow-400" />
-          <p className="font-mono text-sm font-bold text-slate-300">
-            Đang tải dữ liệu Gacha Topia...
+      <div className="relative z-10 flex min-h-screen items-center justify-center p-4">
+        <div className="pixel-panel-wood flex flex-col items-center gap-3 rounded-2xl px-8 py-6 text-center">
+          <div className="h-10 w-10 animate-spin rounded-full border-4 border-[#6e482e] border-t-[#fbbf24]" />
+          <p className="font-display text-base font-bold text-[#fef3c7]">
+            Đang mở cổng Gacha Topia...
           </p>
         </div>
       </div>
@@ -145,18 +151,23 @@ export function GachaGameApp() {
     icon: React.ReactNode;
     badge?: number;
   }> = [
-    { id: "gacha", label: "Máy Gacha", icon: <Sparkles className="h-4 w-4" /> },
+    { id: "gacha", label: "Máy Gacha", icon: <PxSparkles className="h-4 w-4 sm:h-5 sm:w-5" /> },
     {
       id: "bestiary",
       label: "Bộ Sưu Tập",
-      icon: <BookOpen className="h-4 w-4" />,
+      icon: <PxBookOpen className="h-4 w-4 sm:h-5 sm:w-5" />,
       badge: evolvableCount > 0 ? evolvableCount : undefined,
     },
-    { id: "puzzle", label: "Ải Puzzle", icon: <Swords className="h-4 w-4" /> },
+    { id: "puzzle", label: "Ải Puzzle", icon: <PxSword className="h-4 w-4 sm:h-5 sm:w-5" /> },
   ];
 
+  const switchTab = (id: ActiveTab) => {
+    if (id !== activeTab) sfx.playTabSwitch();
+    setActiveTab(id);
+  };
+
   return (
-    <div className="flex min-h-screen flex-col pb-20 sm:pb-2">
+    <div className="relative z-10 flex min-h-screen flex-col pb-28 sm:pb-4">
       <TopBar
         coins={save.coins}
         dailyAvailable={dailyReady}
@@ -166,26 +177,24 @@ export function GachaGameApp() {
           setDailyOpen(true);
         }}
         onToggleSfx={handleToggleSfx}
-        onReset={handleReset}
+        onOpenSettings={() => {
+          sfx.playClick();
+          setSettingsOpen(true);
+        }}
       />
 
-      {/* Desktop Tabs */}
-      <nav className="mx-auto mt-3 hidden w-full max-w-[1920px] px-3 sm:block sm:px-6 lg:px-8">
-        <div className="grid grid-cols-3 gap-2 rounded-2xl border border-slate-800 bg-[#0b1227]/90 p-1.5">
+      {/* Desktop RPG Wooden Tab Plaques */}
+      <nav className="mx-auto mt-3 hidden w-full max-w-[1680px] px-3 sm:block sm:px-6 lg:px-8">
+        <div className="grid grid-cols-3 gap-3">
           {tabs.map((tab) => {
             const active = activeTab === tab.id;
             return (
               <button
                 key={tab.id}
                 type="button"
-                onClick={() => {
-                  sfx.playClick();
-                  setActiveTab(tab.id);
-                }}
-                className={`relative flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-extrabold transition ${
-                  active
-                    ? "bg-gradient-to-r from-yellow-400/90 to-amber-400/90 text-slate-950 shadow-[0_0_16px_rgba(250,204,21,0.3)]"
-                    : "text-slate-300 hover:bg-slate-800/80 hover:text-white"
+                onClick={() => switchTab(tab.id)}
+                className={`tab-plaque relative flex items-center justify-center gap-2.5 px-4 py-2.5 text-[15px] ${
+                  active ? "tab-plaque-active" : "tab-plaque-idle"
                 }`}
               >
                 {tab.icon}
@@ -193,7 +202,7 @@ export function GachaGameApp() {
                 {tab.badge && (
                   <span
                     title={`${tab.badge} chiến thú đủ mảnh tiến hóa!`}
-                    className="animate-evo-pulse inline-flex h-5 min-w-5 items-center justify-center rounded-full border border-emerald-200 bg-emerald-500 px-1.5 font-mono text-[10px] font-black text-slate-950 shadow-md"
+                    className="animate-evo-pulse inline-flex h-5 min-w-5 items-center justify-center rounded-full border-2 border-[#180e16] bg-emerald-400 px-1.5 font-num text-[11px] font-extrabold text-[#05251a] shadow-sm"
                   >
                     ↑{tab.badge}
                   </span>
@@ -205,13 +214,11 @@ export function GachaGameApp() {
       </nav>
 
       {/* Main Content */}
-      <main className="mx-auto flex w-full max-w-[1920px] flex-1 flex-col px-3 py-3 sm:px-6 sm:py-4 lg:px-8">
+      <main className="mx-auto flex w-full max-w-[1680px] flex-1 flex-col px-2.5 py-3 sm:px-6 sm:py-4 lg:px-8">
         {activeTab === "gacha" && (
           <GachaTab
             save={save}
             onUpdateSave={updateSave}
-            onOpenDaily={() => setDailyOpen(true)}
-            onDevAddCoins={handleDevAddCoins}
             onNotify={notify}
           />
         )}
@@ -222,15 +229,15 @@ export function GachaGameApp() {
           <PuzzleTab
             save={save}
             onUpdateSave={updateSave}
-            onGoToBestiary={() => setActiveTab("bestiary")}
+            onGoToBestiary={() => switchTab("bestiary")}
             onNotify={notify}
           />
         )}
       </main>
 
-      {/* Mobile Bottom Navigation */}
-      <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-800 bg-[#090f22]/95 px-2 pb-[env(safe-area-inset-bottom)] pt-1.5 backdrop-blur-md sm:hidden">
-        <div className="grid grid-cols-3 gap-1.5 pb-1.5">
+      {/* Mobile Bottom Wooden Dock */}
+      <nav className="fixed inset-x-0 bottom-0 z-40 px-2 pb-[calc(env(safe-area-inset-bottom)+0.45rem)] pt-1 sm:hidden">
+        <div className="pixel-panel-wood grid grid-cols-3 gap-1.5 rounded-2xl p-1.5">
           {tabs.map((tab) => {
             const active = activeTab === tab.id;
             return (
@@ -238,20 +245,15 @@ export function GachaGameApp() {
                 key={tab.id}
                 type="button"
                 aria-label={tab.label}
-                onClick={() => {
-                  sfx.playClick();
-                  setActiveTab(tab.id);
-                }}
-                className={`relative flex flex-col items-center justify-center gap-1 rounded-xl py-2 text-[11px] font-extrabold transition ${
-                  active
-                    ? "bg-yellow-400/20 text-yellow-300 border border-yellow-400/50"
-                    : "text-slate-400 border border-transparent"
+                onClick={() => switchTab(tab.id)}
+                className={`tab-plaque relative flex flex-col items-center justify-center gap-0.5 py-1.5 text-[11px] ${
+                  active ? "tab-plaque-active !translate-y-0" : "tab-plaque-idle"
                 }`}
               >
                 {tab.badge && (
                   <span
                     aria-label={`${tab.badge} chiến thú đủ mảnh tiến hóa`}
-                    className="animate-evo-pulse absolute right-3 top-1 inline-flex h-4 min-w-4 items-center justify-center rounded-full border border-emerald-100 bg-emerald-500 px-1 font-mono text-[9px] font-black text-slate-950"
+                    className="animate-evo-pulse absolute right-2 top-0.5 inline-flex h-4 min-w-4 items-center justify-center rounded-full border-2 border-[#180e16] bg-emerald-400 px-1 font-num text-[9px] font-extrabold text-[#05251a]"
                   >
                     ↑{tab.badge}
                   </span>
@@ -270,18 +272,27 @@ export function GachaGameApp() {
         save={save}
         onClose={() => setDailyOpen(false)}
         onClaimDaily={handleClaimDaily}
+      />
+
+      {/* Settings Modal (Dev Mode & Reset hidden here) */}
+      <SettingsModal
+        open={settingsOpen}
+        sfxEnabled={save.settings.sfxEnabled}
+        onClose={() => setSettingsOpen(false)}
+        onToggleSfx={handleToggleSfx}
         onDevAddCoins={handleDevAddCoins}
+        onReset={handleReset}
       />
 
       {/* Toast */}
       {toast && (
         <div
-          className={`fixed bottom-20 left-1/2 z-50 -translate-x-1/2 rounded-xl border px-4 py-2.5 text-xs font-extrabold shadow-2xl backdrop-blur-md animate-pop-in sm:bottom-6 ${
+          className={`fixed bottom-24 left-1/2 z-50 -translate-x-1/2 rounded-xl border-[3px] border-[#180e16] px-4 py-2.5 font-display text-sm font-bold shadow-[0_4px_0_#180e16] animate-pop-in sm:bottom-6 ${
             toast.tone === "success"
-              ? "border-emerald-400/80 bg-emerald-950/90 text-emerald-200"
+              ? "bg-emerald-400 text-[#05251a]"
               : toast.tone === "warn"
-                ? "border-amber-400/80 bg-amber-950/90 text-amber-200"
-                : "border-sky-400/70 bg-slate-900/95 text-sky-200"
+                ? "bg-amber-400 text-[#261405]"
+                : "bg-sky-300 text-[#082032]"
           }`}
         >
           {toast.text}

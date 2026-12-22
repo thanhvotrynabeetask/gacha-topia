@@ -1,0 +1,94 @@
+{
+  "id": "thuy_bong",
+  "name": "Giọt Sương Xanh",
+  "rarity": "C",
+  "element": "thuy",
+  "chroma": "#00FF00",
+  "chromaMode": "green",
+  "facing": "left",
+  "canvas_size": [
+    96,
+    96
+  ],
+  "avatar_size": [
+    48,
+    48
+  ],
+  "baseline_target_y": 90,
+  "lore": "Sinh linh nước tinh nghịch thích nhún nhảy mỗi khi nghe tiếng mưa.",
+  "ultimate_skill": "Bong Bóng Áp Suất",
+  "evolutions": [
+    {
+      "form": 1,
+      "name": "Giọt Sương Xanh",
+      "target_height_ratio": 0.58,
+      "range": [
+        0.5,
+        0.65
+      ]
+    },
+    {
+      "form": 2,
+      "name": "Thủy Tinh Cầu",
+      "target_height_ratio": 0.76,
+      "range": [
+        0.7,
+        0.83
+      ]
+    },
+    {
+      "form": 3,
+      "name": "Lam Triều Tinh",
+      "target_height_ratio": 0.91,
+      "range": [
+        0.85,
+        0.96
+      ]
+    }
+  ],
+  "locked_palette": {
+    "outline_outer": [
+      "#081024"
+    ],
+    "inner_line_dark": [
+      "#143263"
+    ],
+    "inner_line_soft": [
+      "#386799"
+    ],
+    "water_crystal": [
+      "#E8FAFF",
+      "#B0E4FF",
+      "#61B8F5",
+      "#2B7DD4",
+      "#18499C",
+      "#0E2761"
+    ],
+    "deep_coral": [
+      "#12214A",
+      "#223A78",
+      "#3D5BA6"
+    ],
+    "ice_energy": [
+      "#E6FFFF",
+      "#63F2FF",
+      "#28B8FF",
+      "#1472C4"
+    ],
+    "trident_gold": [
+      "#FFF0A6",
+      "#FFCB3D",
+      "#E08924",
+      "#99481B"
+    ],
+    "violet_tide": [
+      "#C79BFF",
+      "#8347E8",
+      "#4D2191"
+    ],
+    "specular_pop": [
+      "#FFFFFF"
+    ]
+  },
+  "palette_flat_count": 24
+}

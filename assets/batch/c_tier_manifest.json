@@ -1,0 +1,351 @@
+{
+  "batch": "C-tier",
+  "total": 34,
+  "qa_pass": 0,
+  "qa_fail": 0,
+  "ready_to_run": 0,
+  "awaiting_raw": 34,
+  "updatedAt": "2026-12-22T05:46:50.547Z",
+  "creatures": [
+    {
+      "id": "kim_be",
+      "name": "Thiết Giáp Bé",
+      "tier": "C",
+      "element": "kim",
+      "chroma": "#00FF00",
+      "skill": "Húc Khiên Bạc",
+      "status": "awaiting_raw",
+      "note": ""
+    },
+    {
+      "id": "moc_mam",
+      "name": "Mầm Gai Nhỏ",
+      "tier": "C",
+      "element": "moc",
+      "chroma": "#FF00FF",
+      "skill": "Hồi Sinh Lá Non",
+      "status": "awaiting_raw",
+      "note": ""
+    },
+    {
+      "id": "thuy_bong",
+      "name": "Giọt Sương Xanh",
+      "tier": "C",
+      "element": "thuy",
+      "chroma": "#00FF00",
+      "skill": "Bong Bóng Áp Suất",
+      "status": "awaiting_raw",
+      "note": ""
+    },
+    {
+      "id": "tho_soi",
+      "name": "Cục Sỏi Lì",
+      "tier": "C",
+      "element": "tho",
+      "chroma": "#00FF00",
+      "skill": "Lá Chắn Địa Nham",
+      "status": "awaiting_raw",
+      "note": ""
+    },
+    {
+      "id": "kim_oc_vit",
+      "name": "Ốc Vít Tí Hon",
+      "tier": "C",
+      "element": "kim",
+      "chroma": "#00FF00",
+      "skill": "Thiên Lôi Phạt",
+      "status": "awaiting_raw",
+      "note": ""
+    },
+    {
+      "id": "kim_chot",
+      "name": "Chốt Giáp Nhỏ",
+      "tier": "C",
+      "element": "kim",
+      "chroma": "#00FF00",
+      "skill": "Mưa Sao Bạch Kim",
+      "status": "awaiting_raw",
+      "note": ""
+    },
+    {
+      "id": "kim_se",
+      "name": "Chim Sẻ Thép",
+      "tier": "C",
+      "element": "kim",
+      "chroma": "#00FF00",
+      "skill": "Mưa Sao Bạch Kim",
+      "status": "awaiting_raw",
+      "note": ""
+    },
+    {
+      "id": "kim_cao_con",
+      "name": "Cáo Chì Tinh",
+      "tier": "C",
+      "element": "kim",
+      "chroma": "#00FF00",
+      "skill": "Kim Quang Trụ",
+      "status": "awaiting_raw",
+      "note": ""
+    },
+    {
+      "id": "kim_cuc",
+      "name": "Cục Nam Châm",
+      "tier": "C",
+      "element": "kim",
+      "chroma": "#00FF00",
+      "skill": "Mưa Sao Bạch Kim",
+      "status": "awaiting_raw",
+      "note": "Cảnh báo chroma: nam châm thép bạc + cực đỏ/xanh lam — CẤM xanh lá."
+    },
+    {
+      "id": "kim_trung",
+      "name": "Trùng Ánh Bạc",
+      "tier": "C",
+      "element": "kim",
+      "chroma": "#00FF00",
+      "skill": "Mưa Sao Bạch Kim",
+      "status": "awaiting_raw",
+      "note": ""
+    },
+    {
+      "id": "moc_nam",
+      "name": "Nấm Nhỏ Đỏ Chấm",
+      "tier": "C",
+      "element": "moc",
+      "chroma": "#FF00FF",
+      "skill": "Bão Bào Tử",
+      "status": "awaiting_raw",
+      "note": "Cảnh báo chroma: mũ nấm đỏ cam + chấm kem + cổ rêu xanh lá — CẤM hồng #FF00FF."
+    },
+    {
+      "id": "moc_la",
+      "name": "Lá Non Biết Bay",
+      "tier": "C",
+      "element": "moc",
+      "chroma": "#FF00FF",
+      "skill": "Bão Bào Tử",
+      "status": "awaiting_raw",
+      "note": "Cảnh báo chroma: phong điệp lá xanh ngọc chuyển vàng thu — CẤM hồng/tím hồng #FF00FF."
+    },
+    {
+      "id": "moc_co_nho",
+      "name": "Cỏ Ba Lá",
+      "tier": "C",
+      "element": "moc",
+      "chroma": "#FF00FF",
+      "skill": "Bão Bào Tử",
+      "status": "awaiting_raw",
+      "note": "Cảnh báo chroma: hoa cỏ ba lá trắng/vàng nhạt — CẤM hồng #FF00FF."
+    },
+    {
+      "id": "moc_hat_de",
+      "name": "Hạt Dẻ Lăn",
+      "tier": "C",
+      "element": "moc",
+      "chroma": "#FF00FF",
+      "skill": "Phước Lành Đại Ngàn",
+      "status": "awaiting_raw",
+      "note": ""
+    },
+    {
+      "id": "moc_bo_que",
+      "name": "Bọ Que Ngụy Trang",
+      "tier": "C",
+      "element": "moc",
+      "chroma": "#FF00FF",
+      "skill": "Màn Độc Cổ Thụ",
+      "status": "awaiting_raw",
+      "note": ""
+    },
+    {
+      "id": "moc_ech_co",
+      "name": "Ếch Lá Non",
+      "tier": "C",
+      "element": "moc",
+      "chroma": "#FF00FF",
+      "skill": "Phước Lành Đại Ngàn",
+      "status": "awaiting_raw",
+      "note": ""
+    },
+    {
+      "id": "thuy_giot",
+      "name": "Bong Bóng Nhỏ",
+      "tier": "C",
+      "element": "thuy",
+      "chroma": "#00FF00",
+      "skill": "Sóng Thần Cuộn",
+      "status": "awaiting_raw",
+      "note": ""
+    },
+    {
+      "id": "thuy_ca_vang",
+      "name": "Cá Vàng Bé",
+      "tier": "C",
+      "element": "thuy",
+      "chroma": "#00FF00",
+      "skill": "Sóng Thần Cuộn",
+      "status": "awaiting_raw",
+      "note": ""
+    },
+    {
+      "id": "thuy_so",
+      "name": "Sò Ngọc Bé",
+      "tier": "C",
+      "element": "thuy",
+      "chroma": "#00FF00",
+      "skill": "Hải Trụ Phun Trào",
+      "status": "awaiting_raw",
+      "note": ""
+    },
+    {
+      "id": "thuy_su",
+      "name": "Sứa Trôi Sương",
+      "tier": "C",
+      "element": "thuy",
+      "chroma": "#00FF00",
+      "skill": "Sóng Thần Cuộn",
+      "status": "awaiting_raw",
+      "note": ""
+    },
+    {
+      "id": "thuy_vit",
+      "name": "Vịt Mưa Vàng",
+      "tier": "C",
+      "element": "thuy",
+      "chroma": "#00FF00",
+      "skill": "Hải Trụ Phun Trào",
+      "status": "awaiting_raw",
+      "note": "Cảnh báo chroma: vịt mưa áo vàng cam/xanh lam biển — CẤM xanh lá."
+    },
+    {
+      "id": "thuy_tuyet",
+      "name": "Bông Tuyết Sống",
+      "tier": "C",
+      "element": "thuy",
+      "chroma": "#00FF00",
+      "skill": "Hải Trụ Phun Trào",
+      "status": "awaiting_raw",
+      "note": ""
+    },
+    {
+      "id": "hoa_dom",
+      "name": "Đốm Lửa Nhỏ",
+      "tier": "C",
+      "element": "hoa",
+      "chroma": "#00FF00",
+      "skill": "Thiên Thạch Viêm",
+      "status": "awaiting_raw",
+      "note": ""
+    },
+    {
+      "id": "hoa_ga",
+      "name": "Gà Chíp Lửa",
+      "tier": "C",
+      "element": "hoa",
+      "chroma": "#00FF00",
+      "skill": "Đại Bộc Phá",
+      "status": "awaiting_raw",
+      "note": ""
+    },
+    {
+      "id": "hoa_bo",
+      "name": "Bọ Than Đỏ",
+      "tier": "C",
+      "element": "hoa",
+      "chroma": "#00FF00",
+      "skill": "Đại Bộc Phá",
+      "status": "awaiting_raw",
+      "note": ""
+    },
+    {
+      "id": "hoa_soc",
+      "name": "Sóc Hạt Lửa",
+      "tier": "C",
+      "element": "hoa",
+      "chroma": "#00FF00",
+      "skill": "Thiên Thạch Viêm",
+      "status": "awaiting_raw",
+      "note": ""
+    },
+    {
+      "id": "hoa_than",
+      "name": "Cục Than Biết Cười",
+      "tier": "C",
+      "element": "hoa",
+      "chroma": "#00FF00",
+      "skill": "Đại Bộc Phá",
+      "status": "awaiting_raw",
+      "note": ""
+    },
+    {
+      "id": "hoa_ran_con",
+      "name": "Rắn Tro Nhỏ",
+      "tier": "C",
+      "element": "hoa",
+      "chroma": "#00FF00",
+      "skill": "Cột Lửa Địa Ngục",
+      "status": "awaiting_raw",
+      "note": ""
+    },
+    {
+      "id": "tho_cat",
+      "name": "Cục Cát Bé",
+      "tier": "C",
+      "element": "tho",
+      "chroma": "#00FF00",
+      "skill": "Bá Vương Nghiền Đá",
+      "status": "awaiting_raw",
+      "note": ""
+    },
+    {
+      "id": "tho_kien",
+      "name": "Kiến Đất Chăm Chỉ",
+      "tier": "C",
+      "element": "tho",
+      "chroma": "#00FF00",
+      "skill": "Thiên Nham Gai",
+      "status": "awaiting_raw",
+      "note": ""
+    },
+    {
+      "id": "tho_cuc_dat",
+      "name": "Củ Khoai Đá",
+      "tier": "C",
+      "element": "tho",
+      "chroma": "#00FF00",
+      "skill": "Bá Vương Nghiền Đá",
+      "status": "awaiting_raw",
+      "note": ""
+    },
+    {
+      "id": "tho_chim_dat",
+      "name": "Chim Đất Nâu",
+      "tier": "C",
+      "element": "tho",
+      "chroma": "#00FF00",
+      "skill": "Thiên Nham Gai",
+      "status": "awaiting_raw",
+      "note": "Cảnh báo chroma: chim đất nâu cát/vàng đất khô — CẤM cỏ xanh lá."
+    },
+    {
+      "id": "tho_te_con",
+      "name": "Tê Giác Con",
+      "tier": "C",
+      "element": "tho",
+      "chroma": "#00FF00",
+      "skill": "Địa Chấn Tối Thượng",
+      "status": "awaiting_raw",
+      "note": ""
+    },
+    {
+      "id": "tho_cao_cat",
+      "name": "Cáo Cát Nhỏ",
+      "tier": "C",
+      "element": "tho",
+      "chroma": "#00FF00",
+      "skill": "Bá Vương Nghiền Đá",
+      "status": "awaiting_raw",
+      "note": ""
+    }
+  ]
+}

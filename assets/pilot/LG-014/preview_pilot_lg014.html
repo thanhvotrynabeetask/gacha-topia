@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pilot Preview • LG-014 Bạch Kim Thần Long</title>
+  <style>
+    :root {
+      --bg-night-top: #121a30;
+      --bg-night-bot: #1e2b4d;
+      --bg-parchment: #f5ecd8;
+      --wood: #3d2417;
+      --wood-dark: #25150f;
+      --brass: #e5a93c;
+      --ink: #120b14;
+      --cream: #fdf4e3;
+      --muted: #cbb497;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+      color: var(--cream);
+      background:
+        radial-gradient(circle at 20% 0%, rgba(62, 232, 255, 0.14), transparent 45%),
+        radial-gradient(circle at 82% 10%, rgba(194, 136, 255, 0.14), transparent 42%),
+        linear-gradient(180deg, #12162b 0%, #1d142c 100%);
+      padding: 20px;
+    }
+
+    .app {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      gap: 16px;
+    }
+
+    .panel {
+      background: linear-gradient(180deg, #4b2d1d 0%, #341f14 100%);
+      border: 3px solid var(--ink);
+      border-radius: 16px;
+      padding: 16px 20px;
+      box-shadow: inset 0 2px 0 rgba(255, 224, 178, 0.2), 0 5px 0 var(--ink);
+    }
+
+    header.panel {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border: 2px solid var(--ink);
+      border-radius: 6px;
+      background: #78350f;
+      color: #fef08a;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+    }
+
+    h1 {
+      margin: 4px 0 0;
+      font-size: 22px;
+      line-height: 1.2;
+      color: #fff3cf;
+    }
+
+    .sub {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .grid-main {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 860px) {
+      .grid-main { grid-template-columns: 1fr; }
+    }
+
+    .stage-wrap {
+      position: relative;
+      height: 440px;
+      border: 3px solid var(--ink);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 4px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    .bg-night {
+      background: linear-gradient(180deg, var(--bg-night-top) 0%, var(--bg-night-bot) 75%, #0d1324 100%);
+    }
+    .bg-parchment {
+      background-color: var(--bg-parchment);
+      background-image: radial-gradient(ellipse at 50% 25%, #fffaf0 0%, #ead7b1 100%);
+      color: #2b1a10;
+    }
+    .bg-checker {
+      background-color: #d4d4d8;
+      background-image:
+        linear-gradient(45deg, #b4b4bc 25%, transparent 25%),
+        linear-gradient(-45deg, #b4b4bc 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #b4b4bc 75%),
+        linear-gradient(-45deg, transparent 75%, #b4b4bc 75%);
+      background-size: 24px 24px;
+      background-position: 0 0, 0 12px, 12px -12px, -12px 0;
+    }
+
+    /* CSS ground shadow separated from PNG */
+    .ground-shadow {
+      position: absolute;
+      bottom: 48px;
+      width: 150px;
+      height: 24px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse, rgba(6, 8, 18, 0.55) 0%, transparent 72%);
+      pointer-events: none;
+      transition: transform 0.25s ease;
+    }
+
+    /* Drifting diamond dust particles */
+    .dust-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .dust {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background: #e6ffff;
+      box-shadow: 0 0 8px #3ee8ff;
+      transform: rotate(45deg);
+      opacity: 0;
+      animation: drift 3.6s ease-in-out infinite;
+    }
+    @keyframes drift {
+      0% { opacity: 0; transform: translateY(18px) rotate(45deg) scale(0.6); }
+      35% { opacity: 0.9; }
+      100% { opacity: 0; transform: translateY(-42px) rotate(45deg) scale(1.1); }
+    }
+
+    .sprite-box {
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 2;
+      animation: bob 2.4s ease-in-out infinite;
+    }
+    @keyframes bob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .sprite-box img {
+      display: block;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      transform-origin: center center;
+    }
+
+    .sprite-box.silhouette img {
+      filter: brightness(0) saturate(0) opacity(0.95) drop-shadow(0 0 0 #111827);
+    }
+
+    .grid-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      display: none;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.22) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.22) 1px, transparent 1px);
+    }
+    .grid-overlay.on { display: block; }
+
+    .missing-note {
+      position: relative;
+      z-index: 3;
+      max-width: 320px;
+      text-align: center;
+      padding: 16px 18px;
+      border: 2px dashed rgba(254, 240, 138, 0.65);
+      border-radius: 12px;
+      background: rgba(18, 22, 42, 0.88);
+      color: #fef3c7;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      align-items: center;
+    }
+
+    button {
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 7px 12px;
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      color: #fef3c7;
+      background: #2b1d2e;
+      box-shadow: 0 3px 0 var(--ink);
+      transition: transform 80ms ease, filter 120ms ease;
+    }
+    button:hover { filter: brightness(1.12); }
+    button:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
+    button.active {
+      background: linear-gradient(180deg, #fde047 0%, #f59e0b 100%);
+      color: #241305;
+    }
+
+    .right-col {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .parchment-card {
+      background: var(--bg-parchment);
+      color: #2c1b10;
+      border: 3px solid var(--ink);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .parchment-card h2 {
+      margin: 0 0 8px;
+      font-size: 15px;
+      color: #4a2c1c;
+    }
+
+    .avatar-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .avatar-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 8px;
+      border: 2px solid #8f6840;
+      border-radius: 10px;
+      background: #fff9ec;
+      cursor: pointer;
+    }
+    .avatar-card.active {
+      border-color: #d97706;
+      background: #fef3c7;
+      box-shadow: 0 0 0 2px #fbbf24;
+    }
+    .avatar-card img {
+      width: 48px;
+      height: 48px;
+      image-rendering: pixelated;
+      background: #121a30;
+      border: 2px solid var(--ink);
+      border-radius: 6px;
+    }
+
+    .dropzone {
+      border: 2px dashed #92400e;
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+      background: #fff7e2;
+      color: #5c3618;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .dropzone.drag { background: #fef08a; }
+    .compare-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .compare-slot {
+      height: 112px;
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      background: #121a30;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      color: #cbd5e1;
+      overflow: hidden;
+    }
+    .compare-slot img {
+      width: 84px;
+      height: 84px;
+      image-rendering: pixelated;
+      object-fit: contain;
+    }
+
+    .palette-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 8px;
+    }
+    .swatch {
+      width: 22px;
+      height: 22px;
+      border: 2px solid var(--ink);
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="panel">
+      <div>
+        <span class="badge">LG-014 • S • LEGENDARY • KIM</span>
+        <h1>Bạch Kim Thần Long — Pilot Full Re-design</h1>
+        <p class="sub">
+          Cung Điện Bạch Kim • Tuyệt kỹ: <strong>Thiên Lôi Phạt</strong> •
+          “Mỗi lần vỗ cánh để lại bụi kim cương lấp lánh suốt cả đêm.”
+        </p>
+      </div>
+      <div class="sub">Canvas: <strong>96×96 px</strong> • Alpha nhị phân • FACING: <strong>left</strong></div>
+    </header>
+
+    <div class="grid-main">
+      <!-- Left: Interactive Stage -->
+      <section class="panel">
+        <div id="stage" class="stage-wrap bg-night">
+          <div class="dust-layer" id="dustLayer"></div>
+          <div class="ground-shadow" id="groundShadow"></div>
+
+          <div id="spriteBox" class="sprite-box">
+            <img id="mainSprite" src="lg014_form1_96.png" alt="LG-014 sprite" width="96" height="96" />
+            <div id="gridOverlay" class="grid-overlay"></div>
+          </div>
+
+          <div id="missingNote" class="missing-note" style="display:none;">
+            <strong>Chưa có file <code>lg014_form<span id="missForm">1</span>_96.png</code></strong><br />
+            Đang ở <strong>Mode B</strong>: hãy đặt <code>raw_form1..3.png</code> vào thư mục này rồi chạy
+            <code>python pipeline_pixel_qa.py</code> để xuất sprite thật.
+          </div>
+        </div>
+
+        <div class="controls">
+          <span style="font-size:12px;color:var(--muted);font-weight:700;">Dạng:</span>
+          <button data-form="1" class="active">Dạng 1</button>
+          <button data-form="2">Dạng 2</button>
+          <button data-form="3">Dạng 3</button>
+
+          <span style="font-size:12px;color:var(--muted);font-weight:700;margin-left:8px;">Zoom:</span>
+          <button data-zoom="1">1x</button>
+          <button data-zoom="2">2x</button>
+          <button data-zoom="3" class="active">3x</button>
+          <button data-zoom="4">4x</button>
+        </div>
+
+        <div class="controls">
+          <span style="font-size:12px;color:var(--muted);font-weight:700;">Nền:</span>
+          <button data-bg="bg-night" class="active">Cung Điện Bạch Kim</button>
+          <button data-bg="bg-parchment">Giấy Cổ</button>
+          <button data-bg="bg-checker">Ca-rô Alpha</button>
+
+          <button id="toggleSil" style="margin-left:auto;">Silhouette Test</button>
+          <button id="toggleGrid">Pixel Grid 1px</button>
+        </div>
+      </section>
+
+      <!-- Right: Cổ Thư DNA & Compare -->
+      <aside class="right-col">
+        <div class="parchment-card">
+          <h2>Thumbnails 48×48 (Crop Cận Đầu/Sừng)</h2>
+          <div class="avatar-row">
+            <div class="avatar-card active" data-form="1">
+              <img src="lg014_form1_avatar_48.png" alt="Avatar Dạng 1" onerror="this.style.opacity='0.2'" />
+              <strong>Ấu Long</strong>
+              <span style="font-size:10px;">50–65%</span>
+            </div>
+            <div class="avatar-card" data-form="2">
+              <img src="lg014_form2_avatar_48.png" alt="Avatar Dạng 2" onerror="this.style.opacity='0.2'" />
+              <strong>Chiến Long</strong>
+              <span style="font-size:10px;">70–83%</span>
+            </div>
+            <div class="avatar-card" data-form="3">
+              <img src="lg014_form3_avatar_48.png" alt="Avatar Dạng 3" onerror="this.style.opacity='0.2'" />
+              <strong>Vĩnh Hằng</strong>
+              <span style="font-size:10px;">85–96%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="parchment-card">
+          <h2>So sánh Trước / Sau (Kéo-thả sprite cũ)</h2>
+          <div id="dropzone" class="dropzone">
+            Kéo-thả sprite cũ vào đây (hoặc bấm để chọn file) để đặt cạnh bản Pilot mới
+            <input id="fileInput" type="file" accept="image/*" style="display:none;" />
+          </div>
+          <div class="compare-pair">
+            <div class="compare-slot" id="oldSlot">
+              <span>Sprite cũ</span>
+            </div>
+            <div class="compare-slot">
+              <img id="newCompare" src="lg014_form1_96.png" alt="Pilot mới" onerror="this.style.opacity='0.2'" />
+              <span>Pilot LG-014</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="parchment-card">
+          <h2>Locked Palette (25 / 32 màu — Cấm Xanh Lá)</h2>
+          <div class="palette-grid" id="paletteGrid"></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    const PALETTE = [
+      "#0B091A", "#1F2852", "#525B85",
+      "#F4F8FF", "#D6E5FF", "#96B6E8", "#5A7CB5", "#36477C", "#202752",
+      "#181A3D", "#272B59", "#3D457E",
+      "#FFF4A8", "#FFCB2E", "#EB851C", "#A14222", "#5E231D",
+      "#E6FFFF", "#3EE8FF", "#1291EB", "#1356B5",
+      "#C288FF", "#793CE0", "#4B1F8F",
+      "#FFFFFF"
+    ];
+
+    const pGrid = document.getElementById("paletteGrid");
+    PALETTE.forEach(hex => {
+      const s = document.createElement("div");
+      s.className = "swatch";
+      s.style.background = hex;
+      s.title = hex;
+      pGrid.appendChild(s);
+    });
+
+    // Spawn diamond dust particles
+    const dustLayer = document.getElementById("dustLayer");
+    for (let i = 0; i < 14; i++) {
+      const d = document.createElement("div");
+      d.className = "dust";
+      d.style.left = (12 + Math.random() * 76) + "%";
+      d.style.top = (18 + Math.random() * 64) + "%";
+      d.style.animationDelay = (Math.random() * 3.2).toFixed(2) + "s";
+      dustLayer.appendChild(d);
+    }
+
+    let currentForm = 1;
+    let currentZoom = 3;
+    const stage = document.getElementById("stage");
+    const spriteBox = document.getElementById("spriteBox");
+    const mainSprite = document.getElementById("mainSprite");
+    const newCompare = document.getElementById("newCompare");
+    const gridOverlay = document.getElementById("gridOverlay");
+    const missingNote = document.getElementById("missingNote");
+    const missForm = document.getElementById("missForm");
+    const groundShadow = document.getElementById("groundShadow");
+
+    function updateSprite() {
+      const src = `lg014_form${currentForm}_96.png`;
+      mainSprite.style.display = "block";
+      missingNote.style.display = "none";
+      mainSprite.src = src;
+      newCompare.src = src;
+      newCompare.style.opacity = "1";
+      applyZoom();
+      document.querySelectorAll("[data-form]").forEach(el => {
+        el.classList.toggle("active", Number(el.dataset.form) === currentForm);
+      });
+    }
+
+    function applyZoom() {
+      const px = 96 * currentZoom;
+      mainSprite.style.width = px + "px";
+      mainSprite.style.height = px + "px";
+      gridOverlay.style.backgroundSize = `${currentZoom}px ${currentZoom}px`;
+      groundShadow.style.width = Math.round(52 * currentZoom * (0.75 + currentForm * 0.14)) + "px";
+    }
+
+    mainSprite.addEventListener("error", () => {
+      mainSprite.style.display = "none";
+      gridOverlay.classList.remove("on");
+      missForm.textContent = String(currentForm);
+      missingNote.style.display = "block";
+    });
+
+    document.querySelectorAll("[data-form]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentForm = Number(btn.dataset.form);
+        updateSprite();
+      });
+    });
+
+    document.querySelectorAll("[data-zoom]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentZoom = Number(btn.dataset.zoom);
+        document.querySelectorAll("[data-zoom]").forEach(b => b.classList.toggle("active", b === btn));
+        applyZoom();
+      });
+    });
+
+    document.querySelectorAll("[data-bg]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        stage.classList.remove("bg-night", "bg-parchment", "bg-checker");
+        stage.classList.add(btn.dataset.bg);
+        document.querySelectorAll("[data-bg]").forEach(b => b.classList.toggle("active", b === btn));
+      });
+    });
+
+    document.getElementById("toggleSil").addEventListener("click", (e) => {
+      const on = spriteBox.classList.toggle("silhouette");
+      e.target.classList.toggle("active", on);
+    });
+
+    document.getElementById("toggleGrid").addEventListener("click", (e) => {
+      const on = gridOverlay.classList.toggle("on");
+      e.target.classList.toggle("active", on);
+    });
+
+    // Drag & drop old sprite comparison
+    const dropzone = document.getElementById("dropzone");
+    const fileInput = document.getElementById("fileInput");
+    const oldSlot = document.getElementById("oldSlot");
+    function loadOldFile(file) {
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      oldSlot.innerHTML = `<img src="${url}" alt="Old sprite" /><span>${file.name}</span>`;
+    }
+    dropzone.addEventListener("click", () => fileInput.click());
+    fileInput.addEventListener("change", e => loadOldFile(e.target.files[0]));
+    dropzone.addEventListener("dragover", e => { e.preventDefault(); dropzone.classList.add("drag"); });
+    dropzone.addEventListener("dragleave", () => dropzone.classList.remove("drag"));
+    dropzone.addEventListener("drop", e => {
+      e.preventDefault();
+      dropzone.classList.remove("drag");
+      loadOldFile(e.dataTransfer.files[0]);
+    });
+
+    updateSprite();
+  </script>
+</body>
+</html>

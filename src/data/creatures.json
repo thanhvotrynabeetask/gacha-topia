@@ -815,6 +815,16 @@
     "cost": 6,
     "frameSize": 64,
     "spriteSheet": "/sprites/kim_long_vuong.png",
+    "stageSprites": {
+      "1": "/sprites/kim_long_vuong_f1_96.png",
+      "2": "/sprites/kim_long_vuong_f2_96.png",
+      "3": "/sprites/kim_long_vuong_f3_96.png"
+    },
+    "stageAvatars": {
+      "1": "/sprites/kim_long_vuong_f1_avatar_48.png",
+      "2": "/sprites/kim_long_vuong_f2_avatar_48.png",
+      "3": "/sprites/kim_long_vuong_f3_avatar_48.png"
+    },
     "animations": {
       "idle": {
         "row": 0,

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Gacha Topia • Batch Progress Dashboard (87 Chiến Thú)</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;padding:20px;font-family:"Be Vietnam Pro",system-ui,sans-serif;background:#171024;color:#fdf4e3}
+  .wrap{max-width:1380px;margin:0 auto}
+  .hero{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;padding:16px 20px;border:3px solid #0d0812;border-radius:16px;background:linear-gradient(180deg,#4a2c1c,#301c14);box-shadow:0 5px 0 #0d0812}
+  h1{margin:0;font-size:22px;color:#fde047}
+  .sub{margin:6px 0 0;font-size:12px;color:#e5cba8;line-height:1.5}
+  .stats-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .pill{padding:8px 12px;border:2px solid #0d0812;border-radius:10px;background:#261a2c;font-size:12px;font-weight:800}
+  .pill strong{color:#fde047;margin-left:4px;font-variant-numeric:tabular-nums}
+  .filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 18px;padding:12px 14px;border:3px solid #0d0812;border-radius:14px;background:#24182b}
+  .filters select,.filters input{font:inherit;font-size:12px;font-weight:700;padding:7px 10px;border:2px solid #0d0812;border-radius:8px;background:#140d1a;color:#fdf4e3}
+  .filters input{min-width:210px;flex:1}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(295px,1fr));gap:12px}
+  .card{border:3px solid #0d0812;border-radius:14px;padding:12px;background:#261a2c;box-shadow:0 4px 0 #0d0812;display:flex;flex-direction:column;gap:8px}
+  .card.qa_pass{border-color:#34d399;background:#192b28}
+  .card.qa_fail{border-color:#f43f5e;background:#2f1620}
+  .card.ready_to_run{border-color:#38bdf8;background:#182438}
+  .head{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
+  .tags{display:flex;gap:4px;align-items:center}
+  .tier{font-size:10px;font-weight:900;padding:2px 6px;border-radius:5px;border:2px solid #0d0812;background:#78350f;color:#fef08a}
+  .tier-A{background:#581c87;color:#e9d5ff}.tier-B{background:#0c4a6e;color:#bae6fd}.tier-C{background:#334155;color:#e2e8f0}
+  .el{font-size:10px;font-weight:800;padding:2px 6px;border-radius:5px;border:2px solid #0d0812}
+  .el-kim{background:#cbd5e1;color:#0f172a}.el-moc{background:#4ade80;color:#052e16}.el-thuy{background:#38bdf8;color:#082f49}.el-hoa{background:#fb923c;color:#431407}.el-tho{background:#f59e0b;color:#451a03}
+  .chroma{font-size:10px;font-weight:800;padding:2px 5px;border-radius:4px;border:1px solid #0d0812}
+  .status{font-size:10px;font-weight:800;padding:2px 7px;border-radius:5px;border:2px solid #0d0812}
+  .st-qa_pass{background:#34d399;color:#05251a}.st-qa_fail{background:#f43f5e;color:#fff}.st-ready_to_run{background:#38bdf8;color:#051a2e}.st-awaiting_raw{background:#4a3b52;color:#fde68a}
+  h3{margin:0;font-size:15px;color:#fff3cf}
+  .meta{font-size:11px;color:#d6be9c}
+  .note{font-size:10px;color:#fde68a;background:#3a2712;border:1px solid #d97706;border-radius:6px;padding:4px 6px}
+  .thumbs{display:flex;gap:6px;justify-content:center;padding:8px;background:#121a30;border:2px solid #0d0812;border-radius:10px}
+  .thumbs img{width:76px;height:76px;image-rendering:pixelated;object-fit:contain}
+  .ph{min-height:80px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:11px;color:#cbb497;background:#1a1220;border:2px dashed #6e482e;border-radius:10px;padding:8px}
+  .actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+  .btn{font:inherit;font-size:11px;font-weight:800;padding:5px 8px;border:2px solid #0d0812;border-radius:7px;background:#3d2417;color:#fde68a;text-decoration:none;cursor:pointer}
+  .btn:hover{filter:brightness(1.15)}
+  code{background:#120b18;padding:1px 4px;border-radius:4px;font-size:10px;color:#bae6fd}
+  .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#34d399;color:#05251a;font-weight:800;font-size:12px;padding:8px 14px;border:2px solid #0d0812;border-radius:10px;display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <h1>Batch Progress Dashboard — Gacha Topia (87 Chiến Thú)</h1>
+      <p class="sub">
+        Chạy 1 lượt cuối sau khi fill ảnh: <code>node scripts/batch_sprite_pipeline.mjs --all --sync-game --wire-json</code><br/>
+        Hệ Mộc dùng chroma <code>#FF00FF</code> • Kim/Thủy/Hỏa/Thổ dùng chroma <code>#00FF00</code>
+      </p>
+    </div>
+    <div style="text-align:right">
+      <div style="font-size:22px;font-weight:900;color:#34d399;font-variant-numeric:tabular-nums">
+        1 / 87
+      </div>
+      <div style="font-size:11px;color:#d6be9c">Đã QA PASS</div>
+    </div>
+  </div>
+
+  <div class="stats-row" id="tierStats"></div>
+
+  <div class="filters">
+    <select id="fTier"><option value="all">Tất cả Tier</option></select>
+    <select id="fEl">
+      <option value="all">Tất cả Hệ</option>
+      <option value="kim">Kim (#00FF00)</option>
+      <option value="moc">Mộc (#FF00FF)</option>
+      <option value="thuy">Thủy (#00FF00)</option>
+      <option value="hoa">Hỏa (#00FF00)</option>
+      <option value="tho">Thổ (#00FF00)</option>
+    </select>
+    <select id="fStatus">
+      <option value="all">Tất cả Trạng thái</option>
+      <option value="awaiting_raw">Chưa có raw</option>
+      <option value="ready_to_run">Chờ chạy (đủ 3 raw)</option>
+      <option value="qa_pass">QA PASS</option>
+      <option value="qa_fail">QA FAIL</option>
+    </select>
+    <input id="fSearch" placeholder="Tìm theo tên hoặc id..." />
+    <span id="shownCount" style="font-size:12px;font-weight:700;color:#fde68a"></span>
+  </div>
+
+  <div class="grid" id="grid"></div>
+</div>
+<div class="toast" id="toast">Đã sao chép!</div>
+
+<script>
+const CREATURES = [{"id":"kim_ky_lan","name":"Hoàng Kim Lân","tier":"S","element":"kim","chroma":"#00FF00","skill":"Kim Quang Trảm Thế","status":"awaiting_raw","note":""},{"id":"hoa_de","name":"Hỏa Đế Vương","tier":"S","element":"hoa","chroma":"#00FF00","skill":"Siêu Tân Tinh Diệt","status":"awaiting_raw","note":""},{"id":"kim_de","name":"Thánh Kiếm Đế","tier":"S","element":"kim","chroma":"#00FF00","skill":"Kim Quang Trụ","status":"awaiting_raw","note":""},{"id":"kim_long_vuong","name":"Bạch Kim Thần Long","tier":"S","element":"kim","chroma":"#00FF00","skill":"Thiên Lôi Phạt","status":"qa_pass","note":""},{"id":"moc_than","name":"Cổ Thụ Thần Vương","tier":"S","element":"moc","chroma":"#FF00FF","skill":"Bão Bào Tử","status":"awaiting_raw","note":""},{"id":"moc_phung","name":"Thanh Phượng Rừng Thiêng","tier":"S","element":"moc","chroma":"#FF00FF","skill":"Bão Bào Tử","status":"awaiting_raw","note":""},{"id":"thuy_de","name":"Hải Hoàng Poseidon","tier":"S","element":"thuy","chroma":"#00FF00","skill":"Bão Băng Vĩnh Cửu","status":"awaiting_raw","note":""},{"id":"thuy_ky_lan","name":"Huyền Thủy Kỳ Lân","tier":"S","element":"thuy","chroma":"#00FF00","skill":"Sóng Thần Cuộn","status":"awaiting_raw","note":""},{"id":"hoa_long_chua","name":"Xích Long Mặt Trời","tier":"S","element":"hoa","chroma":"#00FF00","skill":"Đại Bộc Phá","status":"awaiting_raw","note":""},{"id":"hoa_ky_lan","name":"Viêm Hoàng Kỳ Lân","tier":"S","element":"hoa","chroma":"#00FF00","skill":"Thiên Thạch Viêm","status":"awaiting_raw","note":""},{"id":"tho_than","name":"Cự Nham Thái Tổ","tier":"S","element":"tho","chroma":"#00FF00","skill":"Địa Chấn Tối Thượng","status":"awaiting_raw","note":""},{"id":"tho_huyen_vu","name":"Hoàng Thổ Huyền Vũ","tier":"S","element":"tho","chroma":"#00FF00","skill":"Bá Vương Nghiền Đá","status":"awaiting_raw","note":""},{"id":"thuy_long","name":"Giao Long Băng","tier":"A","element":"thuy","chroma":"#00FF00","skill":"Hàn Triều Cuồng Nộ","status":"awaiting_raw","note":""},{"id":"hoa_phung","name":"Xích Hỏa Điểu","tier":"A","element":"hoa","chroma":"#00FF00","skill":"Thiên Hỏa Vũ Khúc","status":"awaiting_raw","note":""},{"id":"kim_ho","name":"Bạch Hổ Kiếm","tier":"A","element":"kim","chroma":"#00FF00","skill":"Mưa Sao Bạch Kim","status":"awaiting_raw","note":""},{"id":"kim_giap_tuong","name":"Chiến Tướng Quang Kim","tier":"A","element":"kim","chroma":"#00FF00","skill":"Thiên Lôi Phạt","status":"awaiting_raw","note":""},{"id":"kim_kiet","name":"Lôi Ưng Tốc Đạn","tier":"A","element":"kim","chroma":"#00FF00","skill":"Thiên Lôi Phạt","status":"awaiting_raw","note":""},{"id":"moc_long","name":"Mộc Long Cổ Tự","tier":"A","element":"moc","chroma":"#FF00FF","skill":"Phước Lành Đại Ngàn","status":"awaiting_raw","note":""},{"id":"moc_chien_binh","name":"Kỵ Sĩ Gai Xanh","tier":"A","element":"moc","chroma":"#FF00FF","skill":"Màn Độc Cổ Thụ","status":"awaiting_raw","note":""},{"id":"moc_diep","name":"Tiên Bướm Dạ Quang","tier":"A","element":"moc","chroma":"#FF00FF","skill":"Phước Lành Đại Ngàn","status":"awaiting_raw","note":"Cảnh báo chroma: dù tên 'Bảy Sắc', dùng cánh xanh ngọc/vàng/lam/trắng — CẤM hồng cánh sen #FF00FF."},{"id":"thuy_huyen","name":"Hải Xà Bóng Đêm","tier":"A","element":"thuy","chroma":"#00FF00","skill":"Sóng Thần Cuộn","status":"awaiting_raw","note":""},{"id":"thuy_bach_tuoc","name":"Bạch Tuộc Tinh Quang","tier":"A","element":"thuy","chroma":"#00FF00","skill":"Bão Băng Vĩnh Cửu","status":"awaiting_raw","note":""},{"id":"thuy_bang_hau","name":"Tuyết Lang Băng Giá","tier":"A","element":"thuy","chroma":"#00FF00","skill":"Bão Băng Vĩnh Cửu","status":"awaiting_raw","note":""},{"id":"hoa_kiem_si","name":"Hỏa Kiếm Hiệp Khách","tier":"A","element":"hoa","chroma":"#00FF00","skill":"Cột Lửa Địa Ngục","status":"awaiting_raw","note":""},{"id":"hoa_bo_cap","name":"Bọ Cạp Hỏa Diệm","tier":"A","element":"hoa","chroma":"#00FF00","skill":"Thiên Thạch Viêm","status":"awaiting_raw","note":""},{"id":"hoa_te_giac","name":"Tê Giác Nham Thạch","tier":"A","element":"hoa","chroma":"#00FF00","skill":"Cột Lửa Địa Ngục","status":"awaiting_raw","note":""},{"id":"tho_su_tu","name":"Sư Tử Sa Mạc","tier":"A","element":"tho","chroma":"#00FF00","skill":"Bá Vương Nghiền Đá","status":"awaiting_raw","note":""},{"id":"tho_ma_thuat","name":"Phù Thủy Cổ Địa","tier":"A","element":"tho","chroma":"#00FF00","skill":"Địa Chấn Tối Thượng","status":"awaiting_raw","note":""},{"id":"tho_chim_da","name":"Điểu Đá Thiên Niên","tier":"A","element":"tho","chroma":"#00FF00","skill":"Thiên Nham Gai","status":"awaiting_raw","note":""},{"id":"hoa_ti","name":"Tia Lửa Con","tier":"B","element":"hoa","chroma":"#00FF00","skill":"Vuốt Lửa Chớp","status":"awaiting_raw","note":""},{"id":"kim_ung","name":"Ưng Thép Bạc","tier":"B","element":"kim","chroma":"#00FF00","skill":"Mưa Lông Thép","status":"awaiting_raw","note":""},{"id":"moc_ho","name":"Hồ Ly Rừng","tier":"B","element":"moc","chroma":"#FF00FF","skill":"Vũ Điệu Rừng Xanh","status":"awaiting_raw","note":""},{"id":"tho_giap","name":"Tê Giác Đá","tier":"B","element":"tho","chroma":"#00FF00","skill":"Động Đất Xung Kích","status":"awaiting_raw","note":""},{"id":"kim_kiem_nho","name":"Kiếm Sĩ Chì","tier":"B","element":"kim","chroma":"#00FF00","skill":"Thiên Lôi Phạt","status":"awaiting_raw","note":""},{"id":"kim_nhen","name":"Nhện Thép Bạc","tier":"B","element":"kim","chroma":"#00FF00","skill":"Mưa Sao Bạch Kim","status":"awaiting_raw","note":""},{"id":"kim_slime","name":"Slime Thủy Ngân","tier":"B","element":"kim","chroma":"#00FF00","skill":"Kim Quang Trụ","status":"awaiting_raw","note":""},{"id":"kim_bo_hung","name":"Bọ Hung Đồng Thau","tier":"B","element":"kim","chroma":"#00FF00","skill":"Kim Quang Trụ","status":"awaiting_raw","note":""},{"id":"moc_sau","name":"Sâu Gai Bích","tier":"B","element":"moc","chroma":"#FF00FF","skill":"Bão Bào Tử","status":"awaiting_raw","note":""},{"id":"moc_ong","name":"Ong Rừng Mật Vàng","tier":"B","element":"moc","chroma":"#FF00FF","skill":"Bão Bào Tử","status":"awaiting_raw","note":""},{"id":"moc_rua","name":"Rùa Rêu Lục","tier":"B","element":"moc","chroma":"#FF00FF","skill":"Bão Bào Tử","status":"awaiting_raw","note":""},{"id":"moc_ran","name":"Rắn Cỏ Xanh","tier":"B","element":"moc","chroma":"#FF00FF","skill":"Phước Lành Đại Ngàn","status":"awaiting_raw","note":""},{"id":"thuy_cua","name":"Cua Càng Băng","tier":"B","element":"thuy","chroma":"#00FF00","skill":"Hải Trụ Phun Trào","status":"awaiting_raw","note":""},{"id":"thuy_ech","name":"Ếch Sương Lam","tier":"B","element":"thuy","chroma":"#00FF00","skill":"Bão Băng Vĩnh Cửu","status":"awaiting_raw","note":"Cảnh báo chroma: ếch băng màu xanh dương/cyan/trắng tuyết — CẤM da ếch xanh lá vì nền chroma #00FF00."},{"id":"thuy_chim_canh_cut","name":"Chim Cánh Cụt Băng","tier":"B","element":"thuy","chroma":"#00FF00","skill":"Bão Băng Vĩnh Cửu","status":"awaiting_raw","note":""},{"id":"thuy_ca_map","name":"Cá Mập Sóng Nhỏ","tier":"B","element":"thuy","chroma":"#00FF00","skill":"Bão Băng Vĩnh Cửu","status":"awaiting_raw","note":""},{"id":"hoa_doi","name":"Dơi Than Hồng","tier":"B","element":"hoa","chroma":"#00FF00","skill":"Thiên Thạch Viêm","status":"awaiting_raw","note":""},{"id":"hoa_ky_nhong","name":"Kỳ Nhông Lửa","tier":"B","element":"hoa","chroma":"#00FF00","skill":"Đại Bộc Phá","status":"awaiting_raw","note":""},{"id":"hoa_slime","name":"Slime Dung Nham","tier":"B","element":"hoa","chroma":"#00FF00","skill":"Đại Bộc Phá","status":"awaiting_raw","note":""},{"id":"hoa_khi","name":"Khỉ Lửa Tinh Nghịch","tier":"B","element":"hoa","chroma":"#00FF00","skill":"Thiên Thạch Viêm","status":"awaiting_raw","note":""},{"id":"tho_oc_sen","name":"Ốc Sên Đá Cuội","tier":"B","element":"tho","chroma":"#00FF00","skill":"Địa Chấn Tối Thượng","status":"awaiting_raw","note":""},{"id":"tho_chuot","name":"Chuột Chũi Đào Hầm","tier":"B","element":"tho","chroma":"#00FF00","skill":"Thiên Nham Gai","status":"awaiting_raw","note":""},{"id":"tho_cu","name":"Cú Đá Cổ Thụ","tier":"B","element":"tho","chroma":"#00FF00","skill":"Địa Chấn Tối Thượng","status":"awaiting_raw","note":""},{"id":"tho_ca_sau","name":"Cá Sấu Bùn Đá","tier":"B","element":"tho","chroma":"#00FF00","skill":"Bá Vương Nghiền Đá","status":"awaiting_raw","note":""},{"id":"kim_be","name":"Thiết Giáp Bé","tier":"C","element":"kim","chroma":"#00FF00","skill":"Húc Khiên Bạc","status":"awaiting_raw","note":""},{"id":"moc_mam","name":"Mầm Gai Nhỏ","tier":"C","element":"moc","chroma":"#FF00FF","skill":"Hồi Sinh Lá Non","status":"awaiting_raw","note":""},{"id":"thuy_bong","name":"Giọt Sương Xanh","tier":"C","element":"thuy","chroma":"#00FF00","skill":"Bong Bóng Áp Suất","status":"awaiting_raw","note":""},{"id":"tho_soi","name":"Cục Sỏi Lì","tier":"C","element":"tho","chroma":"#00FF00","skill":"Lá Chắn Địa Nham","status":"awaiting_raw","note":""},{"id":"kim_oc_vit","name":"Ốc Vít Tí Hon","tier":"C","element":"kim","chroma":"#00FF00","skill":"Thiên Lôi Phạt","status":"awaiting_raw","note":""},{"id":"kim_chot","name":"Chốt Giáp Nhỏ","tier":"C","element":"kim","chroma":"#00FF00","skill":"Mưa Sao Bạch Kim","status":"awaiting_raw","note":""},{"id":"kim_se","name":"Chim Sẻ Thép","tier":"C","element":"kim","chroma":"#00FF00","skill":"Mưa Sao Bạch Kim","status":"awaiting_raw","note":""},{"id":"kim_cao_con","name":"Cáo Chì Tinh","tier":"C","element":"kim","chroma":"#00FF00","skill":"Kim Quang Trụ","status":"awaiting_raw","note":""},{"id":"kim_cuc","name":"Cục Nam Châm","tier":"C","element":"kim","chroma":"#00FF00","skill":"Mưa Sao Bạch Kim","status":"awaiting_raw","note":"Cảnh báo chroma: nam châm thép bạc + cực đỏ/xanh lam — CẤM xanh lá."},{"id":"kim_trung","name":"Trùng Ánh Bạc","tier":"C","element":"kim","chroma":"#00FF00","skill":"Mưa Sao Bạch Kim","status":"awaiting_raw","note":""},{"id":"moc_nam","name":"Nấm Nhỏ Đỏ Chấm","tier":"C","element":"moc","chroma":"#FF00FF","skill":"Bão Bào Tử","status":"awaiting_raw","note":"Cảnh báo chroma: mũ nấm đỏ cam + chấm kem + cổ rêu xanh lá — CẤM hồng #FF00FF."},{"id":"moc_la","name":"Lá Non Biết Bay","tier":"C","element":"moc","chroma":"#FF00FF","skill":"Bão Bào Tử","status":"awaiting_raw","note":"Cảnh báo chroma: phong điệp lá xanh ngọc chuyển vàng thu — CẤM hồng/tím hồng #FF00FF."},{"id":"moc_co_nho","name":"Cỏ Ba Lá","tier":"C","element":"moc","chroma":"#FF00FF","skill":"Bão Bào Tử","status":"awaiting_raw","note":"Cảnh báo chroma: hoa cỏ ba lá trắng/vàng nhạt — CẤM hồng #FF00FF."},{"id":"moc_hat_de","name":"Hạt Dẻ Lăn","tier":"C","element":"moc","chroma":"#FF00FF","skill":"Phước Lành Đại Ngàn","status":"awaiting_raw","note":""},{"id":"moc_bo_que","name":"Bọ Que Ngụy Trang","tier":"C","element":"moc","chroma":"#FF00FF","skill":"Màn Độc Cổ Thụ","status":"awaiting_raw","note":""},{"id":"moc_ech_co","name":"Ếch Lá Non","tier":"C","element":"moc","chroma":"#FF00FF","skill":"Phước Lành Đại Ngàn","status":"awaiting_raw","note":""},{"id":"thuy_giot","name":"Bong Bóng Nhỏ","tier":"C","element":"thuy","chroma":"#00FF00","skill":"Sóng Thần Cuộn","status":"awaiting_raw","note":""},{"id":"thuy_ca_vang","name":"Cá Vàng Bé","tier":"C","element":"thuy","chroma":"#00FF00","skill":"Sóng Thần Cuộn","status":"awaiting_raw","note":""},{"id":"thuy_so","name":"Sò Ngọc Bé","tier":"C","element":"thuy","chroma":"#00FF00","skill":"Hải Trụ Phun Trào","status":"awaiting_raw","note":""},{"id":"thuy_su","name":"Sứa Trôi Sương","tier":"C","element":"thuy","chroma":"#00FF00","skill":"Sóng Thần Cuộn","status":"awaiting_raw","note":""},{"id":"thuy_vit","name":"Vịt Mưa Vàng","tier":"C","element":"thuy","chroma":"#00FF00","skill":"Hải Trụ Phun Trào","status":"awaiting_raw","note":"Cảnh báo chroma: vịt mưa áo vàng cam/xanh lam biển — CẤM xanh lá."},{"id":"thuy_tuyet","name":"Bông Tuyết Sống","tier":"C","element":"thuy","chroma":"#00FF00","skill":"Hải Trụ Phun Trào","status":"awaiting_raw","note":""},{"id":"hoa_dom","name":"Đốm Lửa Nhỏ","tier":"C","element":"hoa","chroma":"#00FF00","skill":"Thiên Thạch Viêm","status":"awaiting_raw","note":""},{"id":"hoa_ga","name":"Gà Chíp Lửa","tier":"C","element":"hoa","chroma":"#00FF00","skill":"Đại Bộc Phá","status":"awaiting_raw","note":""},{"id":"hoa_bo","name":"Bọ Than Đỏ","tier":"C","element":"hoa","chroma":"#00FF00","skill":"Đại Bộc Phá","status":"awaiting_raw","note":""},{"id":"hoa_soc","name":"Sóc Hạt Lửa","tier":"C","element":"hoa","chroma":"#00FF00","skill":"Thiên Thạch Viêm","status":"awaiting_raw","note":""},{"id":"hoa_than","name":"Cục Than Biết Cười","tier":"C","element":"hoa","chroma":"#00FF00","skill":"Đại Bộc Phá","status":"awaiting_raw","note":""},{"id":"hoa_ran_con","name":"Rắn Tro Nhỏ","tier":"C","element":"hoa","chroma":"#00FF00","skill":"Cột Lửa Địa Ngục","status":"awaiting_raw","note":""},{"id":"tho_cat","name":"Cục Cát Bé","tier":"C","element":"tho","chroma":"#00FF00","skill":"Bá Vương Nghiền Đá","status":"awaiting_raw","note":""},{"id":"tho_kien","name":"Kiến Đất Chăm Chỉ","tier":"C","element":"tho","chroma":"#00FF00","skill":"Thiên Nham Gai","status":"awaiting_raw","note":""},{"id":"tho_cuc_dat","name":"Củ Khoai Đá","tier":"C","element":"tho","chroma":"#00FF00","skill":"Bá Vương Nghiền Đá","status":"awaiting_raw","note":""},{"id":"tho_chim_dat","name":"Chim Đất Nâu","tier":"C","element":"tho","chroma":"#00FF00","skill":"Thiên Nham Gai","status":"awaiting_raw","note":"Cảnh báo chroma: chim đất nâu cát/vàng đất khô — CẤM cỏ xanh lá."},{"id":"tho_te_con","name":"Tê Giác Con","tier":"C","element":"tho","chroma":"#00FF00","skill":"Địa Chấn Tối Thượng","status":"awaiting_raw","note":""},{"id":"tho_cao_cat","name":"Cáo Cát Nhỏ","tier":"C","element":"tho","chroma":"#00FF00","skill":"Bá Vương Nghiền Đá","status":"awaiting_raw","note":""}];
+const TIERS = ["S","A","B","C"];
+const STATUS_LABEL = { awaiting_raw:"Chưa có raw", ready_to_run:"Chờ chạy", qa_pass:"QA PASS", qa_fail:"QA FAIL" };
+
+const fTier = document.getElementById("fTier");
+const fEl = document.getElementById("fEl");
+const fStatus = document.getElementById("fStatus");
+const fSearch = document.getElementById("fSearch");
+const grid = document.getElementById("grid");
+const tierStats = document.getElementById("tierStats");
+const shownCount = document.getElementById("shownCount");
+const toast = document.getElementById("toast");
+
+TIERS.forEach(t => {
+  const opt = document.createElement("option");
+  opt.value = t; opt.textContent = "Tier " + t;
+  fTier.appendChild(opt);
+  const rows = CREATURES.filter(c => c.tier === t);
+  const pass = rows.filter(c => c.status === "qa_pass").length;
+  const ready = rows.filter(c => c.status === "ready_to_run").length;
+  const pill = document.createElement("div");
+  pill.className = "pill";
+  pill.innerHTML = t + "-tier: <strong>" + pass + "/" + rows.length + "</strong>" + (ready ? " (" + ready + " chờ chạy)" : "");
+  tierStats.appendChild(pill);
+});
+
+function showToast(msg) {
+  toast.textContent = msg; toast.style.display = "block";
+  clearTimeout(window.__t); window.__t = setTimeout(() => toast.style.display = "none", 1600);
+}
+function copyText(txt, label) {
+  navigator.clipboard?.writeText(txt).then(() => showToast("Đã copy " + label));
+}
+
+function render() {
+  const t = fTier.value, e = fEl.value, s = fStatus.value, q = fSearch.value.trim().toLowerCase();
+  const list = CREATURES.filter(c =>
+    (t === "all" || c.tier === t) &&
+    (e === "all" || c.element === e) &&
+    (s === "all" || c.status === s) &&
+    (!q || c.id.toLowerCase().includes(q) || c.name.toLowerCase().includes(q))
+  );
+  shownCount.textContent = list.length + " / " + CREATURES.length;
+  grid.innerHTML = list.map(c => {
+    const dir = c.tier + "-tier/" + c.id;
+    const chromaStyle = c.chroma === "#FF00FF" ? "background:#FF00FF;color:#1a051a;" : "background:#00FF00;color:#052605;";
+    const preview = c.status === "qa_pass"
+      ? '<div class="thumbs">' + [1,2,3].map(f => '<img src="' + dir + '/' + c.id + '_f' + f + '_96.png" title="Form ' + f + '" />').join("") + '</div>'
+      : '<div class="ph">Đặt <code>raw_form1..3.png</code> vào<br/><code>assets/batch/' + dir + '/</code></div>';
+    return '<div class="card ' + c.status + '">'
+      + '<div class="head"><div class="tags">'
+      + '<span class="tier tier-' + c.tier + '">' + c.tier + '</span>'
+      + '<span class="el el-' + c.element + '">' + c.element.toUpperCase() + '</span>'
+      + '<span class="chroma" style="' + chromaStyle + '">' + c.chroma + '</span>'
+      + '</div><span class="status st-' + c.status + '">' + STATUS_LABEL[c.status] + '</span></div>'
+      + '<h3>' + c.name + '</h3>'
+      + '<div class="meta"><code>' + c.id + '</code> • Skill: ' + c.skill + '</div>'
+      + (c.note ? '<div class="note">' + c.note + '</div>' : '')
+      + preview
+      + '<div class="actions">'
+      + '<a class="btn" href="' + dir + '/prompts_gen.md" target="_blank">Prompts</a>'
+      + '<a class="btn" href="' + dir + '/creature_dna.json" target="_blank">DNA</a>'
+      + (c.status === "qa_pass" || c.status === "qa_fail" ? '<a class="btn" href="' + dir + '/qa_metrics.json" target="_blank">QA</a>' : '')
+      + '<button class="btn" onclick="copyText(\'assets/batch/' + dir + '\', \'đường dẫn\')">Copy Path</button>'
+      + '<button class="btn" onclick="copyText(\'node scripts/batch_sprite_pipeline.mjs --id ' + c.id + ' --sync-game --wire-json\', \'lệnh CLI\')">Copy CLI</button>'
+      + '</div></div>';
+  }).join("");
+}
+
+[fTier, fEl, fStatus].forEach(el => el.addEventListener("change", render));
+fSearch.addEventListener("input", render);
+render();
+</script>
+</body>
+</html>

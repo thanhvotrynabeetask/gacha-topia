@@ -49,7 +49,9 @@ export function CreatureSprite({
     );
   }
 
+  const stageSpriteSrc = creature.stageSprites?.[stage];
   const isAnimatedImage =
+    Boolean(stageSpriteSrc) ||
     creature.visualType === "animated" ||
     /\.(gif|webp)(\?.*)?$/i.test(creature.spriteSheet);
 
@@ -61,12 +63,12 @@ export function CreatureSprite({
       fps: 2,
     };
 
-  const frames = Math.max(1, anim.frames);
+  const frames = stageSpriteSrc ? 1 : Math.max(1, anim.frames);
   const fps = Math.max(1, anim.fps);
   const duration = frames / fps;
 
-  // Stage 2 & 3 tăng nhẹ aura/độ sáng để tạo cảm giác tiến hóa rõ ràng
-  const stageScale = stage === 3 ? 1.09 : stage === 2 ? 1.04 : 1;
+  // Khi dùng stageSprites (chuẩn LG-014 96x96), tỷ lệ tiến hóa đã bake sẵn theo silhouette thật
+  const stageScale = stageSpriteSrc ? 1 : stage === 3 ? 1.09 : stage === 2 ? 1.04 : 1;
   const rarityHex = RARITY_META[creature.rarity].hex;
 
   const stateClass =
@@ -76,7 +78,7 @@ export function CreatureSprite({
         : "animate-sprite-attack"
       : state === "hit"
         ? "animate-sprite-hit"
-        : !isAnimatedImage && frames === 1
+        : stageSpriteSrc || (!isAnimatedImage && frames === 1)
           ? "animate-sprite-bob"
           : "";
 
@@ -100,7 +102,7 @@ export function CreatureSprite({
         {isAnimatedImage ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
-            src={creature.spriteSheet}
+            src={stageSpriteSrc ?? creature.spriteSheet}
             alt={silhouette ? "Chiến thú chưa sở hữu" : creature.name}
             draggable={false}
             className="pixelated h-full w-full object-contain shrink-0"

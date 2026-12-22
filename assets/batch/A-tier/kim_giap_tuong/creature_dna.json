@@ -1,0 +1,95 @@
+{
+  "id": "kim_giap_tuong",
+  "name": "Chiến Tướng Quang Kim",
+  "rarity": "A",
+  "element": "kim",
+  "chroma": "#00FF00",
+  "chromaMode": "green",
+  "facing": "left",
+  "canvas_size": [
+    96,
+    96
+  ],
+  "avatar_size": [
+    48,
+    48
+  ],
+  "baseline_target_y": 90,
+  "lore": "Hiệp sĩ bọc giáp vàng canh giữ cổng đền cổ.",
+  "ultimate_skill": "Thiên Lôi Phạt",
+  "evolutions": [
+    {
+      "form": 1,
+      "name": "Chiến Tướng Quang Kim",
+      "target_height_ratio": 0.58,
+      "range": [
+        0.5,
+        0.65
+      ]
+    },
+    {
+      "form": 2,
+      "name": "Hoàng Giáp Hiệp Sĩ",
+      "target_height_ratio": 0.76,
+      "range": [
+        0.7,
+        0.83
+      ]
+    },
+    {
+      "form": 3,
+      "name": "Thánh Quang Nguyên Soái",
+      "target_height_ratio": 0.91,
+      "range": [
+        0.85,
+        0.96
+      ]
+    }
+  ],
+  "locked_palette": {
+    "outline_outer": [
+      "#0B091A"
+    ],
+    "inner_line_dark": [
+      "#1F2852"
+    ],
+    "inner_line_soft": [
+      "#525B85"
+    ],
+    "primary_body": [
+      "#F4F8FF",
+      "#D6E5FF",
+      "#96B6E8",
+      "#5A7CB5",
+      "#36477C",
+      "#202752"
+    ],
+    "armor_dark": [
+      "#181A3D",
+      "#272B59",
+      "#3D457E"
+    ],
+    "accent_gold": [
+      "#FFF4A8",
+      "#FFCB2E",
+      "#EB851C",
+      "#A14222",
+      "#5E231D"
+    ],
+    "energy": [
+      "#E6FFFF",
+      "#3EE8FF",
+      "#1291EB",
+      "#1356B5"
+    ],
+    "tip_accent": [
+      "#C288FF",
+      "#793CE0",
+      "#4B1F8F"
+    ],
+    "specular_pop": [
+      "#FFFFFF"
+    ]
+  },
+  "palette_flat_count": 25
+}

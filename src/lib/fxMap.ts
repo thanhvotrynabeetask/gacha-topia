@@ -6,6 +6,11 @@ import type { ElementType, Rarity, SkillType } from "@/types/game";
  */
 export const FX_LOADERS = {
   // Gacha & UI celebrations
+  eggHatch: () => import("pixelfx/fx/spawn/egg-hatch"),
+  chestOpen: () => import("pixelfx/fx/pickups/chest-open"),
+  gemSpin: () => import("pixelfx/fx/pickups/gem-spin"),
+  coinCollect: () => import("pixelfx/fx/ui/coin-collect"),
+  critNumber: () => import("pixelfx/fx/ui/crit-number"),
   manaBurst: () => import("pixelfx/fx/arcane/mana-burst"),
   confetti: () => import("pixelfx/fx/ui/confetti"),
   fireworkBurst: () => import("pixelfx/fx/explosions/firework-burst"),

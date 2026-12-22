@@ -1,32 +1,25 @@
 @import "tailwindcss";
+@import "../styles/tokens.css";
 
 @theme inline {
   --font-sans: var(--font-be-vietnam-pro), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
-  --font-hand: var(--font-patrick-hand), cursive, sans-serif;
-}
-
-:root {
-  color-scheme: dark;
+  --font-mono: var(--font-be-vietnam-pro), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-baloo-2), ui-sans-serif, system-ui, sans-serif;
+  --font-hand: var(--font-baloo-2), ui-sans-serif, system-ui, sans-serif;
 }
 
 html,
 body {
-  background-color: #070b18;
-  color: #f1f5f9;
+  background-color: #1d152e;
+  color: #fdf4e3;
   min-height: 100vh;
   overflow-x: hidden;
+  font-variant-numeric: tabular-nums lining-nums;
 }
 
-/* Subtle retro arcade dot-grid backdrop */
+/* Remove old flat blue arcade bg — unified via fantasy-bg in tokens.css */
 .arcade-bg {
-  background-color: #070b18;
-  background-image:
-    radial-gradient(circle at 18% 0%, rgba(56, 189, 248, 0.14), transparent 36%),
-    radial-gradient(circle at 82% 12%, rgba(192, 132, 252, 0.12), transparent 34%),
-    radial-gradient(circle at 50% 100%, rgba(250, 204, 21, 0.08), transparent 42%),
-    radial-gradient(rgba(148, 163, 184, 0.11) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px;
+  background-color: transparent;
 }
 
 .pixelated {
@@ -420,18 +413,20 @@ body {
   animation: legendary-flash 0.75s ease-out forwards;
 }
 
-/* Custom thin dark scrollbar */
+/* Custom warm wooden pixel scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 10px;
+  height: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: #0b1124;
+  background: #231618;
+  border-left: 2px solid #180e16;
 }
 ::-webkit-scrollbar-thumb {
-  background: #334155;
-  border-radius: 999px;
+  background: #7a4c2d;
+  border: 2px solid #180e16;
+  border-radius: 6px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #475569;
+  background: #a5693c;
 }

@@ -1,0 +1,405 @@
+/* ==========================================================================
+   GACHA TOPIA — FANTASY PIXEL DESIGN TOKENS
+   Chủ đề xuyên suốt: Đêm Sao Tím Chàm × Gỗ Sồi × Đồng Hoàng Kim × Giấy Da Ấm
+   --------------------------------------------------------------------------
+   Mẹo đổi nhanh bảng màu: chỉ cần chỉnh các biến trong khối :root bên dưới.
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  /* --- Nền thế giới (Warm Twilight Fantasy Sky) --- */
+  --gt-sky-top: #1d152e;
+  --gt-sky-mid: #2b1d42;
+  --gt-sky-horizon: #3d2445;
+  --gt-sky-glow-warm: rgba(251, 191, 36, 0.16);
+  --gt-sky-glow-arcane: rgba(168, 85, 247, 0.18);
+  --gt-sky-glow-teal: rgba(56, 189, 248, 0.12);
+
+  /* --- Vật liệu Gỗ / Đồng / Viền Pixel --- */
+  --gt-ink: #180e16;
+  --gt-wood-dark: #2c1a14;
+  --gt-wood-mid: #4a2d1d;
+  --gt-wood-base: #623b24;
+  --gt-wood-light: #875436;
+  --gt-wood-highlight: rgba(255, 223, 173, 0.28);
+
+  --gt-brass-dark: #7a4b12;
+  --gt-brass-mid: #c48322;
+  --gt-brass-base: #e5a93c;
+  --gt-brass-bright: #fcd34d;
+
+  /* --- Giấy Da Ấm (Cổ Thư / Bảng thông tin) --- */
+  --gt-parchment-light: #faf1da;
+  --gt-parchment-base: #f2e2be;
+  --gt-parchment-warm: #e4cc99;
+  --gt-parchment-edge: #c4a16c;
+  --gt-parchment-ink: #2c1b10;
+  --gt-parchment-muted: #664628;
+
+  /* --- Bề mặt Panel tối ấm (Đêm tím gỗ, không còn xanh đen SaaS) --- */
+  --gt-panel-deep: #1e1526;
+  --gt-panel-bg: #2a1d31;
+  --gt-panel-elevated: #36253c;
+  --gt-panel-border: #6e482e;
+  --gt-text-main: #fdf4e3;
+  --gt-text-soft: #e0c8a8;
+  --gt-text-muted: #b09479;
+
+  /* --- Độ hiếm (Rarity Palette — Thống nhất toàn app) --- */
+  --gt-rarity-c: #9aa5b1;
+  --gt-rarity-c-bg: rgba(154, 165, 177, 0.2);
+  --gt-rarity-b: #38bdf8;
+  --gt-rarity-b-bg: rgba(56, 189, 248, 0.22);
+  --gt-rarity-a: #a855f7;
+  --gt-rarity-a-bg: rgba(168, 85, 247, 0.24);
+  --gt-rarity-s: #fbbf24;
+  --gt-rarity-s-bg: rgba(251, 191, 36, 0.25);
+
+  /* --- Ngũ Hành (Element Palette — Dùng chung icon, viền, sân khấu, VFX) --- */
+  --gt-el-kim: #e2e8f0;
+  --gt-el-kim-deep: #64748b;
+  --gt-el-moc: #4ade80;
+  --gt-el-moc-deep: #15803d;
+  --gt-el-thuy: #38bdf8;
+  --gt-el-thuy-deep: #0369a1;
+  --gt-el-hoa: #fb923c;
+  --gt-el-hoa-deep: #c2410c;
+  --gt-el-tho: #f59e0b;
+  --gt-el-tho-deep: #92400e;
+
+  /* --- Semantic --- */
+  --gt-success: #34d399;
+  --gt-warn: #fbbf24;
+  --gt-danger: #f43f5e;
+  --gt-danger-deep: #9f1239;
+
+  /* --- Typography --- */
+  --gt-font-pixel-en: var(--font-press-start), "Press Start 2P", monospace;
+  --gt-font-pixel-vi: var(--font-vt323), "VT323", monospace;
+  --gt-font-display: var(--font-baloo-2), "Baloo 2", system-ui, sans-serif;
+  --gt-font-body: var(--font-be-vietnam-pro), "Be Vietnam Pro", system-ui, sans-serif;
+
+  /* --- Pixel Shadows (cứng, không blur kiểu SaaS) --- */
+  --gt-shadow-hard-sm: 0 3px 0 var(--gt-ink);
+  --gt-shadow-hard-md: 0 5px 0 var(--gt-ink);
+  --gt-shadow-hard-lg: 0 7px 0 var(--gt-ink), 0 12px 0 rgba(12, 6, 14, 0.35);
+}
+
+/* ==================== NỀN TRỜI FANTASY PIXEL ==================== */
+.fantasy-bg {
+  position: relative;
+  background-color: var(--gt-sky-top);
+  background-image:
+    radial-gradient(ellipse 65% 45% at 15% 0%, var(--gt-sky-glow-teal), transparent 60%),
+    radial-gradient(ellipse 60% 45% at 88% 8%, var(--gt-sky-glow-arcane), transparent 58%),
+    radial-gradient(ellipse 80% 40% at 50% 100%, var(--gt-sky-glow-warm), transparent 62%),
+    linear-gradient(180deg, var(--gt-sky-top) 0%, var(--gt-sky-mid) 58%, var(--gt-sky-horizon) 100%);
+  background-attachment: fixed;
+}
+
+/* Lớp sao & bụi phép pixel mờ phía sau */
+.fantasy-bg::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    /* Pixel stars layer 1 */
+    radial-gradient(2px 2px at 12% 14%, rgba(254, 240, 138, 0.85) 99%, transparent),
+    radial-gradient(2px 2px at 27% 32%, rgba(255, 255, 255, 0.55) 99%, transparent),
+    radial-gradient(3px 3px at 41% 11%, rgba(253, 224, 71, 0.7) 99%, transparent),
+    radial-gradient(2px 2px at 58% 24%, rgba(216, 180, 254, 0.65) 99%, transparent),
+    radial-gradient(2px 2px at 73% 8%, rgba(255, 255, 255, 0.75) 99%, transparent),
+    radial-gradient(3px 3px at 86% 29%, rgba(251, 191, 36, 0.6) 99%, transparent),
+    radial-gradient(2px 2px at 94% 16%, rgba(186, 230, 253, 0.7) 99%, transparent),
+    radial-gradient(2px 2px at 8% 48%, rgba(216, 180, 254, 0.5) 99%, transparent),
+    radial-gradient(2px 2px at 66% 52%, rgba(254, 240, 138, 0.45) 99%, transparent),
+    radial-gradient(2px 2px at 18% 72%, rgba(255, 255, 255, 0.4) 99%, transparent),
+    radial-gradient(2px 2px at 82% 68%, rgba(253, 224, 71, 0.45) 99%, transparent),
+    /* Subtle pixel mosaic grain */
+    linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+    linear-gradient(0deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+  background-size:
+    100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%,
+    100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%,
+    32px 32px, 32px 32px;
+  animation: sky-twinkle 6s ease-in-out infinite alternate;
+}
+
+@keyframes sky-twinkle {
+  0% { opacity: 0.75; }
+  100% { opacity: 1; }
+}
+
+@layer components {
+/* ==================== TYPOGRAPHY HELPERS ==================== */
+.font-pixel-en {
+  font-family: var(--gt-font-pixel-en);
+  letter-spacing: 0.02em;
+}
+
+.font-pixel-vi {
+  font-family: var(--gt-font-pixel-vi);
+}
+
+.font-display {
+  font-family: var(--gt-font-display);
+}
+
+.font-num {
+  font-family: var(--gt-font-body);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* ==================== KHUNG PIXEL 9-SLICE (GỖ / ĐỒNG / ĐÊM / GIẤY DA) ==================== */
+.pixel-panel-wood {
+  background: linear-gradient(180deg, #563422 0%, #3e2418 55%, #301c13 100%);
+  border: 3px solid var(--gt-ink);
+  box-shadow:
+    inset 0 3px 0 rgba(255, 218, 165, 0.25),
+    inset 0 -3px 0 rgba(20, 10, 8, 0.55),
+    inset 3px 0 0 rgba(255, 200, 140, 0.1),
+    inset -3px 0 0 rgba(20, 10, 8, 0.35),
+    0 5px 0 rgba(16, 8, 14, 0.85);
+}
+
+.pixel-panel-dark {
+  background: linear-gradient(180deg, #322238 0%, #24182b 100%);
+  border: 3px solid var(--gt-ink);
+  box-shadow:
+    inset 0 3px 0 rgba(255, 224, 178, 0.14),
+    inset 0 -3px 0 rgba(12, 6, 16, 0.6),
+    0 4px 0 rgba(16, 8, 14, 0.85);
+}
+
+.pixel-panel-royal {
+  background: linear-gradient(180deg, #4b2d58 0%, #2f1b3b 55%, #23142e 100%);
+  border: 3px solid var(--gt-ink);
+  outline: 2px solid var(--gt-brass-mid);
+  outline-offset: -5px;
+  box-shadow:
+    inset 0 3px 0 rgba(254, 240, 138, 0.3),
+    inset 0 -4px 0 rgba(20, 8, 28, 0.65),
+    0 6px 0 rgba(16, 8, 14, 0.9);
+}
+
+.pixel-panel-sky {
+  background: linear-gradient(180deg, #274463 0%, #1d3048 55%, #162336 100%);
+  border: 3px solid var(--gt-ink);
+  outline: 2px solid rgba(125, 211, 252, 0.45);
+  outline-offset: -5px;
+  box-shadow:
+    inset 0 3px 0 rgba(186, 230, 253, 0.25),
+    inset 0 -4px 0 rgba(10, 18, 30, 0.65),
+    0 6px 0 rgba(16, 8, 14, 0.9);
+}
+
+.pixel-panel-parchment {
+  background-color: var(--gt-parchment-base);
+  background-image:
+    radial-gradient(ellipse at 18% 8%, rgba(255, 252, 240, 0.78), transparent 55%),
+    radial-gradient(ellipse at 86% 90%, rgba(168, 126, 72, 0.26), transparent 52%);
+  color: var(--gt-parchment-ink);
+  border: 3px solid var(--gt-ink);
+  box-shadow:
+    inset 0 3px 0 rgba(255, 250, 232, 0.75),
+    inset 0 -3px 0 rgba(138, 100, 52, 0.45),
+    0 4px 0 rgba(16, 8, 14, 0.7);
+}
+
+/* ==================== NÚT 3D BEVEL PIXEL ==================== */
+.btn-pixel {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  font-family: var(--gt-font-display);
+  font-weight: 800;
+  border: 3px solid var(--gt-ink);
+  border-radius: 10px;
+  box-shadow:
+    inset 0 3px 0 rgba(255, 255, 255, 0.32),
+    inset 0 -4px 0 rgba(0, 0, 0, 0.28),
+    0 4px 0 var(--gt-ink);
+  transition: transform 80ms steps(2, end), filter 120ms ease, box-shadow 80ms steps(2, end);
+  cursor: pointer;
+  user-select: none;
+}
+
+.btn-pixel:hover:not(:disabled) {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 3px 0 rgba(255, 255, 255, 0.38),
+    inset 0 -4px 0 rgba(0, 0, 0, 0.28),
+    0 5px 0 var(--gt-ink);
+}
+
+.btn-pixel:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.2),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.3),
+    0 1px 0 var(--gt-ink);
+}
+
+.btn-pixel:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+  filter: saturate(0.45);
+}
+
+.btn-pixel-gold {
+  background: linear-gradient(180deg, #fde047 0%, #f59e0b 65%, #d97706 100%);
+  color: #241305;
+}
+
+.btn-pixel-sky {
+  background: linear-gradient(180deg, #7dd3fc 0%, #0ea5e9 65%, #0369a1 100%);
+  color: #081829;
+}
+
+.btn-pixel-emerald {
+  background: linear-gradient(180deg, #6ee7b7 0%, #10b981 65%, #047857 100%);
+  color: #05251a;
+}
+
+.btn-pixel-crimson {
+  background: linear-gradient(180deg, #fda4af 0%, #e11d48 65%, #9f1239 100%);
+  color: #fff1f2;
+}
+
+.btn-pixel-royal {
+  background: linear-gradient(180deg, #d8b4fe 0%, #9333ea 65%, #6b21a8 100%);
+  color: #faf5ff;
+}
+
+.btn-pixel-wood {
+  background: linear-gradient(180deg, #7c4d32 0%, #5b3621 65%, #442718 100%);
+  color: #fdf3dc;
+}
+
+.btn-pixel-parchment {
+  background: linear-gradient(180deg, #fcf4df 0%, #ebd6a7 65%, #d8b878 100%);
+  color: #362111;
+}
+
+/* ==================== THẺ GỖ TAB RPG ==================== */
+.tab-plaque {
+  border: 3px solid var(--gt-ink);
+  border-radius: 12px;
+  font-family: var(--gt-font-display);
+  font-weight: 800;
+  transition: transform 90ms ease, filter 120ms ease;
+}
+
+.tab-plaque-idle {
+  background: linear-gradient(180deg, #4b2f21 0%, #372017 100%);
+  color: #e4c9a2;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 214, 165, 0.16),
+    inset 0 -3px 0 rgba(16, 8, 6, 0.5),
+    0 3px 0 var(--gt-ink);
+}
+
+.tab-plaque-idle:hover {
+  filter: brightness(1.14);
+  color: #fff6e5;
+}
+
+.tab-plaque-active {
+  background: linear-gradient(180deg, #fde047 0%, #f59e0b 70%, #d97706 100%);
+  color: #261405;
+  box-shadow:
+    inset 0 3px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -3px 0 rgba(146, 64, 14, 0.45),
+    0 4px 0 var(--gt-ink);
+  transform: translateY(-2px);
+}
+
+/* ==================== SÂN KHẤU CẢNH SẮC THEO NGŨ HÀNH ==================== */
+.stage-bg-kim {
+  background:
+    radial-gradient(circle at 50% 25%, rgba(254, 240, 138, 0.35), transparent 55%),
+    linear-gradient(180deg, #3a4459 0%, #64748b 42%, #cbd5e1 62%, #475569 63%, #1e293b 100%);
+}
+.stage-bg-moc {
+  background:
+    radial-gradient(circle at 50% 20%, rgba(167, 243, 208, 0.4), transparent 52%),
+    linear-gradient(180deg, #163b2d 0%, #246347 45%, #4ade80 62%, #1e4d2b 63%, #122b19 100%);
+}
+.stage-bg-thuy {
+  background:
+    radial-gradient(circle at 50% 22%, rgba(186, 230, 253, 0.42), transparent 55%),
+    linear-gradient(180deg, #0d2b4e 0%, #1d5d8c 45%, #38bdf8 62%, #0e4a73 63%, #09253d 100%);
+}
+.stage-bg-hoa {
+  background:
+    radial-gradient(circle at 50% 28%, rgba(253, 224, 71, 0.4), transparent 52%),
+    linear-gradient(180deg, #3f151d 0%, #7f251b 45%, #fb923c 62%, #5e1a14 63%, #2b0c0d 100%);
+}
+.stage-bg-tho {
+  background:
+    radial-gradient(circle at 50% 22%, rgba(253, 230, 138, 0.34), transparent 54%),
+    linear-gradient(180deg, #3d2a18 0%, #78502a 45%, #d99b43 62%, #5a381d 63%, #2b1a0e 100%);
+}
+
+/* ==================== HIỆU ỨNG NHẤP NHÁY CẢNH BÁO / RƯƠNG / SPRITE ==================== */
+@keyframes dot-ping {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.28); opacity: 0.72; }
+}
+
+.animate-dot-ping {
+  animation: dot-ping 1.2s ease-in-out infinite;
+}
+
+@keyframes float-idle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+.animate-float-idle {
+  animation: float-idle 2.6s ease-in-out infinite;
+}
+
+@keyframes capsule-bounce {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-4px) rotate(6deg); }
+}
+
+.animate-capsule-bounce {
+  animation: capsule-bounce 1.9s ease-in-out infinite;
+}
+
+@keyframes cost-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.65);
+  }
+  50% {
+    box-shadow: 0 0 0 5px rgba(244, 63, 94, 0);
+  }
+}
+
+.animate-cost-pulse {
+  animation: cost-pulse 1.3s ease-in-out infinite;
+}
+
+@keyframes sparkle-twinkle {
+  0%, 100% { opacity: 0.35; transform: scale(0.75); }
+  50% { opacity: 1; transform: scale(1.18); }
+}
+
+.animate-sparkle-twinkle {
+  animation: sparkle-twinkle 1.6s ease-in-out infinite;
+}
+
+/* Pixelated rendering helper for custom SVGs and images */
+.pixel-crisp {
+  shape-rendering: crispEdges;
+  image-rendering: pixelated;
+}
+}

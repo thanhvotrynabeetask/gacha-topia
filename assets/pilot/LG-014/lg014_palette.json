@@ -1,0 +1,106 @@
+{
+  "locked_palette_count": 25,
+  "used_colors_count": 25,
+  "colors": [
+    {
+      "hex": "#0B091A",
+      "pixels_total": 2101
+    },
+    {
+      "hex": "#D6E5FF",
+      "pixels_total": 1112
+    },
+    {
+      "hex": "#96B6E8",
+      "pixels_total": 1095
+    },
+    {
+      "hex": "#5A7CB5",
+      "pixels_total": 889
+    },
+    {
+      "hex": "#525B85",
+      "pixels_total": 424
+    },
+    {
+      "hex": "#3EE8FF",
+      "pixels_total": 411
+    },
+    {
+      "hex": "#FFFFFF",
+      "pixels_total": 363
+    },
+    {
+      "hex": "#181A3D",
+      "pixels_total": 293
+    },
+    {
+      "hex": "#1291EB",
+      "pixels_total": 271
+    },
+    {
+      "hex": "#A14222",
+      "pixels_total": 229
+    },
+    {
+      "hex": "#36477C",
+      "pixels_total": 204
+    },
+    {
+      "hex": "#3D457E",
+      "pixels_total": 203
+    },
+    {
+      "hex": "#793CE0",
+      "pixels_total": 202
+    },
+    {
+      "hex": "#272B59",
+      "pixels_total": 173
+    },
+    {
+      "hex": "#EB851C",
+      "pixels_total": 171
+    },
+    {
+      "hex": "#FFCB2E",
+      "pixels_total": 149
+    },
+    {
+      "hex": "#F4F8FF",
+      "pixels_total": 84
+    },
+    {
+      "hex": "#1356B5",
+      "pixels_total": 81
+    },
+    {
+      "hex": "#C288FF",
+      "pixels_total": 65
+    },
+    {
+      "hex": "#4B1F8F",
+      "pixels_total": 59
+    },
+    {
+      "hex": "#E6FFFF",
+      "pixels_total": 37
+    },
+    {
+      "hex": "#FFF4A8",
+      "pixels_total": 36
+    },
+    {
+      "hex": "#5E231D",
+      "pixels_total": 33
+    },
+    {
+      "hex": "#1F2852",
+      "pixels_total": 17
+    },
+    {
+      "hex": "#202752",
+      "pixels_total": 17
+    }
+  ]
+}

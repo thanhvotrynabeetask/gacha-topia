@@ -1,0 +1,184 @@
+{
+  "runtime": "Node.js + sharp (algorithmic mirror of pipeline_pixel_qa.py — Python not installed locally)",
+  "forms": {
+    "form1": {
+      "size": [
+        96,
+        96
+      ],
+      "alpha_values": [
+        0,
+        255
+      ],
+      "margins": {
+        "top": 35,
+        "bottom": 5,
+        "left": 21,
+        "right": 21
+      },
+      "bbox": [
+        21,
+        35,
+        74,
+        90
+      ],
+      "bbox_height_ratio": 0.5833,
+      "baseline_y": 90,
+      "unique_opaque_colors": 22,
+      "colors_all_in_locked_palette": true,
+      "has_chroma_green": false,
+      "outer_outline_dark_ratio": 0.9046,
+      "specular_white_pixels": 107,
+      "color_counts": {
+        "#D6E5FF": 420,
+        "#0B091A": 356,
+        "#96B6E8": 323,
+        "#FFFFFF": 107,
+        "#5A7CB5": 92,
+        "#3EE8FF": 66,
+        "#181A3D": 64,
+        "#1291EB": 51,
+        "#F4F8FF": 43,
+        "#272B59": 31,
+        "#525B85": 31,
+        "#FFCB2E": 30,
+        "#EB851C": 21,
+        "#36477C": 18,
+        "#3D457E": 16,
+        "#1356B5": 14,
+        "#E6FFFF": 13,
+        "#A14222": 12,
+        "#793CE0": 11,
+        "#FFF4A8": 7,
+        "#5E231D": 4,
+        "#1F2852": 1
+      }
+    },
+    "form2": {
+      "size": [
+        96,
+        96
+      ],
+      "alpha_values": [
+        0,
+        255
+      ],
+      "margins": {
+        "top": 18,
+        "bottom": 5,
+        "left": 8,
+        "right": 8
+      },
+      "bbox": [
+        8,
+        18,
+        87,
+        90
+      ],
+      "bbox_height_ratio": 0.7604,
+      "baseline_y": 90,
+      "unique_opaque_colors": 24,
+      "colors_all_in_locked_palette": true,
+      "has_chroma_green": false,
+      "outer_outline_dark_ratio": 0.9419,
+      "specular_white_pixels": 135,
+      "color_counts": {
+        "#0B091A": 789,
+        "#D6E5FF": 419,
+        "#96B6E8": 387,
+        "#5A7CB5": 256,
+        "#181A3D": 167,
+        "#3EE8FF": 156,
+        "#FFFFFF": 135,
+        "#793CE0": 108,
+        "#3D457E": 105,
+        "#1291EB": 92,
+        "#525B85": 87,
+        "#272B59": 60,
+        "#EB851C": 53,
+        "#A14222": 43,
+        "#FFCB2E": 41,
+        "#1356B5": 26,
+        "#36477C": 23,
+        "#FFF4A8": 15,
+        "#E6FFFF": 14,
+        "#C288FF": 13,
+        "#202752": 12,
+        "#F4F8FF": 9,
+        "#4B1F8F": 7,
+        "#5E231D": 5
+      }
+    },
+    "form3": {
+      "size": [
+        96,
+        96
+      ],
+      "alpha_values": [
+        0,
+        255
+      ],
+      "margins": {
+        "top": 4,
+        "bottom": 5,
+        "left": 4,
+        "right": 4
+      },
+      "bbox": [
+        4,
+        4,
+        91,
+        90
+      ],
+      "bbox_height_ratio": 0.9063,
+      "baseline_y": 90,
+      "unique_opaque_colors": 25,
+      "colors_all_in_locked_palette": true,
+      "has_chroma_green": false,
+      "outer_outline_dark_ratio": 0.8614,
+      "specular_white_pixels": 121,
+      "color_counts": {
+        "#0B091A": 956,
+        "#5A7CB5": 541,
+        "#96B6E8": 385,
+        "#525B85": 306,
+        "#D6E5FF": 273,
+        "#3EE8FF": 189,
+        "#A14222": 174,
+        "#36477C": 163,
+        "#1291EB": 128,
+        "#FFFFFF": 121,
+        "#EB851C": 97,
+        "#793CE0": 83,
+        "#3D457E": 82,
+        "#272B59": 82,
+        "#FFCB2E": 78,
+        "#181A3D": 62,
+        "#4B1F8F": 52,
+        "#C288FF": 52,
+        "#1356B5": 41,
+        "#F4F8FF": 32,
+        "#5E231D": 24,
+        "#1F2852": 16,
+        "#FFF4A8": 14,
+        "#E6FFFF": 10,
+        "#202752": 5
+      }
+    }
+  },
+  "baseline_spread_px": 0,
+  "silhouette_iou": {
+    "form1_vs_form2": 0.545,
+    "form2_vs_form3": 0.5
+  },
+  "assertions": {
+    "1_canvas_96x96": "PASS",
+    "2_binary_alpha": "PASS",
+    "3_safe_margin_ge_2": "PASS",
+    "4_tier_bbox_height": "PASS",
+    "5_locked_palette_le_32": "PASS",
+    "6_outer_outline_ge_70pct": "PASS",
+    "7_baseline_spread_le_4px": "PASS",
+    "8_evolution_iou_lt_0_75": "PASS"
+  }
+}

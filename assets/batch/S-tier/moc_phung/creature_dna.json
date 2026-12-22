@@ -1,0 +1,91 @@
+{
+  "id": "moc_phung",
+  "name": "Thanh Phượng Rừng Thiêng",
+  "rarity": "S",
+  "element": "moc",
+  "chroma": "#FF00FF",
+  "chromaMode": "magenta",
+  "facing": "left",
+  "canvas_size": [
+    96,
+    96
+  ],
+  "avatar_size": [
+    48,
+    48
+  ],
+  "baseline_target_y": 90,
+  "lore": "Phượng hoàng mang hạt giống vĩnh cửu đi qua những vùng đất cằn cỗi.",
+  "ultimate_skill": "Bão Bào Tử",
+  "evolutions": [
+    {
+      "form": 1,
+      "name": "Thanh Phượng Rừng Thiêng",
+      "target_height_ratio": 0.58,
+      "range": [
+        0.5,
+        0.65
+      ]
+    },
+    {
+      "form": 2,
+      "name": "Bích Vũ Tiên Điểu",
+      "target_height_ratio": 0.76,
+      "range": [
+        0.7,
+        0.83
+      ]
+    },
+    {
+      "form": 3,
+      "name": "Thiên Mộc Phượng Hoàng",
+      "target_height_ratio": 0.91,
+      "range": [
+        0.85,
+        0.96
+      ]
+    }
+  ],
+  "locked_palette": {
+    "outline_outer": [
+      "#0C1610"
+    ],
+    "inner_line_dark": [
+      "#1C3B24"
+    ],
+    "inner_line_soft": [
+      "#416E44"
+    ],
+    "foliage": [
+      "#D9FF9E",
+      "#8AE854",
+      "#46B83E",
+      "#248036",
+      "#164F29",
+      "#0E301E"
+    ],
+    "bark_wood": [
+      "#E6B87A",
+      "#B07542",
+      "#7A4829",
+      "#4D2918",
+      "#2B160F"
+    ],
+    "jade_energy": [
+      "#EEFFD6",
+      "#A3FF66",
+      "#3EDB84",
+      "#179162"
+    ],
+    "amber_gold": [
+      "#FFF2A6",
+      "#FFD038",
+      "#DE8821",
+      "#9C4A19"
+    ],
+    "specular_pop": [
+      "#FFFFFF"
+    ]
+  },
+  "palette_flat_count": 23
+}

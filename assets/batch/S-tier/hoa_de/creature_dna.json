@@ -1,0 +1,93 @@
+{
+  "id": "hoa_de",
+  "name": "Hỏa Đế Vương",
+  "rarity": "S",
+  "element": "hoa",
+  "chroma": "#00FF00",
+  "chromaMode": "green",
+  "facing": "left",
+  "canvas_size": [
+    96,
+    96
+  ],
+  "avatar_size": [
+    48,
+    48
+  ],
+  "baseline_target_y": 90,
+  "lore": "Bá chủ ngọn lửa vĩnh cửu, nhịp thở làm sôi cả đại dương.",
+  "ultimate_skill": "Siêu Tân Tinh Diệt",
+  "evolutions": [
+    {
+      "form": 1,
+      "name": "Hỏa Đế Vương",
+      "target_height_ratio": 0.58,
+      "range": [
+        0.5,
+        0.65
+      ]
+    },
+    {
+      "form": 2,
+      "name": "Viêm Đế Tối Thượng",
+      "target_height_ratio": 0.76,
+      "range": [
+        0.7,
+        0.83
+      ]
+    },
+    {
+      "form": 3,
+      "name": "Thái Dương Đế",
+      "target_height_ratio": 0.91,
+      "range": [
+        0.85,
+        0.96
+      ]
+    }
+  ],
+  "locked_palette": {
+    "outline_outer": [
+      "#1A0810"
+    ],
+    "inner_line_dark": [
+      "#4A141E"
+    ],
+    "inner_line_soft": [
+      "#7A3132"
+    ],
+    "obsidian_armor": [
+      "#1E1524",
+      "#382438",
+      "#5E394C"
+    ],
+    "crimson_scale": [
+      "#FF9E7A",
+      "#F05635",
+      "#C42525",
+      "#871422",
+      "#4E0B1A"
+    ],
+    "solar_flame": [
+      "#FFF8B8",
+      "#FFDB4D",
+      "#FF8F24",
+      "#E64C1E",
+      "#9E1F1A"
+    ],
+    "ash_gold": [
+      "#FFE89E",
+      "#F5A82C",
+      "#BA611A",
+      "#6E2E14"
+    ],
+    "ember_accent": [
+      "#FFADFA",
+      "#D94CFF"
+    ],
+    "specular_pop": [
+      "#FFFFFF"
+    ]
+  },
+  "palette_flat_count": 23
+}

@@ -1,0 +1,131 @@
+{
+  "batch": "S-tier",
+  "total": 12,
+  "qa_pass": 1,
+  "qa_fail": 0,
+  "ready_to_run": 0,
+  "awaiting_raw": 11,
+  "updatedAt": "2026-12-22T05:46:50.522Z",
+  "creatures": [
+    {
+      "id": "kim_ky_lan",
+      "name": "Hoàng Kim Lân",
+      "tier": "S",
+      "element": "kim",
+      "chroma": "#00FF00",
+      "skill": "Kim Quang Trảm Thế",
+      "status": "awaiting_raw",
+      "note": ""
+    },
+    {
+      "id": "hoa_de",
+      "name": "Hỏa Đế Vương",
+      "tier": "S",
+      "element": "hoa",
+      "chroma": "#00FF00",
+      "skill": "Siêu Tân Tinh Diệt",
+      "status": "awaiting_raw",
+      "note": ""
+    },
+    {
+      "id": "kim_de",
+      "name": "Thánh Kiếm Đế",
+      "tier": "S",
+      "element": "kim",
+      "chroma": "#00FF00",
+      "skill": "Kim Quang Trụ",
+      "status": "awaiting_raw",
+      "note": ""
+    },
+    {
+      "id": "kim_long_vuong",
+      "name": "Bạch Kim Thần Long",
+      "tier": "S",
+      "element": "kim",
+      "chroma": "#00FF00",
+      "skill": "Thiên Lôi Phạt",
+      "status": "qa_pass",
+      "note": ""
+    },
+    {
+      "id": "moc_than",
+      "name": "Cổ Thụ Thần Vương",
+      "tier": "S",
+      "element": "moc",
+      "chroma": "#FF00FF",
+      "skill": "Bão Bào Tử",
+      "status": "awaiting_raw",
+      "note": ""
+    },
+    {
+      "id": "moc_phung",
+      "name": "Thanh Phượng Rừng Thiêng",
+      "tier": "S",
+      "element": "moc",
+      "chroma": "#FF00FF",
+      "skill": "Bão Bào Tử",
+      "status": "awaiting_raw",
+      "note": ""
+    },
+    {
+      "id": "thuy_de",
+      "name": "Hải Hoàng Poseidon",
+      "tier": "S",
+      "element": "thuy",
+      "chroma": "#00FF00",
+      "skill": "Bão Băng Vĩnh Cửu",
+      "status": "awaiting_raw",
+      "note": ""
+    },
+    {
+      "id": "thuy_ky_lan",
+      "name": "Huyền Thủy Kỳ Lân",
+      "tier": "S",
+      "element": "thuy",
+      "chroma": "#00FF00",
+      "skill": "Sóng Thần Cuộn",
+      "status": "awaiting_raw",
+      "note": ""
+    },
+    {
+      "id": "hoa_long_chua",
+      "name": "Xích Long Mặt Trời",
+      "tier": "S",
+      "element": "hoa",
+      "chroma": "#00FF00",
+      "skill": "Đại Bộc Phá",
+      "status": "awaiting_raw",
+      "note": ""
+    },
+    {
+      "id": "hoa_ky_lan",
+      "name": "Viêm Hoàng Kỳ Lân",
+      "tier": "S",
+      "element": "hoa",
+      "chroma": "#00FF00",
+      "skill": "Thiên Thạch Viêm",
+      "status": "awaiting_raw",
+      "note": ""
+    },
+    {
+      "id": "tho_than",
+      "name": "Cự Nham Thái Tổ",
+      "tier": "S",
+      "element": "tho",
+      "chroma": "#00FF00",
+      "skill": "Địa Chấn Tối Thượng",
+      "status": "awaiting_raw",
+      "note": ""
+    },
+    {
+      "id": "tho_huyen_vu",
+      "name": "Hoàng Thổ Huyền Vũ",
+      "tier": "S",
+      "element": "tho",
+      "chroma": "#00FF00",
+      "skill": "Bá Vương Nghiền Đá",
+      "status": "awaiting_raw",
+      "note": ""
+    }
+  ]
+}

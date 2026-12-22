@@ -1,0 +1,97 @@
+{
+  "metadata": {
+    "id": "LG-014",
+    "name": "Bạch Kim Thần Long",
+    "rarity": "S • LEGENDARY",
+    "element": "Kim",
+    "location": "Cung Điện Bạch Kim",
+    "lore_note": "Mỗi lần vỗ cánh để lại bụi kim cương lấp lánh suốt cả đêm.",
+    "ultimate_skill": "Thiên Lôi Phạt",
+    "facing": "left",
+    "canvas_size": [96, 96],
+    "avatar_size": [48, 48],
+    "baseline_target_y": 90,
+    "min_margin_px": 2
+  },
+  "visual_dna": {
+    "archetype": "Rồng cổ đại thần thánh (mình thon khỏe, cổ vươn, ngực giáp nở, móng vuốt lớn, cánh rồng dạng boss, đuôi dài uốn chữ S)",
+    "pose": "Góc 3/4 bất đối xứng quay về trái (FACING = left), tạo khoảng trống âm rõ tách cặp sừng – bờm năng lượng – cánh gần – cánh xa – thân/móng – đuôi.",
+    "signature_props": [
+      "Sừng hoàng kim rẽ nhánh chuyển sắc tím ở chóp",
+      "Khung cánh xanh đêm gắn gai vàng + màng cánh trắng bạc/cyan/tím phát sáng",
+      "Giáp ngực xanh đêm viền vàng chứa lõi ấn kim cương/lôi điện",
+      "Vòng giáp cổ tay vàng trên móng vuốt chunky",
+      "Chùm bụi kim cương sắc nét dạng hình thoi/tia sáng gần rìa cánh"
+    ],
+    "forbidden_elements": [
+      "Thân kép hai tầng",
+      "Mặt quỷ đen phía dưới",
+      "Bảng màu ác quỷ đỏ đen",
+      "Màu xanh lá Hue 95°–145°",
+      "Xám xỉn không ánh sắc",
+      "Phom đầu vuông từ sprite cũ",
+      "Bóng đổ tiếp đất dính vào PNG"
+    ]
+  },
+  "evolution_stages": [
+    {
+      "form": 1,
+      "name": "Ấu Long Bạch Kim",
+      "bbox_height_ratio_range": [0.50, 0.65],
+      "bbox_height_target": 0.58,
+      "silhouette_brief": "Rồng con thần thánh đầu và móng vuốt hơi lớn dễ nhớ, mắt cyan sáng sắc, sừng vàng 2 nhánh nhỏ, cánh pha lê xòe vừa, đuôi cuộn gọn, 2 đốm bụi kim cương nhỏ."
+    },
+    {
+      "form": 2,
+      "name": "Bạch Kim Chiến Long",
+      "bbox_height_ratio_range": [0.70, 0.83],
+      "bbox_height_target": 0.76,
+      "silhouette_brief": "Thế rướn chiến đấu (một chân trước co thủ thế), cánh mở rộng rõ gai vàng & màng cánh 3 tầng màu, bờm băng xanh bung sau cổ, giáp ngực rõ lõi ấn, đuôi uốn chữ S."
+    },
+    {
+      "form": 3,
+      "name": "Vĩnh Hằng Kim Long",
+      "bbox_height_ratio_range": [0.85, 0.96],
+      "bbox_height_target": 0.91,
+      "silhouette_brief": "Thần long boss tối thượng sải cánh gần kín ngang khung, vương miện sừng lớn nhiều nhánh, giáp vai/ngực/móng dày, vòng thánh quang vàng ấn Thiên Lôi Phạt phát sáng sau vai/ngực, bụi kim cương bùng quanh cánh."
+    }
+  ],
+  "locked_palette": {
+    "outline_outer": ["#0B091A"],
+    "inner_line_dark": ["#1F2852"],
+    "inner_line_soft": ["#525B85"],
+    "platinum_scale": [
+      "#F4F8FF",
+      "#D6E5FF",
+      "#96B6E8",
+      "#5A7CB5",
+      "#36477C",
+      "#202752"
+    ],
+    "deep_armor_wing": [
+      "#181A3D",
+      "#272B59",
+      "#3D457E"
+    ],
+    "star_gold": [
+      "#FFF4A8",
+      "#FFCB2E",
+      "#EB851C",
+      "#A14222",
+      "#5E231D"
+    ],
+    "crystal_lightning": [
+      "#E6FFFF",
+      "#3EE8FF",
+      "#1291EB",
+      "#1356B5"
+    ],
+    "tip_accent_violet": [
+      "#C288FF",
+      "#793CE0",
+      "#4B1F8F"
+    ],
+    "specular_pop": ["#FFFFFF"]
+  },
+  "palette_flat_count": 25
+}

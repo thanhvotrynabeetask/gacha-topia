@@ -2,20 +2,22 @@
 
 import React, { useEffect, useMemo, useState } from "react";
 import {
-  ArrowLeft,
-  ArrowRight,
-  ArrowUpCircle,
-  BookOpen,
-  CheckCircle2,
-  Feather,
-  Lock,
-  MapPin,
-  Shield,
-  Sparkles,
-  Swords,
-  Users,
-  X,
-} from "lucide-react";
+  PxArrowLeft,
+  PxArrowRight,
+  PxArrowUp,
+  PxBookOpen,
+  PxCheck,
+  PxClose,
+  PxFeather,
+  PxLock,
+  PxMapPin,
+  PxPlay,
+  PxShield,
+  PxSparkles,
+  PxSword,
+  PxUsers,
+  PxWarning,
+} from "@/components/PixelIcons";
 import type { CreatureDef, ElementType, PlayerSaveState, Rarity } from "@/types/game";
 import {
   CREATURES,
@@ -35,6 +37,7 @@ import { isValidFxId, type FxId } from "@/lib/fxMap";
 import { sfx } from "@/lib/sfx";
 import { CreatureSprite } from "@/components/CreatureSprite";
 import { ElementBadge, RarityBadge } from "@/components/Badges";
+import { ElementPixelIcon } from "@/components/ElementIcons";
 import { PixelFxCanvas } from "@/components/PixelFxCanvas";
 
 interface BestiaryTabProps {
@@ -44,6 +47,8 @@ interface BestiaryTabProps {
 }
 
 type TeamMode = "active" | "defense";
+
+const MAX_TEAM_COST = 15;
 
 export function BestiaryTab({ save, onUpdateSave, onNotify }: BestiaryTabProps) {
   const [elementFilter, setElementFilter] = useState<ElementType | "all">("all");
@@ -108,6 +113,7 @@ export function BestiaryTab({ save, onUpdateSave, onNotify }: BestiaryTabProps) 
     if (!id) return sum;
     return sum + (getCreatureById(id)?.cost ?? 0);
   }, 0);
+  const isOverCost = currentTeamCost > MAX_TEAM_COST;
 
   const flipTo = (idx: number) => {
     if (filteredCreatures.length === 0) return;
@@ -118,6 +124,7 @@ export function BestiaryTab({ save, onUpdateSave, onNotify }: BestiaryTabProps) 
 
   const assignToTeam = (creatureId: string, targetTeam: TeamMode, preferredSlot?: number) => {
     if (!save.creatures[creatureId]) {
+      sfx.playInvalidSwap();
       onNotify("Hãy quay Gacha để sở hữu chiến thú này trước khi xếp đội!", "warn");
       return;
     }
@@ -128,6 +135,7 @@ export function BestiaryTab({ save, onUpdateSave, onNotify }: BestiaryTabProps) 
     if (existingIdx !== -1) {
       const nonNullCount = nextTeam.filter(Boolean).length;
       if (targetTeam === "active" && nonNullCount <= 1) {
+        sfx.playInvalidSwap();
         onNotify("Đội hình ra trận phải có ít nhất 1 chiến thú!", "warn");
         return;
       }
@@ -150,12 +158,21 @@ export function BestiaryTab({ save, onUpdateSave, onNotify }: BestiaryTabProps) 
           : Math.min(2, selectedSlot);
 
     nextTeam[slot] = creatureId;
-    sfx.playClick();
-    onUpdateSave({ ...save, [key]: nextTeam });
-    onNotify(
-      `Đã xếp vào slot ${slot + 1} (${targetTeam === "active" ? "Ra trận" : "Phòng thủ PvP"}).`,
-      "success"
+    const nextCost = nextTeam.reduce(
+      (sum, id) => sum + (id ? (getCreatureById(id)?.cost ?? 0) : 0),
+      0
     );
+    if (nextCost > MAX_TEAM_COST) {
+      sfx.playCostWarn();
+      onNotify(`Cảnh báo: Cost đội hình (${nextCost} / ${MAX_TEAM_COST}) đã vượt ngưỡng!`, "warn");
+    } else {
+      sfx.playClick();
+      onNotify(
+        `Đã xếp vào slot ${slot + 1} (${targetTeam === "active" ? "Ra trận" : "Phòng thủ PvP"}).`,
+        "success"
+      );
+    }
+    onUpdateSave({ ...save, [key]: nextTeam });
   };
 
   const handleClearSlot = (slotIdx: number) => {
@@ -163,6 +180,7 @@ export function BestiaryTab({ save, onUpdateSave, onNotify }: BestiaryTabProps) 
     const nextTeam = [...save[key]];
     if (!nextTeam[slotIdx]) return;
     if (teamMode === "active" && nextTeam.filter(Boolean).length <= 1) {
+      sfx.playInvalidSwap();
       onNotify("Đội hình ra trận phải có ít nhất 1 chiến thú!", "warn");
       return;
     }
@@ -213,17 +231,42 @@ export function BestiaryTab({ save, onUpdateSave, onNotify }: BestiaryTabProps) 
 
   return (
     <div className="flex flex-1 flex-col gap-3">
-      {/* Expedition Team Board */}
-      <section className="rounded-2xl border border-amber-700/50 bg-[#141117]/90 px-3.5 py-2.5 shadow-lg">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <Users className="h-4 w-4 text-amber-400" />
-            <h2 className="text-sm font-extrabold text-amber-100">
-              Đội Hình Thám Hiểm (3 Slot)
-            </h2>
-            <span className="font-mono text-[11px] text-amber-300/90">
-              HP {activeStats.totalHp} • ATK {activeStats.totalAtk} • Cost {currentTeamCost}/15
-            </span>
+      {/* ==================== EXPEDITION TEAM BOARD (UNIFIED WOOD FRAME) ==================== */}
+      <section className="pixel-panel-wood rounded-2xl px-3.5 py-3 sm:px-4">
+        <div className="flex flex-wrap items-center justify-between gap-2.5">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <div className="flex items-center gap-2">
+              <PxUsers className="h-5 w-5 text-[#fbbf24]" />
+              <h2 className="font-display text-base font-extrabold text-[#fef3c7]">
+                Đội Hình Thám Hiểm
+              </h2>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-1.5 font-num text-xs font-bold">
+              <span className="rounded-lg border-2 border-[#180e16] bg-[#1e1526] px-2 py-0.5 text-emerald-300">
+                HP {activeStats.totalHp.toLocaleString("vi-VN")}
+              </span>
+              <span className="rounded-lg border-2 border-[#180e16] bg-[#1e1526] px-2 py-0.5 text-orange-300">
+                ATK {activeStats.totalAtk.toLocaleString("vi-VN")}
+              </span>
+              <span
+                className={`inline-flex items-center gap-1 rounded-lg border-2 px-2.5 py-0.5 font-extrabold ${
+                  isOverCost
+                    ? "animate-cost-pulse border-[#180e16] bg-rose-600 text-white shadow-[0_2px_0_#180e16]"
+                    : "border-[#180e16] bg-[#1e1526] text-[#fde68a]"
+                }`}
+                title={
+                  isOverCost
+                    ? `Vượt giới hạn Cost (${currentTeamCost} / ${MAX_TEAM_COST})!`
+                    : "Tổng Cost đội hình"
+                }
+              >
+                {isOverCost && <PxWarning className="h-3.5 w-3.5 text-amber-200" />}
+                <span>
+                  Cost {currentTeamCost} / {MAX_TEAM_COST}
+                </span>
+              </span>
+            </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-1.5">
@@ -233,13 +276,11 @@ export function BestiaryTab({ save, onUpdateSave, onNotify }: BestiaryTabProps) 
                 sfx.playClick();
                 setTeamMode("active");
               }}
-              className={`flex items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] font-bold transition ${
-                teamMode === "active"
-                  ? "border-sky-400 bg-sky-500/20 text-sky-200"
-                  : "border-slate-700 bg-slate-900 text-slate-400 hover:text-white"
+              className={`btn-pixel px-2.5 py-1 text-xs ${
+                teamMode === "active" ? "btn-pixel-sky" : "btn-pixel-wood"
               }`}
             >
-              <Swords className="h-3 w-3" />
+              <PxSword className="h-3.5 w-3.5" />
               Ra trận
             </button>
             <button
@@ -248,20 +289,18 @@ export function BestiaryTab({ save, onUpdateSave, onNotify }: BestiaryTabProps) 
                 sfx.playClick();
                 setTeamMode("defense");
               }}
-              className={`flex items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] font-bold transition ${
-                teamMode === "defense"
-                  ? "border-purple-400 bg-purple-500/20 text-purple-200"
-                  : "border-slate-700 bg-slate-900 text-slate-400 hover:text-white"
+              className={`btn-pixel px-2.5 py-1 text-xs ${
+                teamMode === "defense" ? "btn-pixel-royal" : "btn-pixel-wood"
               }`}
             >
-              <Shield className="h-3 w-3" />
-              Phòng thủ PvP
+              <PxShield className="h-3.5 w-3.5" />
+              Phòng thủ
             </button>
             {teamMode === "defense" && (
               <button
                 type="button"
                 onClick={handleCopyActiveToDefense}
-                className="rounded-lg border border-amber-500/40 bg-amber-500/15 px-2 py-1 text-[10px] font-bold text-amber-200 hover:bg-amber-500/25"
+                className="btn-pixel btn-pixel-gold px-2.5 py-1 text-xs"
               >
                 Chép từ Ra trận
               </button>
@@ -269,7 +308,7 @@ export function BestiaryTab({ save, onUpdateSave, onNotify }: BestiaryTabProps) 
           </div>
         </div>
 
-        <div className="mt-2 grid grid-cols-3 gap-2">
+        <div className="mt-2.5 grid grid-cols-1 gap-2 sm:grid-cols-3">
           {[0, 1, 2].map((slotIdx) => {
             const cId = currentTeam[slotIdx];
             const def = cId ? getCreatureById(cId) : undefined;
@@ -287,13 +326,13 @@ export function BestiaryTab({ save, onUpdateSave, onNotify }: BestiaryTabProps) 
                     if (idx !== -1) setPageIndex(idx);
                   }
                 }}
-                className={`relative flex items-center gap-2 rounded-xl border-2 px-2.5 py-2 cursor-pointer transition ${
+                className={`relative flex cursor-pointer items-center gap-2.5 rounded-xl border-[3px] px-3 py-2 transition ${
                   def && rMeta
-                    ? `${rMeta.borderClass} bg-slate-950/85`
-                    : "border-dashed border-amber-900/60 bg-slate-950/50 hover:border-amber-600/70"
-                } ${isSelected ? "ring-2 ring-amber-300/60" : ""}`}
+                    ? `${rMeta.borderClass} bg-[#211728] shadow-[0_3px_0_#180e16]`
+                    : "border-dashed border-[#875436] bg-[#2a1a14]/70 hover:border-[#e5a93c]"
+                } ${isSelected ? "ring-2 ring-[#fde68a]" : ""}`}
               >
-                <span className="font-mono text-[10px] font-bold text-slate-500">
+                <span className="font-num text-xs font-extrabold text-[#bfa282]">
                   #{slotIdx + 1}
                 </span>
                 {def && owned ? (
@@ -301,20 +340,22 @@ export function BestiaryTab({ save, onUpdateSave, onNotify }: BestiaryTabProps) 
                     {canCreatureEvolve(save, def.id) && (
                       <span
                         title="Đủ mảnh tiến hóa!"
-                        className="animate-evo-pulse absolute -right-1.5 -top-1.5 z-10 inline-flex items-center gap-0.5 rounded-full border border-emerald-200 bg-emerald-500 px-1.5 py-0.5 font-mono text-[8px] font-black text-slate-950 shadow-md"
+                        className="animate-evo-pulse absolute -right-1.5 -top-2 z-10 inline-flex items-center gap-0.5 rounded-full border-2 border-[#180e16] bg-emerald-400 px-1.5 py-0.5 font-display text-[10px] font-extrabold text-[#05251a]"
                       >
-                        <ArrowUpCircle className="h-2.5 w-2.5" />
-                        NÂNG
+                        <PxArrowUp className="h-3 w-3" />
+                        LÊN CẤP
                       </span>
                     )}
-                    <CreatureSprite creatureId={def.id} stage={owned.stage} size={40} />
+                    <CreatureSprite creatureId={def.id} stage={owned.stage} size={44} />
                     <div className="min-w-0 flex-1">
-                      <p className="truncate text-[11px] font-extrabold text-white">
+                      <p className="truncate font-display text-sm font-bold text-[#fef3c7] leading-tight">
                         {def.name}
                       </p>
-                      <span className="font-mono text-[10px] text-yellow-300">
-                        {"★".repeat(owned.stage)} • C{def.cost}
-                      </span>
+                      <div className="mt-0.5 flex items-center gap-1.5 font-num text-[11px] font-bold text-[#fde047]">
+                        <ElementPixelIcon element={def.element} size={13} />
+                        <span>{"★".repeat(owned.stage)}</span>
+                        <span className="text-[#c7ae90]">• Cost {def.cost}</span>
+                      </div>
                     </div>
                     <button
                       type="button"
@@ -322,14 +363,17 @@ export function BestiaryTab({ save, onUpdateSave, onNotify }: BestiaryTabProps) 
                         e.stopPropagation();
                         handleClearSlot(slotIdx);
                       }}
-                      className="rounded p-0.5 text-slate-400 hover:text-rose-300"
+                      className="rounded-lg border-2 border-[#180e16] bg-[#3b222a] p-1 text-rose-300 hover:bg-rose-600 hover:text-white"
                       title="Gỡ khỏi đội"
+                      aria-label={`Gỡ ${def.name} khỏi đội`}
                     >
-                      <X className="h-3.5 w-3.5" />
+                      <PxClose className="h-3.5 w-3.5" />
                     </button>
                   </>
                 ) : (
-                  <span className="text-[11px] font-semibold text-slate-500">Slot trống</span>
+                  <span className="font-display text-xs font-bold text-[#c2a482]">
+                    Slot trống — chọn thú để xếp
+                  </span>
                 )}
               </div>
             );
@@ -337,56 +381,55 @@ export function BestiaryTab({ save, onUpdateSave, onNotify }: BestiaryTabProps) 
         </div>
       </section>
 
-      {/* Filter Index Tabs */}
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-amber-800/50 bg-[#1a1310]/90 px-3 py-1.5">
-        <div className="flex flex-wrap items-center gap-1">
+      {/* ==================== FILTER INDEX BAR (UNIFIED WOOD FRAME) ==================== */}
+      <div className="pixel-panel-wood flex flex-wrap items-center justify-between gap-2 rounded-2xl px-3 py-2">
+        <div className="flex flex-wrap items-center gap-1.5">
           <button
             type="button"
             onClick={() => {
+              sfx.playClick();
               setElementFilter("all");
               setPageIndex(0);
             }}
-            className={`rounded-md border px-2 py-1 text-[11px] font-bold transition ${
-              elementFilter === "all"
-                ? "border-amber-300 bg-amber-300/20 text-amber-100"
-                : "border-amber-900/60 bg-black/30 text-amber-200/60 hover:text-amber-100"
+            className={`btn-pixel px-2.5 py-1 text-xs ${
+              elementFilter === "all" ? "btn-pixel-gold" : "btn-pixel-wood"
             }`}
           >
             Tất cả hệ
           </button>
           {ELEMENT_ORDER.map((el) => {
             const meta = ELEMENT_META[el];
+            const active = elementFilter === el;
             return (
               <button
                 key={el}
                 type="button"
                 onClick={() => {
+                  sfx.playClick();
                   setElementFilter(el);
                   setPageIndex(0);
                 }}
-                className={`rounded-md border px-2 py-1 text-[11px] font-bold transition ${
-                  elementFilter === el
-                    ? `${meta.borderClass} ${meta.bgClass} ${meta.textClass}`
-                    : "border-amber-900/50 bg-black/25 text-amber-200/60 hover:text-white"
+                className={`btn-pixel px-2 py-1 text-xs ${
+                  active ? "btn-pixel-parchment" : "btn-pixel-wood"
                 }`}
               >
-                {meta.symbol} {meta.label}
+                <ElementPixelIcon element={el} size={14} />
+                <span>{meta.label}</span>
               </button>
             );
           })}
         </div>
 
-        <div className="flex items-center gap-1">
+        <div className="flex flex-wrap items-center gap-1.5">
           <button
             type="button"
             onClick={() => {
+              sfx.playClick();
               setRarityFilter("all");
               setPageIndex(0);
             }}
-            className={`rounded-md border px-2 py-1 font-mono text-[11px] font-bold ${
-              rarityFilter === "all"
-                ? "border-amber-300 bg-amber-300/20 text-amber-100"
-                : "border-amber-900/50 bg-black/25 text-amber-200/60"
+            className={`btn-pixel px-2 py-1 text-[11px] font-pixel-en ${
+              rarityFilter === "all" ? "btn-pixel-gold" : "btn-pixel-wood"
             }`}
           >
             ALL
@@ -396,40 +439,46 @@ export function BestiaryTab({ save, onUpdateSave, onNotify }: BestiaryTabProps) 
               key={r}
               type="button"
               onClick={() => {
+                sfx.playClick();
                 setRarityFilter(r);
                 setPageIndex(0);
               }}
-              className={`rounded-md border px-2 py-1 font-mono text-[11px] font-extrabold ${
+              className={`rounded-lg border-2 border-[#180e16] px-2 py-1 font-pixel-en text-[10px] shadow-[0_2px_0_#180e16] transition active:translate-y-0.5 ${
                 rarityFilter === r
                   ? RARITY_META[r].badgeClass
-                  : "border-amber-900/50 bg-black/25 text-amber-200/60"
+                  : "bg-[#2c1a14] text-[#d6be9c] hover:text-white"
               }`}
             >
               {r}
             </button>
           ))}
+
           <button
             type="button"
             onClick={() => {
+              sfx.playClick();
               setOwnedFilter((prev) =>
                 prev === "all" ? "owned" : prev === "owned" ? "unowned" : "all"
               );
               setPageIndex(0);
             }}
-            className={`ml-1 rounded-md border px-2 py-1 text-[11px] font-bold transition ${
+            className={`btn-pixel px-2.5 py-1 text-xs ${
               ownedFilter === "owned"
-                ? "border-emerald-400 bg-emerald-500/20 text-emerald-200"
+                ? "btn-pixel-emerald"
                 : ownedFilter === "unowned"
-                  ? "border-rose-400 bg-rose-500/20 text-rose-200"
-                  : "border-amber-900/60 bg-black/30 text-amber-200/80 hover:text-white"
+                  ? "btn-pixel-crimson"
+                  : "btn-pixel-wood"
             }`}
           >
-            {ownedFilter === "owned"
-              ? "Đã sở hữu"
-              : ownedFilter === "unowned"
-                ? "Chưa có"
-                : `Sở hữu: ${ownedCount}/${visibleCreatures.length}`}
+            <span className="font-num">
+              {ownedFilter === "owned"
+                ? "Đã sở hữu"
+                : ownedFilter === "unowned"
+                  ? "Chưa có"
+                  : `${ownedCount} / ${visibleCreatures.length}`}
+            </span>
           </button>
+
           {evolvableIds.size > 0 && (
             <button
               type="button"
@@ -438,23 +487,23 @@ export function BestiaryTab({ save, onUpdateSave, onNotify }: BestiaryTabProps) 
                 setOwnedFilter((prev) => (prev === "evolvable" ? "all" : "evolvable"));
                 setPageIndex(0);
               }}
-              className={`ml-1 inline-flex items-center gap-1 rounded-md border px-2 py-1 text-[11px] font-extrabold transition ${
+              className={`btn-pixel px-2.5 py-1 text-xs ${
                 ownedFilter === "evolvable"
-                  ? "border-emerald-200 bg-emerald-500 text-slate-950 shadow-[0_0_12px_rgba(52,211,153,0.5)]"
-                  : "animate-evo-pulse border-emerald-400 bg-emerald-500/20 text-emerald-200 hover:bg-emerald-500/35"
+                  ? "btn-pixel-emerald"
+                  : "animate-evo-pulse btn-pixel-emerald"
               }`}
             >
-              <ArrowUpCircle className="h-3.5 w-3.5" />
-              Đủ mảnh ({evolvableIds.size})
+              <PxArrowUp className="h-3.5 w-3.5" />
+              <span className="font-num">Đủ mảnh ({evolvableIds.size})</span>
             </button>
           )}
         </div>
       </div>
 
-      {/* ==================== OPEN SCRAPBOOK FIELD JOURNAL ==================== */}
+      {/* ==================== OPEN ANCIENT FIELD CODEX ==================== */}
       {!currentCreature ? (
-        <div className="rounded-2xl border border-amber-800/50 bg-[#1a1310] py-12 text-center text-sm text-amber-200/80">
-          Không tìm thấy mẫu vật chiến thú nào khớp bộ lọc.
+        <div className="pixel-panel-wood rounded-2xl py-12 text-center font-display text-base font-bold text-[#e5cba8]">
+          Không tìm thấy chiến thú nào khớp bộ lọc.
         </div>
       ) : (
         (() => {
@@ -470,66 +519,58 @@ export function BestiaryTab({ save, onUpdateSave, onNotify }: BestiaryTabProps) 
             : null;
           const canEvolve =
             currentOwned && reqShards !== null && currentOwned.shards >= reqShards;
-          const isInTeam = (teamMode === "active" ? save.activeTeam : save.defenseTeam).includes(
-            currentCreature.id
-          );
+          const isInTeam = currentTeam.includes(currentCreature.id);
 
           return (
-            <div className="journal-cover flex flex-1 flex-col rounded-[26px] border-2 border-[#6e4b2e] p-2.5 sm:px-4 sm:py-2.5">
-              {/* Top journal ribbon header */}
-              <div className="mb-2 flex items-center justify-between gap-2 px-1 text-amber-100/90">
-                <div className="flex items-center gap-2">
-                  <BookOpen className="h-4 w-4 text-amber-300" />
-                  <span
-                    className="text-sm sm:text-base tracking-wide font-bold"
-                    style={{ fontFamily: "var(--font-hand)" }}
-                  >
-                    Bản Thảo Nghiên Cứu Chiến Thú • Tập I
+            <div className="pixel-panel-wood flex flex-1 flex-col rounded-[22px] p-2.5 sm:p-3.5">
+              {/* Top codex header */}
+              <div className="mb-2.5 flex items-center justify-between gap-2 px-1">
+                <div className="flex items-center gap-2 min-w-0">
+                  <PxBookOpen className="h-5 w-5 shrink-0 text-[#fbbf24]" />
+                  <span className="truncate font-display text-base font-extrabold text-[#fef3c7] sm:text-lg">
+                    Cổ Thư Chiến Thú • Tập I
                   </span>
                 </div>
                 <div className="flex items-center gap-1.5">
                   <button
                     type="button"
                     onClick={() => flipTo(safePageIndex - 1)}
-                    className="flex items-center gap-1 rounded-lg border border-amber-400/40 bg-black/30 px-2.5 py-1 text-[11px] font-bold text-amber-100 hover:bg-amber-400/20"
+                    className="btn-pixel btn-pixel-wood px-2.5 py-1 text-xs"
                   >
-                    <ArrowLeft className="h-3.5 w-3.5" />
+                    <PxArrowLeft className="h-4 w-4" />
                     <span className="hidden sm:inline">Trước</span>
                   </button>
-                  <span className="rounded-md bg-black/35 px-2.5 py-1 font-mono text-[11px] font-bold text-amber-200">
-                    {safePageIndex + 1}/{filteredCreatures.length}
+                  <span className="rounded-lg border-2 border-[#180e16] bg-[#1e1526] px-2.5 py-1 font-num text-xs font-extrabold text-[#fde68a]">
+                    {safePageIndex + 1} / {filteredCreatures.length}
                   </span>
                   <button
                     type="button"
                     onClick={() => flipTo(safePageIndex + 1)}
-                    className="flex items-center gap-1 rounded-lg border border-amber-400/40 bg-black/30 px-2.5 py-1 text-[11px] font-bold text-amber-100 hover:bg-amber-400/20"
+                    className="btn-pixel btn-pixel-wood px-2.5 py-1 text-xs"
                   >
                     <span className="hidden sm:inline">Sau</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
+                    <PxArrowRight className="h-4 w-4" />
                   </button>
                 </div>
               </div>
 
-              {/* Double-page spread */}
-              <div className="relative grid flex-1 grid-cols-1 overflow-hidden rounded-2xl border border-[#8f6840] lg:grid-cols-2">
-                {/* Center spine shadow on desktop */}
-                <div className="journal-spine pointer-events-none hidden lg:block absolute inset-y-0 left-1/2 -translate-x-1/2 w-8 z-10" />
+              {/* Double-page Parchment Spread */}
+              <div className="relative grid flex-1 grid-cols-1 overflow-hidden rounded-xl border-[3px] border-[#180e16] lg:grid-cols-2">
+                {/* Center spine shadow */}
+                <div className="journal-spine pointer-events-none absolute inset-y-0 left-1/2 z-10 hidden w-8 -translate-x-1/2 lg:block" />
 
-                {/* ========== LEFT PAGE: Polaroid Specimen & Margin Notes ========== */}
-                <div className="journal-page relative p-4 sm:px-5 sm:py-2.5 lg:pr-7 flex flex-col gap-2.5">
+                {/* ========== LEFT PAGE: Elemental Scenic Stage ========== */}
+                <div className="journal-page relative flex flex-col gap-3 p-4 lg:pr-7">
                   {/* Top metadata row */}
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-dashed border-[#9b764d]/60 pb-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-dashed border-[#a67c4e]/60 pb-2">
                     <div className="flex items-center gap-2">
-                      <span className="font-mono text-xs font-extrabold tracking-widest text-[#6b4423]">
+                      <span className="font-num text-xs font-extrabold tracking-wide text-[#5c3618]">
                         MÃ {note.code}
                       </span>
-                      <span className="text-[#8b5e34]">•</span>
-                      <span className="inline-flex rounded-md bg-[#1e1612] p-0.5 shadow-sm">
-                        <RarityBadge rarity={currentCreature.rarity} size="xs" full />
-                      </span>
+                      <RarityBadge rarity={currentCreature.rarity} size="xs" full />
                     </div>
                     <span
-                      className={`journal-stamp -rotate-2 rounded px-2 py-0.5 font-mono text-[10px] font-black tracking-wider ${
+                      className={`journal-stamp rounded px-2 py-0.5 font-display text-[11px] font-extrabold ${
                         currentOwned ? "text-emerald-800" : "text-rose-800"
                       }`}
                     >
@@ -537,89 +578,80 @@ export function BestiaryTab({ save, onUpdateSave, onNotify }: BestiaryTabProps) 
                     </span>
                   </div>
 
-                  {/* Taped Polaroid Frame with LIVE Animated Sprite */}
-                  <div className="relative mx-auto w-full max-w-[260px]">
-                    {/* Masking tape strips */}
-                    <div className="journal-tape pointer-events-none absolute -top-2.5 left-4 h-5 w-14 -rotate-6 z-20" />
-                    <div className="journal-tape pointer-events-none absolute -top-2.5 right-4 h-5 w-14 rotate-6 z-20" />
-
+                  {/* Full-width Elemental Biome Sprite Stage (no blank white polaroid padding!) */}
+                  <div
+                    className={`stage-bg-${currentCreature.element} relative flex min-h-[210px] flex-1 flex-col items-center justify-center overflow-hidden rounded-xl border-[3px] border-[#180e16] p-4 shadow-[inset_0_4px_0_rgba(255,255,255,0.2),0_4px_0_#180e16] sm:min-h-[240px]`}
+                  >
+                    {/* Subtle ground shadow ellipse */}
                     <div
-                      className={`journal-polaroid relative rounded-sm p-2.5 pb-3 -rotate-1 border ${
-                        currentOwned ? "border-[#c4a47a]" : "border-dashed border-[#a6855b]"
-                      }`}
-                    >
-                      <div
-                        className="relative flex h-32 sm:h-36 flex-col items-center justify-center rounded-sm border border-[#d6c2a0] bg-[#161e34]"
-                        style={{
-                          boxShadow: `inset 0 0 24px ${rMeta.hex}33`,
-                        }}
-                      >
-                        <CreatureSprite
-                          creatureId={currentCreature.id}
-                          stage={previewStage}
-                          state={evolveFlash ? "attack" : "idle"}
-                          size={112}
-                          silhouette={!currentOwned}
-                        />
-                        {!currentOwned && (
-                          <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-1">
-                            <span className="font-mono text-5xl font-black text-amber-200/90 drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
-                              ?
-                            </span>
-                            <span className="rounded bg-black/75 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-amber-200/90">
-                              Chưa giải mã
-                            </span>
-                          </div>
-                        )}
-                        {evolveFlash && (
-                          <PixelFxCanvas
-                            fxId="levelUp"
-                            triggerKey={`evo-${evolveFxKey}`}
-                            paletteKey="gold"
-                            speed={1.3}
-                            className="absolute -inset-10 m-auto h-[calc(100%+5rem)] w-[calc(100%+5rem)] object-contain z-20"
-                          />
-                        )}
-                        {previewSkillFx && currentOwned && (
-                          <PixelFxCanvas
-                            fxId={previewSkillFx.id}
-                            triggerKey={`sk-${previewSkillFx.key}`}
-                            paletteKey={previewSkillFx.pal}
-                            speed={1.2}
-                            onComplete={() =>
-                              setPreviewSkillFx((cur) =>
-                                cur?.key === previewSkillFx.key ? null : cur
-                              )
-                            }
-                            className="pointer-events-none absolute -inset-12 m-auto h-[calc(100%+6rem)] w-[calc(100%+6rem)] object-contain z-20"
-                          />
-                        )}
-                        {!isCreatureActive(currentCreature) && (
-                          <span className="absolute left-1.5 top-1.5 rounded bg-slate-900/90 px-1.5 py-0.5 font-mono text-[9px] font-bold text-slate-300">
-                            TẠM ẨN
-                          </span>
-                        )}
-                      </div>
+                      className="pointer-events-none absolute bottom-10 h-6 w-36 rounded-full opacity-40"
+                      style={{
+                        background:
+                          "radial-gradient(ellipse, #09060d 0%, transparent 72%)",
+                      }}
+                    />
 
-                      <div className="mt-2.5 flex items-center justify-between gap-2 px-1">
-                        <span
-                          className="text-lg font-bold text-[#2b1a10] leading-none truncate"
-                          style={{ fontFamily: "var(--font-hand)" }}
-                        >
-                          {evoStats.name}
-                        </span>
-                        <span className="inline-flex shrink-0 rounded-md bg-[#1e1612] p-0.5 shadow-sm">
-                          <ElementBadge element={currentCreature.element} size="xs" />
+                    {/* Element & Cost corner pills */}
+                    <div className="absolute left-2.5 top-2.5 z-10 flex items-center gap-1.5">
+                      <ElementBadge element={currentCreature.element} size="sm" />
+                    </div>
+                    <span className="absolute right-2.5 top-2.5 z-10 rounded-lg border-2 border-[#180e16] bg-[#1e1526]/90 px-2 py-0.5 font-num text-xs font-extrabold text-[#fde68a]">
+                      Cost {currentCreature.cost}
+                    </span>
+
+                    <div className="relative z-10 animate-float-idle">
+                      <CreatureSprite
+                        creatureId={currentCreature.id}
+                        stage={previewStage}
+                        state={evolveFlash ? "attack" : "idle"}
+                        size={136}
+                        silhouette={!currentOwned}
+                      />
+                    </div>
+
+                    {!currentOwned && (
+                      <div className="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-center gap-1.5 bg-[#120b18]/35">
+                        <div className="flex h-12 w-12 items-center justify-center rounded-xl border-[3px] border-[#180e16] bg-[#2a1c2e]/95 text-[#fde68a] shadow-[0_3px_0_#180e16]">
+                          <PxLock className="h-6 w-6" />
+                        </div>
+                        <span className="rounded-lg border-2 border-[#180e16] bg-[#180e16]/90 px-2.5 py-0.5 font-display text-xs font-bold text-[#fde68a]">
+                          Chưa thu phục
                         </span>
                       </div>
-                      <p className="mt-1 px-1 font-mono text-[10px] text-[#7c5c3e]">
-                        Cấp {previewStage}: {currentCreature.name} • Cost {currentCreature.cost}
-                      </p>
-                    </div>
+                    )}
+
+                    {evolveFlash && (
+                      <PixelFxCanvas
+                        fxId="levelUp"
+                        triggerKey={`evo-${evolveFxKey}`}
+                        paletteKey="gold"
+                        speed={1.3}
+                        className="pointer-events-none absolute -inset-10 z-20 m-auto h-[calc(100%+5rem)] w-[calc(100%+5rem)] object-contain"
+                      />
+                    )}
+                    {previewSkillFx && currentOwned && (
+                      <PixelFxCanvas
+                        fxId={previewSkillFx.id}
+                        triggerKey={`sk-${previewSkillFx.key}`}
+                        paletteKey={previewSkillFx.pal}
+                        speed={1.2}
+                        onComplete={() =>
+                          setPreviewSkillFx((cur) =>
+                            cur?.key === previewSkillFx.key ? null : cur
+                          )
+                        }
+                        className="pointer-events-none absolute -inset-12 z-20 m-auto h-[calc(100%+6rem)] w-[calc(100%+6rem)] object-contain"
+                      />
+                    )}
+                    {!isCreatureActive(currentCreature) && (
+                      <span className="absolute bottom-2.5 left-2.5 z-20 rounded border-2 border-[#180e16] bg-slate-900/90 px-2 py-0.5 font-display text-[11px] font-bold text-slate-200">
+                        TẠM ẨN
+                      </span>
+                    )}
                   </div>
 
                   {/* Stage selector tabs */}
-                  <div className="flex items-center justify-center gap-1.5">
+                  <div className="flex items-center justify-center gap-2">
                     {([1, 2, 3] as const).map((st) => (
                       <button
                         key={st}
@@ -628,226 +660,229 @@ export function BestiaryTab({ save, onUpdateSave, onNotify }: BestiaryTabProps) 
                           sfx.playClick();
                           setPreviewStage(st);
                         }}
-                        className={`rounded-md border px-3 py-1 font-mono text-[11px] font-bold transition ${
-                          previewStage === st
-                            ? "border-[#5c3618] bg-[#5c3618] text-[#fef3c7] shadow-sm"
-                            : "border-[#b59467] bg-[#fbf3df] text-[#5c3b1e] hover:bg-[#efe0bb]"
+                        className={`btn-pixel px-3.5 py-1 text-xs ${
+                          previewStage === st ? "btn-pixel-wood" : "btn-pixel-parchment"
                         }`}
                       >
-                        Dạng {st}
+                        <span className="font-num">Dạng {st}</span>
                       </button>
                     ))}
                   </div>
 
-                  {/* Sticky Note Margin Observation */}
-                  <div className="journal-sticky relative mt-auto rounded-sm p-3 rotate-1 border border-[#eab308]/60">
-                    <div className="absolute -top-2 left-1/2 -translate-x-1/2 h-3 w-3 rounded-full bg-rose-600 shadow-sm border border-rose-900" />
-                    <div
-                      className="text-sm font-bold text-[#4a3208] leading-snug"
-                      style={{ fontFamily: "var(--font-hand)" }}
-                    >
+                  {/* Sticky Note Margin Observation with crisp pixel icons */}
+                  <div className="journal-sticky relative rounded-lg border-[3px] border-[#92400e] p-3 shadow-[0_3px_0_rgba(44,27,16,0.35)]">
+                    <p className="font-display text-sm font-bold leading-snug text-[#422a06]">
                       Ghi chú thực địa: “{note.marginNote}”
-                    </div>
-                    <div className="mt-1.5 flex flex-wrap items-center gap-2 text-[10px] font-bold text-[#61420e]">
-                      <span>
-                        Khắc: {beatsMeta.symbol} {beatsMeta.label} (x1.3)
+                    </p>
+                    <div className="mt-2 flex flex-wrap items-center gap-3 font-num text-xs font-extrabold text-[#5c3d0a]">
+                      <span className="inline-flex items-center gap-1">
+                        Khắc: <ElementPixelIcon element={beatsMeta.id} size={14} />{" "}
+                        {beatsMeta.label} (x1.3)
                       </span>
-                      <span>•</span>
-                      <span>
-                        Sợ: {weakMeta.symbol} {weakMeta.label} (x0.8)
+                      <span className="inline-flex items-center gap-1">
+                        Sợ: <ElementPixelIcon element={weakMeta.id} size={14} />{" "}
+                        {weakMeta.label} (x0.8)
                       </span>
                     </div>
                   </div>
                 </div>
 
-                {/* ========== RIGHT PAGE: Manuscript Lore, Stats & Skill Cards ========== */}
-                <div className="journal-page relative p-4 sm:px-5 sm:py-2.5 lg:pl-7 border-t lg:border-t-0 border-[#b59467]/60 flex flex-col gap-2.5">
+                {/* ========== RIGHT PAGE: Lore, Crisp Tabular Stats, Skills & Actions ========== */}
+                <div className="journal-page relative flex flex-col gap-3 border-t-[3px] border-[#8f6840] p-4 lg:border-t-0 lg:pl-7">
                   <div>
-                    <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#7a4f25]">
-                      <Feather className="h-3.5 w-3.5" />
-                      <span>Hồ Sơ Bối Cảnh</span>
+                    <div className="flex items-center gap-1.5 font-display text-xs font-extrabold uppercase tracking-wider text-[#7a4f25]">
+                      <PxFeather className="h-4 w-4" />
+                      <span>Hồ Sơ Nghiên Cứu</span>
                     </div>
-                    <h2 className="mt-1 text-2xl font-extrabold text-[#2a180c]">
+                    <h2 className="mt-0.5 font-display text-2xl font-extrabold leading-tight text-[#2a180c] sm:text-[28px]">
                       {evoStats.name}
                     </h2>
-                    <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold text-[#6e4b2a]">
+                    <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-bold text-[#614021]">
                       <span className="inline-flex items-center gap-1">
-                        <MapPin className="h-3.5 w-3.5 text-rose-700" />
+                        <PxMapPin className="h-3.5 w-3.5 text-rose-700" />
                         {note.habitat}
                       </span>
                       <span>• Tính khí: {note.temperament}</span>
                     </div>
-                    <p
-                      className="mt-1.5 text-[14px] leading-snug text-[#3a2618]"
-                      style={{ fontFamily: "var(--font-hand)" }}
-                    >
+                    <p className="mt-1.5 text-[13px] font-medium leading-relaxed text-[#3a2618]">
                       {currentCreature.lore} {note.evolutionNote}
                     </p>
                   </div>
 
-                  {/* Inked Stats Table */}
-                  <div className="grid grid-cols-4 gap-2 rounded-xl border border-[#b59467] bg-[#fbf4e4]/90 p-2.5 text-center">
-                    <div>
-                      <div className="text-[10px] font-bold text-[#7c5c3e]">HP</div>
-                      <div className="font-mono text-base font-extrabold text-emerald-800">
-                        {currentOwned ? evoStats.hp : "???"}
+                  {/* Crisp High-Contrast Stats Table (Be Vietnam Pro + tabular-nums) */}
+                  <div className="grid grid-cols-4 gap-2 rounded-xl border-[3px] border-[#180e16] bg-[#faf2dc] p-2.5 text-center shadow-[0_3px_0_rgba(24,14,22,0.2)]">
+                    <div className="rounded-lg bg-[#e9f7ee] px-1 py-1.5">
+                      <div className="text-[11px] font-extrabold text-emerald-900">HP</div>
+                      <div className="font-num text-lg font-extrabold tracking-tight text-emerald-800">
+                        {currentOwned ? evoStats.hp.toLocaleString("vi-VN") : "???"}
                       </div>
                     </div>
-                    <div>
-                      <div className="text-[10px] font-bold text-[#7c5c3e]">ATK</div>
-                      <div className="font-mono text-base font-extrabold text-orange-800">
-                        {currentOwned ? evoStats.atk : "??"}
+                    <div className="rounded-lg bg-[#fff1e6] px-1 py-1.5">
+                      <div className="text-[11px] font-extrabold text-orange-900">ATK</div>
+                      <div className="font-num text-lg font-extrabold tracking-tight text-orange-800">
+                        {currentOwned ? evoStats.atk.toLocaleString("vi-VN") : "??"}
                       </div>
                     </div>
-                    <div>
-                      <div className="text-[10px] font-bold text-[#7c5c3e]">SPD</div>
-                      <div className="font-mono text-base font-extrabold text-sky-800">
-                        {currentOwned ? evoStats.spd : "??"}
+                    <div className="rounded-lg bg-[#e8f4fe] px-1 py-1.5">
+                      <div className="text-[11px] font-extrabold text-sky-900">SPD</div>
+                      <div className="font-num text-lg font-extrabold tracking-tight text-sky-800">
+                        {currentOwned ? evoStats.spd.toLocaleString("vi-VN") : "??"}
                       </div>
                     </div>
-                    <div>
-                      <div className="text-[10px] font-bold text-[#7c5c3e]">LỰC</div>
-                      <div className="font-mono text-base font-extrabold text-amber-800">
-                        {currentOwned ? power : "???"}
+                    <div className="rounded-lg bg-[#fef6d8] px-1 py-1.5">
+                      <div className="text-[11px] font-extrabold text-amber-900">LỰC</div>
+                      <div className="font-num text-lg font-extrabold tracking-tight text-amber-800">
+                        {currentOwned ? power.toLocaleString("vi-VN") : "???"}
                       </div>
                     </div>
                   </div>
 
-                  {/* Skill Cards Study Deck (Locked until owned!) */}
+                  {/* 3 Skill Cards */}
                   <div>
-                    <div className="mb-1.5 flex items-center justify-between">
-                      <span className="flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-[#7a4f25]">
-                        <Sparkles className="h-3.5 w-3.5 text-amber-700" />
-                        {currentOwned
-                          ? "Sơ Đồ Kỹ Năng (bấm để xem FX!)"
-                          : "Sơ Đồ Kỹ Năng (Đang niêm phong)"}
+                    <div className="mb-1.5 flex items-center justify-between gap-2">
+                      <span className="flex items-center gap-1.5 font-display text-xs font-extrabold uppercase tracking-wider text-[#6e4621]">
+                        <PxSparkles className="h-4 w-4 text-amber-700" />
+                        {currentOwned ? "Kỹ Năng Chiến Đấu" : "Kỹ Năng (Đang niêm phong)"}
                       </span>
-                      <span className="font-mono text-[10px] text-[#7c5c3e]">
+                      <span className="font-num text-[11px] font-semibold text-[#6e4621]">
                         {note.discoveredAt}
                       </span>
                     </div>
 
                     {currentOwned ? (
-                      <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-3">
+                      <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
                         {getCreatureSkillCards(currentCreature).map((card) => (
-                          <button
+                          <div
                             key={card.id}
-                            type="button"
-                            onClick={() => {
-                              sfx.playSkill();
-                              const fxId: FxId = isValidFxId(card.fxId) ? card.fxId : "manaBurst";
-                              setPreviewSkillFx({
-                                key: Date.now() + Math.floor(Math.random() * 1000),
-                                id: fxId,
-                                pal: card.fxPalette,
-                              });
-                            }}
-                            className="flex flex-col rounded-lg border border-[#b59467] bg-[#fffaf0] p-2 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-[#6b4423] active:scale-[0.98]"
+                            className="group flex flex-col justify-between rounded-xl border-[2px] border-[#8f6840] bg-[#fffaf0] p-2.5 shadow-[0_2px_0_rgba(44,27,16,0.2)] transition hover:-translate-y-0.5 hover:border-[#4a2c1c] hover:shadow-[0_4px_0_rgba(44,27,16,0.3)]"
                           >
-                            <div className="flex items-center justify-between gap-1">
-                              <span className="truncate text-[11px] font-extrabold text-[#2a180c]">
-                                {card.name}
-                              </span>
-                              <span className="shrink-0 rounded bg-[#5c3618] px-1.5 py-0.5 font-mono text-[9px] font-bold text-[#fef3c7]">
-                                {card.manaCost}MP
-                              </span>
+                            <div>
+                              <div className="flex items-start justify-between gap-1.5">
+                                <div className="flex items-center gap-1 min-w-0">
+                                  <ElementPixelIcon
+                                    element={currentCreature.element}
+                                    size={14}
+                                  />
+                                  <span className="font-display text-xs font-extrabold leading-tight text-[#2a180c]">
+                                    {card.name}
+                                  </span>
+                                </div>
+                                <span className="shrink-0 rounded-md border border-[#180e16] bg-[#5c3618] px-1.5 py-0.5 font-num text-[10px] font-extrabold text-[#fef3c7]">
+                                  {card.manaCost} MP
+                                </span>
+                              </div>
+                              <p className="mt-1.5 text-[11px] leading-snug text-[#4f3620]">
+                                {card.desc}
+                              </p>
                             </div>
-                            <p className="mt-1 text-[10px] leading-snug text-[#5b4028]">
-                              {card.desc}
-                            </p>
-                            <span className="mt-1 text-[9px] font-extrabold text-amber-800">
-                              ▶ Thử FX: {card.fxId}
-                            </span>
-                          </button>
+
+                            <button
+                              type="button"
+                              onClick={() => {
+                                sfx.playSkill();
+                                const fxId: FxId = isValidFxId(card.fxId)
+                                  ? card.fxId
+                                  : "manaBurst";
+                                setPreviewSkillFx({
+                                  key: Date.now() + Math.floor(Math.random() * 1000),
+                                  id: fxId,
+                                  pal: card.fxPalette,
+                                });
+                              }}
+                              className="btn-pixel btn-pixel-gold mt-2 w-full py-1 text-[11px]"
+                            >
+                              <PxPlay className="h-3 w-3" />
+                              <span>Thử FX</span>
+                            </button>
+                          </div>
                         ))}
                       </div>
                     ) : (
-                      <div className="relative overflow-hidden rounded-xl border border-dashed border-[#a68156] bg-[#ede0c2]">
-                        <div className="grid grid-cols-3 gap-1.5 p-2 blur-[4px] opacity-40 select-none pointer-events-none">
+                      <div className="relative overflow-hidden rounded-xl border-2 border-dashed border-[#9b764d] bg-[#e9d7b3]">
+                        <div className="pointer-events-none grid select-none grid-cols-3 gap-2 p-2.5 opacity-35 blur-[4px]">
                           {[1, 2, 3].map((k) => (
                             <div
                               key={k}
-                              className="h-20 rounded-lg border border-[#9b764d] bg-[#fdf6e7]"
+                              className="h-24 rounded-lg border-2 border-[#8f6840] bg-[#fdf6e7]"
                             />
                           ))}
                         </div>
-                        <div className="absolute inset-0 flex flex-col items-center justify-center gap-1 bg-[#2c1c10]/20 text-center px-3">
-                          <Lock className="h-5 w-5 text-[#5c3618]" />
-                          <span className="text-xs font-extrabold text-[#3d2511]">
-                            Kỹ năng &amp; Hình dáng đang bị khóa
-                          </span>
-                          <span className="text-[10px] font-semibold text-[#5e3d21]">
-                            Thu phục chiến thú từ Máy Gacha để mở khóa toàn bộ hồ sơ!
+                        <div className="absolute inset-0 flex flex-col items-center justify-center gap-1 px-3 text-center">
+                          <PxLock className="h-6 w-6 text-[#5c3618]" />
+                          <span className="font-display text-sm font-extrabold text-[#3d2511]">
+                            Thu phục từ Máy Gacha để mở khóa hồ sơ!
                           </span>
                         </div>
                       </div>
                     )}
                   </div>
 
-                  {/* Evolution & Team Actions */}
-                  <div className="mt-auto space-y-2 border-t border-dashed border-[#9b764d]/60 pt-3">
+                  {/* Evolution Progress & 3D Bevel Action Buttons */}
+                  <div className="mt-auto space-y-2.5 border-t-2 border-dashed border-[#a67c4e]/60 pt-3">
                     {currentOwned ? (
                       <>
-                        <div className="flex items-center justify-between text-xs font-bold text-[#4a321a]">
-                          <span>
+                        <div className="flex items-center justify-between gap-2 text-xs font-bold text-[#3f2814]">
+                          <span className="font-display text-sm font-extrabold">
                             Tiến hóa:{" "}
                             <span className="text-amber-700">
                               {"★".repeat(currentOwned.stage)}
                               {"☆".repeat(3 - currentOwned.stage)}
                             </span>
                           </span>
-                          <span className="font-mono text-[#6b4423]">
+                          <span className="rounded-md border border-[#b59467] bg-[#faf2dc] px-2 py-0.5 font-num text-xs font-extrabold text-[#4a2e16]">
                             {reqShards === null
                               ? "ĐÃ ĐẠT CẤP 3 TỐI ĐA"
                               : `Mảnh hiện có: ${currentOwned.shards} / ${reqShards}`}
                           </span>
                         </div>
-                        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                           <button
                             type="button"
                             disabled={!canEvolve}
                             onClick={() => handleEvolve(currentCreature)}
-                            className={`flex items-center justify-center gap-1.5 rounded-xl px-3 py-2.5 text-xs font-extrabold transition ${
+                            className={`btn-pixel px-3 py-2.5 text-sm ${
                               canEvolve
-                                ? "animate-evo-pulse border border-emerald-300 bg-emerald-600 text-emerald-50 shadow-[0_0_14px_rgba(52,211,153,0.45)] hover:bg-emerald-500"
-                                : "cursor-not-allowed border border-[#c4a982] bg-[#e6d6b5] text-[#8d7453]"
+                                ? "animate-evo-pulse btn-pixel-emerald"
+                                : "btn-pixel-parchment"
                             }`}
                           >
-                            <ArrowUpCircle className="h-4 w-4" />
-                            {reqShards === null
-                              ? "Đã MAX Cấp 3"
-                              : canEvolve
-                                ? `Tiến Hóa Lên Cấp ${currentOwned.stage + 1}`
-                                : `Thiếu ${reqShards - currentOwned.shards} Mảnh`}
+                            <PxArrowUp className="h-4 w-4" />
+                            <span className="font-num">
+                              {reqShards === null
+                                ? "Đã MAX Cấp 3"
+                                : canEvolve
+                                  ? `Tiến Hóa Cấp ${currentOwned.stage + 1}`
+                                  : `Thiếu ${reqShards - currentOwned.shards} Mảnh`}
+                            </span>
                           </button>
 
                           <button
                             type="button"
                             onClick={() => assignToTeam(currentCreature.id, teamMode)}
-                            className={`flex items-center justify-center gap-1.5 rounded-xl px-3 py-2.5 text-xs font-extrabold transition ${
-                              isInTeam
-                                ? "bg-rose-700 text-rose-50 hover:bg-rose-600"
-                                : "bg-[#2a4a78] text-sky-50 hover:bg-[#355d96]"
+                            className={`btn-pixel px-3 py-2.5 text-sm ${
+                              isInTeam ? "btn-pixel-crimson" : "btn-pixel-sky"
                             }`}
                           >
-                            <CheckCircle2 className="h-4 w-4" />
-                            {isInTeam
-                              ? `Gỡ khỏi ${teamMode === "active" ? "Ra trận" : "Phòng thủ"}`
-                              : `Xếp vào ${teamMode === "active" ? "Ra trận" : "Phòng thủ"}`}
+                            <PxCheck className="h-4 w-4" />
+                            <span>
+                              {isInTeam
+                                ? `Gỡ khỏi ${teamMode === "active" ? "Ra trận" : "Phòng thủ"}`
+                                : `Xếp vào ${teamMode === "active" ? "Ra trận" : "Phòng thủ"}`}
+                            </span>
                           </button>
                         </div>
                       </>
                     ) : (
-                      <div className="rounded-xl border border-dashed border-[#a47747] bg-[#faefd6] px-3 py-2.5 text-center text-xs font-bold text-[#6e4621]">
-                        Mẫu vật này chưa có trong đội — quay <strong>Máy Gacha</strong> để thu phục &amp; mở khóa tiến hóa!
+                      <div className="rounded-xl border-2 border-dashed border-[#a47747] bg-[#faefd6] px-3 py-2.5 text-center font-display text-sm font-bold text-[#5e3a18]">
+                        Quay <strong>Máy Gacha</strong> để thu phục {currentCreature.name}!
                       </div>
                     )}
                   </div>
                 </div>
               </div>
 
-              {/* Bookmark Index Strip (All visible specimens with LIVE animations!) */}
-              <div className="mt-1.5 flex gap-2 overflow-x-auto pb-0.5 pt-1">
+              {/* ==================== CLEAN AVATAR INDEX STRIP (NO REPEATED "● ĐÃ CÓ", NO TRUNCATED NAMES) ==================== */}
+              <div className="mt-2.5 flex gap-2 overflow-x-auto pb-1.5 pt-1.5">
                 {filteredCreatures.map((c, idx) => {
                   const owned = save.creatures[c.id];
                   const active = idx === safePageIndex;
@@ -858,55 +893,52 @@ export function BestiaryTab({ save, onUpdateSave, onNotify }: BestiaryTabProps) 
                       key={c.id}
                       type="button"
                       onClick={() => flipTo(idx)}
-                      className={`relative flex w-[78px] shrink-0 flex-col items-center rounded-xl border-2 p-1 text-center transition ${
+                      title={`${c.name} (${c.rarity} • ${ELEMENT_META[c.element].label})${owned ? " — Đã sở hữu" : " — Chưa có"}`}
+                      aria-label={c.name}
+                      className={`relative flex h-16 w-16 shrink-0 items-center justify-center rounded-xl border-[3px] transition ${
                         active
-                          ? "border-yellow-300 bg-[#fdf3d7] text-[#2a180c] shadow-[0_0_16px_rgba(250,204,21,0.4)] -translate-y-0.5"
+                          ? "border-[#fde047] bg-[#fdf3d7] ring-2 ring-[#fbbf24] -translate-y-1 shadow-[0_4px_0_#180e16]"
                           : readyToEvolve
-                            ? "border-emerald-400 bg-emerald-950/60 text-emerald-100 shadow-[0_0_12px_rgba(52,211,153,0.35)] hover:bg-emerald-900/60"
+                            ? "border-emerald-400 bg-[#153126] shadow-[0_3px_0_#180e16] hover:-translate-y-0.5"
                             : owned
-                              ? `${meta.borderClass}/80 bg-[#1a151c]/90 text-slate-200 hover:bg-[#2a212d]`
-                              : "border-amber-900/60 bg-black/45 text-amber-100/70 hover:border-amber-500/70"
+                              ? `${meta.borderClass} bg-[#211728] shadow-[0_3px_0_#180e16] hover:-translate-y-0.5`
+                              : "border-[#3f2c25] bg-[#1a131a] opacity-75 hover:opacity-100"
                       }`}
                     >
                       {readyToEvolve && (
                         <span
                           title="Đủ mảnh tiến hóa!"
-                          className="animate-evo-pulse absolute -right-1.5 -top-2 z-20 inline-flex items-center gap-0.5 rounded-full border border-emerald-100 bg-emerald-500 px-1.5 py-0.5 font-mono text-[8px] font-black text-slate-950 shadow-md"
+                          className="animate-evo-pulse absolute -right-1.5 -top-2 z-20 flex h-5 w-5 items-center justify-center rounded-full border-2 border-[#180e16] bg-emerald-400 text-[#05251a]"
                         >
-                          <ArrowUpCircle className="h-2.5 w-2.5" />
-                          UP
+                          <PxArrowUp className="h-3 w-3" />
                         </span>
                       )}
+
+                      {/* Rarity corner badge */}
                       <span
-                        className={`absolute left-1 top-0.5 font-mono text-[9px] font-black ${
-                          active ? "text-[#6b4423]" : meta.textClass
-                        }`}
+                        className="absolute left-0 top-0 z-10 rounded-br-md border-b border-r border-[#180e16] bg-[#180e16]/90 px-1 font-pixel-en text-[7px]"
+                        style={{ color: meta.hex }}
                       >
                         {c.rarity}
                       </span>
-                      <div className="relative">
-                        <CreatureSprite
-                          creatureId={c.id}
-                          stage={owned ? owned.stage : 1}
-                          size={36}
-                          silhouette={!owned}
-                        />
-                        {!owned && (
-                          <span className="pointer-events-none absolute inset-0 flex items-center justify-center font-mono text-lg font-black text-amber-200/90">
-                            ?
-                          </span>
-                        )}
-                      </div>
-                      <span className="mt-0.5 w-full truncate text-[9px] font-bold">
-                        {c.name}
-                      </span>
-                      {readyToEvolve ? (
-                        <span className="text-[8px] text-emerald-400 font-black">▲ TIẾN HÓA</span>
-                      ) : owned ? (
-                        <span className="text-[8px] text-emerald-500 font-black">● ĐÃ CÓ</span>
-                      ) : (
-                        <span className="text-[8px] text-amber-400/70 font-bold">🔒 CHƯA CÓ</span>
+
+                      <CreatureSprite
+                        creatureId={c.id}
+                        stage={owned ? owned.stage : 1}
+                        size={46}
+                        silhouette={!owned}
+                      />
+
+                      {!owned && (
+                        <span className="pointer-events-none absolute inset-0 flex items-center justify-center text-[#fde68a]/90 drop-shadow-[0_2px_2px_rgba(0,0,0,0.9)]">
+                          <PxLock className="h-5 w-5" />
+                        </span>
                       )}
+
+                      {/* Tiny Element icon corner badge */}
+                      <span className="absolute bottom-0 right-0 z-10 flex h-5 w-5 items-center justify-center rounded-tl-md border-l border-t border-[#180e16] bg-[#180e16]/85">
+                        <ElementPixelIcon element={c.element} size={12} />
+                      </span>
                     </button>
                   );
                 })}

@@ -1,0 +1,251 @@
+{
+  "batch": "B-tier",
+  "total": 24,
+  "qa_pass": 0,
+  "qa_fail": 0,
+  "ready_to_run": 0,
+  "awaiting_raw": 24,
+  "updatedAt": "2026-12-22T05:46:50.537Z",
+  "creatures": [
+    {
+      "id": "hoa_ti",
+      "name": "Tia Lửa Con",
+      "tier": "B",
+      "element": "hoa",
+      "chroma": "#00FF00",
+      "skill": "Vuốt Lửa Chớp",
+      "status": "awaiting_raw",
+      "note": ""
+    },
+    {
+      "id": "kim_ung",
+      "name": "Ưng Thép Bạc",
+      "tier": "B",
+      "element": "kim",
+      "chroma": "#00FF00",
+      "skill": "Mưa Lông Thép",
+      "status": "awaiting_raw",
+      "note": ""
+    },
+    {
+      "id": "moc_ho",
+      "name": "Hồ Ly Rừng",
+      "tier": "B",
+      "element": "moc",
+      "chroma": "#FF00FF",
+      "skill": "Vũ Điệu Rừng Xanh",
+      "status": "awaiting_raw",
+      "note": ""
+    },
+    {
+      "id": "tho_giap",
+      "name": "Tê Giác Đá",
+      "tier": "B",
+      "element": "tho",
+      "chroma": "#00FF00",
+      "skill": "Động Đất Xung Kích",
+      "status": "awaiting_raw",
+      "note": ""
+    },
+    {
+      "id": "kim_kiem_nho",
+      "name": "Kiếm Sĩ Chì",
+      "tier": "B",
+      "element": "kim",
+      "chroma": "#00FF00",
+      "skill": "Thiên Lôi Phạt",
+      "status": "awaiting_raw",
+      "note": ""
+    },
+    {
+      "id": "kim_nhen",
+      "name": "Nhện Thép Bạc",
+      "tier": "B",
+      "element": "kim",
+      "chroma": "#00FF00",
+      "skill": "Mưa Sao Bạch Kim",
+      "status": "awaiting_raw",
+      "note": ""
+    },
+    {
+      "id": "kim_slime",
+      "name": "Slime Thủy Ngân",
+      "tier": "B",
+      "element": "kim",
+      "chroma": "#00FF00",
+      "skill": "Kim Quang Trụ",
+      "status": "awaiting_raw",
+      "note": ""
+    },
+    {
+      "id": "kim_bo_hung",
+      "name": "Bọ Hung Đồng Thau",
+      "tier": "B",
+      "element": "kim",
+      "chroma": "#00FF00",
+      "skill": "Kim Quang Trụ",
+      "status": "awaiting_raw",
+      "note": ""
+    },
+    {
+      "id": "moc_sau",
+      "name": "Sâu Gai Bích",
+      "tier": "B",
+      "element": "moc",
+      "chroma": "#FF00FF",
+      "skill": "Bão Bào Tử",
+      "status": "awaiting_raw",
+      "note": ""
+    },
+    {
+      "id": "moc_ong",
+      "name": "Ong Rừng Mật Vàng",
+      "tier": "B",
+      "element": "moc",
+      "chroma": "#FF00FF",
+      "skill": "Bão Bào Tử",
+      "status": "awaiting_raw",
+      "note": ""
+    },
+    {
+      "id": "moc_rua",
+      "name": "Rùa Rêu Lục",
+      "tier": "B",
+      "element": "moc",
+      "chroma": "#FF00FF",
+      "skill": "Bão Bào Tử",
+      "status": "awaiting_raw",
+      "note": ""
+    },
+    {
+      "id": "moc_ran",
+      "name": "Rắn Cỏ Xanh",
+      "tier": "B",
+      "element": "moc",
+      "chroma": "#FF00FF",
+      "skill": "Phước Lành Đại Ngàn",
+      "status": "awaiting_raw",
+      "note": ""
+    },
+    {
+      "id": "thuy_cua",
+      "name": "Cua Càng Băng",
+      "tier": "B",
+      "element": "thuy",
+      "chroma": "#00FF00",
+      "skill": "Hải Trụ Phun Trào",
+      "status": "awaiting_raw",
+      "note": ""
+    },
+    {
+      "id": "thuy_ech",
+      "name": "Ếch Sương Lam",
+      "tier": "B",
+      "element": "thuy",
+      "chroma": "#00FF00",
+      "skill": "Bão Băng Vĩnh Cửu",
+      "status": "awaiting_raw",
+      "note": "Cảnh báo chroma: ếch băng màu xanh dương/cyan/trắng tuyết — CẤM da ếch xanh lá vì nền chroma #00FF00."
+    },
+    {
+      "id": "thuy_chim_canh_cut",
+      "name": "Chim Cánh Cụt Băng",
+      "tier": "B",
+      "element": "thuy",
+      "chroma": "#00FF00",
+      "skill": "Bão Băng Vĩnh Cửu",
+      "status": "awaiting_raw",
+      "note": ""
+    },
+    {
+      "id": "thuy_ca_map",
+      "name": "Cá Mập Sóng Nhỏ",
+      "tier": "B",
+      "element": "thuy",
+      "chroma": "#00FF00",
+      "skill": "Bão Băng Vĩnh Cửu",
+      "status": "awaiting_raw",
+      "note": ""
+    },
+    {
+      "id": "hoa_doi",
+      "name": "Dơi Than Hồng",
+      "tier": "B",
+      "element": "hoa",
+      "chroma": "#00FF00",
+      "skill": "Thiên Thạch Viêm",
+      "status": "awaiting_raw",
+      "note": ""
+    },
+    {
+      "id": "hoa_ky_nhong",
+      "name": "Kỳ Nhông Lửa",
+      "tier": "B",
+      "element": "hoa",
+      "chroma": "#00FF00",
+      "skill": "Đại Bộc Phá",
+      "status": "awaiting_raw",
+      "note": ""
+    },
+    {
+      "id": "hoa_slime",
+      "name": "Slime Dung Nham",
+      "tier": "B",
+      "element": "hoa",
+      "chroma": "#00FF00",
+      "skill": "Đại Bộc Phá",
+      "status": "awaiting_raw",
+      "note": ""
+    },
+    {
+      "id": "hoa_khi",
+      "name": "Khỉ Lửa Tinh Nghịch",
+      "tier": "B",
+      "element": "hoa",
+      "chroma": "#00FF00",
+      "skill": "Thiên Thạch Viêm",
+      "status": "awaiting_raw",
+      "note": ""
+    },
+    {
+      "id": "tho_oc_sen",
+      "name": "Ốc Sên Đá Cuội",
+      "tier": "B",
+      "element": "tho",
+      "chroma": "#00FF00",
+      "skill": "Địa Chấn Tối Thượng",
+      "status": "awaiting_raw",
+      "note": ""
+    },
+    {
+      "id": "tho_chuot",
+      "name": "Chuột Chũi Đào Hầm",
+      "tier": "B",
+      "element": "tho",
+      "chroma": "#00FF00",
+      "skill": "Thiên Nham Gai",
+      "status": "awaiting_raw",
+      "note": ""
+    },
+    {
+      "id": "tho_cu",
+      "name": "Cú Đá Cổ Thụ",
+      "tier": "B",
+      "element": "tho",
+      "chroma": "#00FF00",
+      "skill": "Địa Chấn Tối Thượng",
+      "status": "awaiting_raw",
+      "note": ""
+    },
+    {
+      "id": "tho_ca_sau",
+      "name": "Cá Sấu Bùn Đá",
+      "tier": "B",
+      "element": "tho",
+      "chroma": "#00FF00",
+      "skill": "Bá Vương Nghiền Đá",
+      "status": "awaiting_raw",
+      "note": ""
+    }
+  ]
+}

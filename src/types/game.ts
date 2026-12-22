@@ -85,6 +85,9 @@ export interface CreatureDef {
   cost: number;
   frameSize: number;
   spriteSheet: string;
+  /** Sprite riêng cho từng dạng tiến hóa (chuẩn LG-014 96x96 PNG) */
+  stageSprites?: Partial<Record<1 | 2 | 3, string>>;
+  stageAvatars?: Partial<Record<1 | 2 | 3, string>>;
   animations: {
     idle: AnimationDef;
     attack: AnimationDef;

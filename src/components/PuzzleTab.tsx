@@ -49,6 +49,7 @@ import { getCreatureSkillCards } from "@/lib/skillCards";
 import { sfx } from "@/lib/sfx";
 import { CreatureSprite } from "@/components/CreatureSprite";
 import { ElementBadge } from "@/components/Badges";
+import { ElementPixelIcon, HeartPixelIcon } from "@/components/ElementIcons";
 import { PixelFxCanvas } from "@/components/PixelFxCanvas";
 import {
   getCritAttackFx,
@@ -92,13 +93,13 @@ type TurnOwner = "player" | "enemy";
 
 const sleep = (ms: number) => new Promise<void>((res) => window.setTimeout(res, ms));
 
-const GEM_STYLE: Record<GemType, { bg: string; border: string; icon: string; label: string }> = {
-  kim: { bg: "from-slate-200 via-slate-400 to-slate-600", border: "border-slate-100/80", icon: "⚔", label: "Kim" },
-  moc: { bg: "from-emerald-300 via-emerald-500 to-green-700", border: "border-emerald-200/80", icon: "✿", label: "Mộc" },
-  thuy: { bg: "from-cyan-200 via-sky-500 to-blue-700", border: "border-cyan-200/80", icon: "💧", label: "Thủy" },
-  hoa: { bg: "from-yellow-200 via-orange-500 to-red-700", border: "border-yellow-200/80", icon: "🔥", label: "Hỏa" },
-  tho: { bg: "from-amber-200 via-amber-500 to-amber-800", border: "border-amber-200/80", icon: "◆", label: "Thổ" },
-  heart: { bg: "from-pink-200 via-rose-500 to-pink-700", border: "border-pink-200/90", icon: "♥", label: "Hồi máu" },
+const GEM_STYLE: Record<GemType, { bg: string; border: string; label: string }> = {
+  kim: { bg: "from-slate-200 via-slate-400 to-slate-600", border: "border-[#180e16]", label: "Kim" },
+  moc: { bg: "from-emerald-300 via-emerald-500 to-green-700", border: "border-[#180e16]", label: "Mộc" },
+  thuy: { bg: "from-cyan-200 via-sky-500 to-blue-700", border: "border-[#180e16]", label: "Thủy" },
+  hoa: { bg: "from-yellow-200 via-orange-500 to-red-700", border: "border-[#180e16]", label: "Hỏa" },
+  tho: { bg: "from-amber-200 via-amber-500 to-amber-800", border: "border-[#180e16]", label: "Thổ" },
+  heart: { bg: "from-pink-200 via-rose-500 to-pink-700", border: "border-[#180e16]", label: "Hồi máu" },
 };
 
 const STATUS_BADGE_STYLE: Record<StatusEffectKind, string> = {
@@ -1119,13 +1120,13 @@ export function PuzzleTab({
   if (!activeStage) {
     return (
       <div className="flex flex-1 flex-col gap-3">
-        <section className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-700/80 bg-[#0d162c] p-4">
+        <section className="pixel-panel-wood flex flex-wrap items-center justify-between gap-3 rounded-2xl p-4">
           <div className="flex items-center gap-3">
             <div className="flex -space-x-2">
               {teamStats.members.map((m) => (
                 <div
                   key={m.def.id}
-                  className={`flex h-12 w-12 items-center justify-center rounded-xl border-2 bg-slate-950 ${
+                  className={`flex h-12 w-12 items-center justify-center rounded-xl border-[3px] bg-[#1e1526] shadow-[0_3px_0_#180e16] ${
                     RARITY_META[m.def.rarity].borderClass
                   }`}
                 >
@@ -1134,30 +1135,30 @@ export function PuzzleTab({
               ))}
             </div>
             <div>
-              <h2 className="text-sm font-extrabold text-white">
-                Đội Hình 1v1 Tiếp Sức ({teamStats.members.length}/3)
+              <h2 className="font-display text-base font-extrabold text-[#fef3c7]">
+                Đội Hình 1v1 Tiếp Sức ({teamStats.members.length} / 3)
               </h2>
-              <p className="font-mono text-xs text-slate-300">
-                Tổng HP <strong className="text-emerald-300">{teamStats.totalHp}</strong> • Lực{" "}
-                <strong className="text-yellow-300">{teamStats.totalPower}</strong>
+              <p className="font-num text-xs font-bold text-[#e5cba8]">
+                Tổng HP <strong className="text-emerald-300">{teamStats.totalHp.toLocaleString("vi-VN")}</strong> • Lực{" "}
+                <strong className="text-[#fbbf24]">{teamStats.totalPower.toLocaleString("vi-VN")}</strong>
               </p>
             </div>
           </div>
           <button
             type="button"
             onClick={onGoToBestiary}
-            className="rounded-xl border border-sky-400/50 bg-sky-500/15 px-3 py-2 text-xs font-bold text-sky-200 hover:bg-sky-500/25"
+            className="btn-pixel btn-pixel-sky px-3.5 py-2 text-xs"
           >
             Đổi đội hình
           </button>
         </section>
 
-        <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 rounded-xl border border-slate-800 bg-slate-950/70 px-3 py-2 text-[11px] font-semibold text-slate-300">
-          <span className="text-yellow-300 font-bold">Đấu 1v1 Pokiwar:</span>
+        <div className="pixel-panel-dark flex flex-wrap items-center justify-center gap-x-4 gap-y-1 rounded-xl px-3 py-2 text-xs font-semibold text-[#e5cba8]">
+          <span className="font-display font-extrabold text-[#fbbf24]">Đấu 1v1 Pokiwar:</span>
           <span>Ta bên trái ↔ Quái bên phải</span>
-          <span>• Mỗi lượt <strong>15s</strong></span>
-          <span>• Nối 4+ = +1 Lượt</span>
-          <span>• Hẹo chọn thú dự bị ra thay</span>
+          <span className="font-num">• Mỗi lượt <strong className="text-[#fef3c7]">15s</strong></span>
+          <span className="font-num">• Nối 4+ = +1 Lượt</span>
+          <span>• Hạ gục chọn thú dự bị ra thay</span>
         </div>
 
         <div className="grid flex-1 grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:auto-rows-fr lg:gap-4">
@@ -1174,12 +1175,12 @@ export function PuzzleTab({
                 type="button"
                 disabled={!unlocked}
                 onClick={() => startStage(stage)}
-                className={`group relative flex flex-col justify-between rounded-2xl border p-4 text-left transition ${
+                className={`group relative flex flex-col justify-between rounded-2xl border-[3px] p-4 text-left transition ${
                   unlocked
                     ? boss
-                      ? `border-rose-500/80 bg-gradient-to-b ${stage.bgTone} shadow-[0_0_18px_rgba(244,63,94,0.2)] hover:-translate-y-0.5 hover:border-yellow-300 active:scale-[0.98]`
-                      : `border-slate-700/90 bg-gradient-to-b ${stage.bgTone} hover:-translate-y-0.5 hover:border-yellow-400/70 active:scale-[0.98]`
-                    : "cursor-not-allowed border-slate-800/80 bg-slate-950/70 opacity-55"
+                      ? `border-[#180e16] bg-gradient-to-b ${stage.bgTone} ring-2 ring-rose-500/70 shadow-[0_5px_0_#180e16] hover:-translate-y-0.5 hover:ring-[#fbbf24] active:translate-y-0.5`
+                      : `border-[#180e16] bg-gradient-to-b ${stage.bgTone} shadow-[0_5px_0_#180e16] hover:-translate-y-0.5 hover:ring-2 hover:ring-[#fbbf24] active:translate-y-0.5`
+                    : "cursor-not-allowed border-[#180e16] bg-[#211824]/85 opacity-60 shadow-[0_3px_0_#180e16]"
                 }`}
               >
                 <div>
@@ -1217,7 +1218,7 @@ export function PuzzleTab({
                       />
                     </div>
                     <div className="min-w-0">
-                      <h3 className="truncate text-sm sm:text-base font-extrabold text-white">{stage.name}</h3>
+                      <h3 className="line-clamp-2 font-display text-sm sm:text-base font-extrabold leading-tight text-[#fef3c7]">{stage.name}</h3>
                       <div className="mt-1"><ElementBadge element={stage.enemyElement} size="xs" /></div>
                       <p className="mt-1.5 font-mono text-[11px] text-slate-300">HP {stage.enemyHp} • ATK {stage.enemyAtk}</p>
                     </div>
@@ -1271,13 +1272,13 @@ export function PuzzleTab({
           type="button"
           disabled={isBusy}
           onClick={() => { sfx.playClick(); setActiveStage(null); }}
-          className="flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-xs font-bold text-slate-200 hover:bg-slate-800 disabled:opacity-50"
+          className="btn-pixel btn-pixel-wood px-3 py-1.5 text-xs"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           Chọn ải
         </button>
 
-        <div className="font-mono text-xs font-extrabold text-yellow-300 truncate">
+        <div className="rounded-xl border-[3px] border-[#180e16] bg-[#2b1a2d] px-3.5 py-1 font-display text-sm font-extrabold text-[#fde68a] shadow-[0_3px_0_#180e16] truncate">
           ẢI {activeStage.code} • {activeStage.name}
         </div>
 
@@ -1285,7 +1286,7 @@ export function PuzzleTab({
           type="button"
           disabled={isBusy}
           onClick={() => startStage(activeStage)}
-          className="flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-xs font-bold text-slate-300 hover:bg-slate-800 disabled:opacity-50"
+          className="btn-pixel btn-pixel-wood px-2.5 py-1.5 text-xs"
           title="Chơi lại ải này"
         >
           <RotateCcw className="h-3.5 w-3.5" />
@@ -1294,7 +1295,7 @@ export function PuzzleTab({
 
       {/* ==================== 1v1 FACE-OFF STAGE (TA TRÁI ↔ QUÁI PHẢI) ==================== */}
       <section
-        className={`relative rounded-2xl border border-slate-700/90 bg-gradient-to-r from-[#0f1f3d] via-[#0c1328] to-[#261224] p-3 sm:p-4 overflow-visible ${
+        className={`pixel-panel-wood relative overflow-visible rounded-2xl p-3 sm:p-4 ${
           arenaShake ? "animate-arena-shake" : ""
         }`}
       >
@@ -1578,8 +1579,8 @@ export function PuzzleTab({
       </section>
 
       {/* Active Fighter's 3 Skill Cards */}
-      <section className="rounded-2xl border border-slate-800 bg-[#0d162c] p-2.5 space-y-1.5">
-        <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
+      <section className="pixel-panel-wood space-y-2 rounded-2xl p-2.5">
+        <div className="grid grid-cols-3 gap-2">
           {fighterCards.map((card) => {
             const canCast =
               fighterMp >= card.manaCost &&
@@ -1598,42 +1599,44 @@ export function PuzzleTab({
                 disabled={!canCast}
                 onClick={() => void handleCastCard(card)}
                 title={card.desc}
-                className={`relative flex flex-col justify-between rounded-xl border p-2 text-left transition ${
+                className={`relative flex flex-col justify-between rounded-xl border-[3px] p-2 text-left transition ${
                   canCast
-                    ? "border-yellow-300/90 bg-gradient-to-b from-yellow-400/20 via-slate-900 to-slate-950 shadow-[0_0_14px_rgba(250,204,21,0.3)] hover:-translate-y-0.5 active:scale-[0.97]"
-                    : "cursor-not-allowed border-slate-800 bg-slate-950/60 opacity-55"
+                    ? "border-[#180e16] bg-gradient-to-b from-[#6e4512] via-[#3d251b] to-[#2a1a1f] ring-2 ring-[#fbbf24] shadow-[0_3px_0_#180e16] hover:-translate-y-0.5 active:translate-y-0.5"
+                    : "cursor-not-allowed border-[#180e16] bg-[#1e1526]/80 opacity-60"
                 }`}
               >
                 <div className="flex items-center justify-between gap-1">
-                  <span className={`rounded border px-1 py-0.5 font-mono text-[8px] font-black leading-none ${badge.cls}`}>
+                  <span className={`rounded border px-1.5 py-0.5 font-display text-[9px] font-extrabold leading-none ${badge.cls}`}>
                     {badge.label}
                   </span>
                   <span
-                    className={`inline-flex items-center gap-0.5 rounded px-1 py-0.5 font-mono text-[9px] font-black ${
-                      canCast ? "bg-yellow-400 text-slate-950" : "bg-slate-800 text-slate-400"
+                    className={`inline-flex items-center gap-0.5 rounded-md border border-[#180e16] px-1.5 py-0.5 font-num text-[10px] font-extrabold ${
+                      canCast ? "bg-[#fbbf24] text-[#261405]" : "bg-[#2e2233] text-[#c7ae90]"
                     }`}
                   >
                     <Zap className="h-2.5 w-2.5" />
                     {card.manaCost}
                   </span>
                 </div>
-                <p className="mt-1 line-clamp-1 text-[11px] font-extrabold text-white">{card.name}</p>
-                <p className="mt-0.5 line-clamp-2 text-[9px] leading-tight text-slate-300">{card.desc}</p>
+                <p className="mt-1 line-clamp-1 font-display text-xs font-extrabold text-[#fef3c7]">{card.name}</p>
+                <p className="mt-0.5 line-clamp-2 text-[10px] leading-tight text-[#e5cba8]">{card.desc}</p>
               </button>
             );
           })}
         </div>
-        <p className="truncate text-center text-[11px] font-medium text-slate-300">{battleLog}</p>
+        <p className="truncate rounded-lg border-2 border-[#180e16] bg-[#1e1526] px-2.5 py-1 text-center text-xs font-semibold text-[#fef3c7]">
+          {battleLog}
+        </p>
       </section>
 
-      {/* Match-3 Board (6x6 Shared Duel Board - Phóng to rõ ràng hơn) */}
+      {/* Match-3 Board (6x6 Shared Duel Board) */}
       <div
-        className={`relative mx-auto w-full max-w-[420px] rounded-2xl border-2 bg-[#090f20] p-2.5 shadow-[0_10px_40px_rgba(0,0,0,0.65)] sm:max-w-[500px] md:max-w-[540px] sm:p-3 transition ${
+        className={`pixel-panel-wood relative mx-auto w-full max-w-[390px] rounded-2xl p-2 sm:max-w-[420px] sm:p-2.5 transition ${
           turnOwner === "enemy"
-            ? "border-rose-500/80"
+            ? "ring-2 ring-rose-500"
             : timerUrgent
-              ? "border-rose-400 shadow-[0_0_24px_rgba(244,63,94,0.35)]"
-              : "border-slate-700"
+              ? "ring-2 ring-rose-400 animate-cost-pulse"
+              : ""
         }`}
       >
         {shuffleNotice && (
@@ -1665,18 +1668,22 @@ export function PuzzleTab({
                   onClick={() => handleCellClick(r, c)}
                   onPointerDown={(e) => handlePointerDown(r, c, e)}
                   aria-label={`${style.label} (${r + 1}, ${c + 1})`}
-                  className={`relative flex aspect-square items-center justify-center rounded-xl border-2 bg-gradient-to-br text-2xl font-black shadow-md transition-transform duration-150 sm:text-3xl ${
+                  className={`relative flex aspect-square items-center justify-center rounded-xl border-[3px] bg-gradient-to-br shadow-[inset_0_3px_0_rgba(255,255,255,0.35),inset_0_-4px_0_rgba(0,0,0,0.28),0_3px_0_#180e16] transition-transform duration-150 ${
                     style.bg
                   } ${style.border} ${
                     isSelected
-                      ? "scale-105 ring-2 ring-white ring-offset-2 ring-offset-[#090f20] z-10 brightness-125"
+                      ? "scale-105 ring-2 ring-[#fef08a] ring-offset-2 ring-offset-[#301c13] z-10 brightness-125"
                       : isEnemyPick
-                        ? "scale-105 ring-4 ring-rose-500 ring-offset-1 ring-offset-[#090f20] z-10 animate-pulse brightness-125"
-                        : "hover:scale-[1.04] active:scale-95"
+                        ? "scale-105 ring-4 ring-rose-500 ring-offset-1 ring-offset-[#301c13] z-10 animate-pulse brightness-125"
+                        : "hover:scale-[1.04] active:translate-y-0.5"
                   } ${isMatched ? "animate-gem-pop" : ""}`}
                 >
-                  <span className="drop-shadow-[0_1px_2px_rgba(0,0,0,0.6)] leading-none">{style.icon}</span>
-                  <span className="pointer-events-none absolute left-1.5 top-1.5 h-2.5 w-2.5 rounded-full bg-white/45 blur-[1px]" />
+                  {cell.type === "heart" ? (
+                    <HeartPixelIcon size={34} className="w-[62%] h-[62%] drop-shadow-[0_2px_0_rgba(24,14,22,0.55)]" />
+                  ) : (
+                    <ElementPixelIcon element={cell.type} size={34} className="w-[62%] h-[62%] drop-shadow-[0_2px_0_rgba(24,14,22,0.55)]" />
+                  )}
+                  <span className="pointer-events-none absolute left-1.5 top-1.5 h-2 w-2 rounded-sm bg-white/55" />
                 </button>
               );
             })
@@ -1694,10 +1701,10 @@ export function PuzzleTab({
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className={`relative w-full max-w-lg overflow-hidden rounded-3xl border-2 p-6 text-center shadow-2xl animate-pop-in ${
+            className={`pixel-panel-wood relative w-full max-w-lg overflow-hidden rounded-2xl p-6 text-center animate-pop-in ${
               stageIsBoss
-                ? "border-rose-400 bg-gradient-to-b from-[#3b0b1a] via-[#170b1f] to-[#0a0f1f] shadow-[0_0_50px_rgba(244,63,94,0.45)]"
-                : "border-yellow-400/90 bg-gradient-to-b from-[#132447] via-[#0d162c] to-[#090f20] shadow-[0_0_40px_rgba(250,204,21,0.3)]"
+                ? "ring-4 ring-rose-500/80"
+                : "ring-4 ring-[#fbbf24]/80"
             }`}
           >
             <div className="mb-2 flex items-center justify-center gap-2">
@@ -1770,10 +1777,8 @@ export function PuzzleTab({
             <button
               type="button"
               onClick={dismissStageIntro}
-              className={`mt-5 w-full rounded-xl px-4 py-2.5 text-sm font-black shadow-lg transition hover:brightness-110 active:scale-[0.98] ${
-                stageIsBoss
-                  ? "bg-gradient-to-r from-rose-500 via-red-500 to-amber-400 text-slate-950"
-                  : "bg-gradient-to-r from-yellow-400 to-amber-400 text-slate-950"
+              className={`btn-pixel mt-5 w-full px-4 py-3 text-sm ${
+                stageIsBoss ? "btn-pixel-crimson" : "btn-pixel-gold"
               }`}
             >
               VÀO TRẬN NGAY! (15s / lượt)
@@ -1785,7 +1790,7 @@ export function PuzzleTab({
       {/* Replacement Picker Modal (When active 1v1 fighter is KO!) */}
       {awaitingSwap && battleOutcome === "ongoing" && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-md rounded-2xl border-2 border-yellow-400 bg-[#0d152b] p-5 text-center shadow-2xl animate-pop-in">
+          <div className="pixel-panel-wood w-full max-w-md rounded-2xl p-5 text-center ring-2 ring-[#fbbf24] animate-pop-in">
             <h2 className="text-lg font-extrabold text-yellow-300">
               {activeFighter?.def.name} đã bị hạ gục!
             </h2>
@@ -1831,8 +1836,8 @@ export function PuzzleTab({
       {battleOutcome !== "ongoing" && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
           <div
-            className={`relative overflow-hidden w-full max-w-sm rounded-2xl border-2 bg-[#0d152b] p-6 text-center shadow-2xl animate-pop-in ${
-              battleOutcome === "victory" ? "border-yellow-400" : "border-rose-500"
+            className={`pixel-panel-wood relative w-full max-w-sm overflow-hidden rounded-2xl p-6 text-center ring-4 animate-pop-in ${
+              battleOutcome === "victory" ? "ring-[#fbbf24]" : "ring-rose-500"
             }`}
           >
             {battleOutcome === "victory" ? (
@@ -1876,14 +1881,14 @@ export function PuzzleTab({
               <button
                 type="button"
                 onClick={() => startStage(activeStage)}
-                className="rounded-xl border border-slate-600 bg-slate-800 px-3 py-2.5 text-xs font-extrabold text-white hover:bg-slate-700"
+                className="btn-pixel btn-pixel-wood px-3 py-2.5 text-xs"
               >
                 Đánh lại
               </button>
               <button
                 type="button"
                 onClick={() => { sfx.playClick(); setActiveStage(null); }}
-                className="rounded-xl bg-gradient-to-r from-sky-400 to-blue-500 px-3 py-2.5 text-xs font-extrabold text-slate-950 hover:brightness-110"
+                className="btn-pixel btn-pixel-sky px-3 py-2.5 text-xs"
               >
                 Về chọn ải
               </button>
