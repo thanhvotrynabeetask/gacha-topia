@@ -243,6 +243,104 @@ body {
   animation: sprite-hit 0.42s ease-out;
 }
 
+@keyframes arena-shake {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  15% {
+    transform: translate(-6px, 3px);
+  }
+  30% {
+    transform: translate(6px, -4px);
+  }
+  45% {
+    transform: translate(-5px, -2px);
+  }
+  60% {
+    transform: translate(5px, 3px);
+  }
+  75% {
+    transform: translate(-3px, 1px);
+  }
+  90% {
+    transform: translate(3px, -1px);
+  }
+}
+
+@keyframes intro-slide-left {
+  0% {
+    transform: translateX(-80px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes intro-slide-right {
+  0% {
+    transform: translateX(80px) scale(0.92);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes crit-pop {
+  0% {
+    transform: translate(-50%, 6px) scale(0.6);
+    opacity: 0;
+  }
+  18% {
+    transform: translate(-50%, -18px) scale(1.4);
+    opacity: 1;
+  }
+  45% {
+    transform: translate(-50%, -26px) scale(1.18);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -56px) scale(0.98);
+    opacity: 0;
+  }
+}
+
+@keyframes evo-badge-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7);
+  }
+  50% {
+    transform: scale(1.08);
+    box-shadow: 0 0 0 5px rgba(52, 211, 153, 0);
+  }
+}
+
+.animate-arena-shake {
+  animation: arena-shake 0.36s ease-out;
+}
+
+.animate-intro-left {
+  animation: intro-slide-left 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-intro-right {
+  animation: intro-slide-right 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-crit-pop {
+  animation: crit-pop 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-evo-pulse {
+  animation: evo-badge-pulse 1.6s ease-in-out infinite;
+}
+
 /* ==================== Field Journal / Scrapbook Bestiary ==================== */
 .journal-cover {
   background:

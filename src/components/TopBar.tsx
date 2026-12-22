@@ -23,7 +23,7 @@ export function TopBar({
 }: TopBarProps) {
   return (
     <header className="sticky top-0 z-40 border-b border-slate-800/90 bg-[#090f22]/90 backdrop-blur-md">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-3 py-2.5 sm:px-5">
+      <div className="mx-auto flex w-full max-w-[1920px] items-center justify-between gap-2 px-3 py-2.5 sm:px-6 lg:px-8">
         {/* Brand */}
         <div className="flex items-center gap-2.5 min-w-0">
           <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-yellow-400/60 bg-gradient-to-br from-yellow-400/25 via-orange-500/20 to-slate-900 shadow-[0_0_14px_rgba(250,204,21,0.3)]">

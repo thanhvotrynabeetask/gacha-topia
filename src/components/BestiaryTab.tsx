@@ -21,8 +21,10 @@ import {
   CREATURES,
   calcCreaturePower,
   calcTeamStats,
+  canCreatureEvolve,
   getCreatureById,
   getEvolutionStats,
+  getEvolvableCreatureIds,
   getNextEvolutionShards,
   isCreatureActive,
 } from "@/lib/gameData";
@@ -46,7 +48,7 @@ type TeamMode = "active" | "defense";
 export function BestiaryTab({ save, onUpdateSave, onNotify }: BestiaryTabProps) {
   const [elementFilter, setElementFilter] = useState<ElementType | "all">("all");
   const [rarityFilter, setRarityFilter] = useState<Rarity | "all">("all");
-  const [ownedFilter, setOwnedFilter] = useState<"all" | "owned" | "unowned">("all");
+  const [ownedFilter, setOwnedFilter] = useState<"all" | "owned" | "unowned" | "evolvable">("all");
   const [teamMode, setTeamMode] = useState<TeamMode>("active");
   const [selectedSlot, setSelectedSlot] = useState<number>(0);
   const [pageIndex, setPageIndex] = useState<number>(0);
@@ -64,6 +66,8 @@ export function BestiaryTab({ save, onUpdateSave, onNotify }: BestiaryTabProps) 
     [save.creatures]
   );
 
+  const evolvableIds = useMemo(() => new Set(getEvolvableCreatureIds(save)), [save]);
+
   const filteredCreatures = useMemo(() => {
     return visibleCreatures
       .filter((c) => {
@@ -72,13 +76,16 @@ export function BestiaryTab({ save, onUpdateSave, onNotify }: BestiaryTabProps) 
         const isOwned = Boolean(save.creatures[c.id]);
         if (ownedFilter === "owned" && !isOwned) return false;
         if (ownedFilter === "unowned" && isOwned) return false;
+        if (ownedFilter === "evolvable" && !evolvableIds.has(c.id)) return false;
         return true;
       })
       .sort((a, b) => {
+        const evoDiff = Number(evolvableIds.has(b.id)) - Number(evolvableIds.has(a.id));
+        if (evoDiff !== 0) return evoDiff;
         const rank: Record<Rarity, number> = { S: 4, A: 3, B: 2, C: 1 };
         return rank[b.rarity] - rank[a.rarity];
       });
-  }, [visibleCreatures, elementFilter, rarityFilter, ownedFilter, save.creatures]);
+  }, [visibleCreatures, elementFilter, rarityFilter, ownedFilter, save.creatures, evolvableIds]);
 
   const safePageIndex =
     filteredCreatures.length === 0
@@ -205,9 +212,9 @@ export function BestiaryTab({ save, onUpdateSave, onNotify }: BestiaryTabProps) 
   };
 
   return (
-    <div className="space-y-4">
+    <div className="flex flex-1 flex-col gap-3">
       {/* Expedition Team Board */}
-      <section className="rounded-2xl border border-amber-700/50 bg-[#141117]/90 p-3.5 shadow-lg">
+      <section className="rounded-2xl border border-amber-700/50 bg-[#141117]/90 px-3.5 py-2.5 shadow-lg">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <Users className="h-4 w-4 text-amber-400" />
@@ -262,7 +269,7 @@ export function BestiaryTab({ save, onUpdateSave, onNotify }: BestiaryTabProps) 
           </div>
         </div>
 
-        <div className="mt-2.5 grid grid-cols-3 gap-2">
+        <div className="mt-2 grid grid-cols-3 gap-2">
           {[0, 1, 2].map((slotIdx) => {
             const cId = currentTeam[slotIdx];
             const def = cId ? getCreatureById(cId) : undefined;
@@ -291,6 +298,15 @@ export function BestiaryTab({ save, onUpdateSave, onNotify }: BestiaryTabProps) 
                 </span>
                 {def && owned ? (
                   <>
+                    {canCreatureEvolve(save, def.id) && (
+                      <span
+                        title="Đủ mảnh tiến hóa!"
+                        className="animate-evo-pulse absolute -right-1.5 -top-1.5 z-10 inline-flex items-center gap-0.5 rounded-full border border-emerald-200 bg-emerald-500 px-1.5 py-0.5 font-mono text-[8px] font-black text-slate-950 shadow-md"
+                      >
+                        <ArrowUpCircle className="h-2.5 w-2.5" />
+                        NÂNG
+                      </span>
+                    )}
                     <CreatureSprite creatureId={def.id} stage={owned.stage} size={40} />
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-[11px] font-extrabold text-white">
@@ -322,7 +338,7 @@ export function BestiaryTab({ save, onUpdateSave, onNotify }: BestiaryTabProps) 
       </section>
 
       {/* Filter Index Tabs */}
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-amber-800/50 bg-[#1a1310]/90 px-3 py-2">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-amber-800/50 bg-[#1a1310]/90 px-3 py-1.5">
         <div className="flex flex-wrap items-center gap-1">
           <button
             type="button"
@@ -414,6 +430,24 @@ export function BestiaryTab({ save, onUpdateSave, onNotify }: BestiaryTabProps) 
                 ? "Chưa có"
                 : `Sở hữu: ${ownedCount}/${visibleCreatures.length}`}
           </button>
+          {evolvableIds.size > 0 && (
+            <button
+              type="button"
+              onClick={() => {
+                sfx.playClick();
+                setOwnedFilter((prev) => (prev === "evolvable" ? "all" : "evolvable"));
+                setPageIndex(0);
+              }}
+              className={`ml-1 inline-flex items-center gap-1 rounded-md border px-2 py-1 text-[11px] font-extrabold transition ${
+                ownedFilter === "evolvable"
+                  ? "border-emerald-200 bg-emerald-500 text-slate-950 shadow-[0_0_12px_rgba(52,211,153,0.5)]"
+                  : "animate-evo-pulse border-emerald-400 bg-emerald-500/20 text-emerald-200 hover:bg-emerald-500/35"
+              }`}
+            >
+              <ArrowUpCircle className="h-3.5 w-3.5" />
+              Đủ mảnh ({evolvableIds.size})
+            </button>
+          )}
         </div>
       </div>
 
@@ -441,9 +475,9 @@ export function BestiaryTab({ save, onUpdateSave, onNotify }: BestiaryTabProps) 
           );
 
           return (
-            <div className="journal-cover rounded-[26px] border-2 border-[#6e4b2e] p-2.5 sm:p-4">
+            <div className="journal-cover flex flex-1 flex-col rounded-[26px] border-2 border-[#6e4b2e] p-2.5 sm:px-4 sm:py-2.5">
               {/* Top journal ribbon header */}
-              <div className="mb-2.5 flex items-center justify-between gap-2 px-1 text-amber-100/90">
+              <div className="mb-2 flex items-center justify-between gap-2 px-1 text-amber-100/90">
                 <div className="flex items-center gap-2">
                   <BookOpen className="h-4 w-4 text-amber-300" />
                   <span
@@ -477,12 +511,12 @@ export function BestiaryTab({ save, onUpdateSave, onNotify }: BestiaryTabProps) 
               </div>
 
               {/* Double-page spread */}
-              <div className="relative grid grid-cols-1 overflow-hidden rounded-2xl border border-[#8f6840] lg:grid-cols-2">
+              <div className="relative grid flex-1 grid-cols-1 overflow-hidden rounded-2xl border border-[#8f6840] lg:grid-cols-2">
                 {/* Center spine shadow on desktop */}
                 <div className="journal-spine pointer-events-none hidden lg:block absolute inset-y-0 left-1/2 -translate-x-1/2 w-8 z-10" />
 
                 {/* ========== LEFT PAGE: Polaroid Specimen & Margin Notes ========== */}
-                <div className="journal-page relative p-5 sm:p-6 lg:pr-8 flex flex-col gap-4">
+                <div className="journal-page relative p-4 sm:px-5 sm:py-2.5 lg:pr-7 flex flex-col gap-2.5">
                   {/* Top metadata row */}
                   <div className="flex flex-wrap items-center justify-between gap-2 border-b border-dashed border-[#9b764d]/60 pb-2">
                     <div className="flex items-center gap-2">
@@ -510,12 +544,12 @@ export function BestiaryTab({ save, onUpdateSave, onNotify }: BestiaryTabProps) 
                     <div className="journal-tape pointer-events-none absolute -top-2.5 right-4 h-5 w-14 rotate-6 z-20" />
 
                     <div
-                      className={`journal-polaroid relative rounded-sm p-3 pb-4 -rotate-1 border ${
+                      className={`journal-polaroid relative rounded-sm p-2.5 pb-3 -rotate-1 border ${
                         currentOwned ? "border-[#c4a47a]" : "border-dashed border-[#a6855b]"
                       }`}
                     >
                       <div
-                        className="relative flex h-40 flex-col items-center justify-center rounded-sm border border-[#d6c2a0] bg-[#161e34]"
+                        className="relative flex h-32 sm:h-36 flex-col items-center justify-center rounded-sm border border-[#d6c2a0] bg-[#161e34]"
                         style={{
                           boxShadow: `inset 0 0 24px ${rMeta.hex}33`,
                         }}
@@ -627,7 +661,7 @@ export function BestiaryTab({ save, onUpdateSave, onNotify }: BestiaryTabProps) 
                 </div>
 
                 {/* ========== RIGHT PAGE: Manuscript Lore, Stats & Skill Cards ========== */}
-                <div className="journal-page relative p-5 sm:p-6 lg:pl-8 border-t lg:border-t-0 border-[#b59467]/60 flex flex-col gap-3.5">
+                <div className="journal-page relative p-4 sm:px-5 sm:py-2.5 lg:pl-7 border-t lg:border-t-0 border-[#b59467]/60 flex flex-col gap-2.5">
                   <div>
                     <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#7a4f25]">
                       <Feather className="h-3.5 w-3.5" />
@@ -644,7 +678,7 @@ export function BestiaryTab({ save, onUpdateSave, onNotify }: BestiaryTabProps) 
                       <span>• Tính khí: {note.temperament}</span>
                     </div>
                     <p
-                      className="mt-2.5 text-[15px] leading-relaxed text-[#3a2618]"
+                      className="mt-1.5 text-[14px] leading-snug text-[#3a2618]"
                       style={{ fontFamily: "var(--font-hand)" }}
                     >
                       {currentCreature.lore} {note.evolutionNote}
@@ -775,7 +809,7 @@ export function BestiaryTab({ save, onUpdateSave, onNotify }: BestiaryTabProps) 
                             onClick={() => handleEvolve(currentCreature)}
                             className={`flex items-center justify-center gap-1.5 rounded-xl px-3 py-2.5 text-xs font-extrabold transition ${
                               canEvolve
-                                ? "bg-emerald-700 text-emerald-50 shadow-md hover:bg-emerald-600"
+                                ? "animate-evo-pulse border border-emerald-300 bg-emerald-600 text-emerald-50 shadow-[0_0_14px_rgba(52,211,153,0.45)] hover:bg-emerald-500"
                                 : "cursor-not-allowed border border-[#c4a982] bg-[#e6d6b5] text-[#8d7453]"
                             }`}
                           >
@@ -813,24 +847,36 @@ export function BestiaryTab({ save, onUpdateSave, onNotify }: BestiaryTabProps) 
               </div>
 
               {/* Bookmark Index Strip (All visible specimens with LIVE animations!) */}
-              <div className="mt-3 flex gap-2 overflow-x-auto pb-1">
+              <div className="mt-1.5 flex gap-2 overflow-x-auto pb-0.5 pt-1">
                 {filteredCreatures.map((c, idx) => {
                   const owned = save.creatures[c.id];
                   const active = idx === safePageIndex;
                   const meta = RARITY_META[c.rarity];
+                  const readyToEvolve = evolvableIds.has(c.id);
                   return (
                     <button
                       key={c.id}
                       type="button"
                       onClick={() => flipTo(idx)}
-                      className={`relative flex w-[84px] shrink-0 flex-col items-center rounded-xl border-2 p-1.5 text-center transition ${
+                      className={`relative flex w-[78px] shrink-0 flex-col items-center rounded-xl border-2 p-1 text-center transition ${
                         active
                           ? "border-yellow-300 bg-[#fdf3d7] text-[#2a180c] shadow-[0_0_16px_rgba(250,204,21,0.4)] -translate-y-0.5"
-                          : owned
-                            ? `${meta.borderClass}/80 bg-[#1a151c]/90 text-slate-200 hover:bg-[#2a212d]`
-                            : "border-amber-900/60 bg-black/45 text-amber-100/70 hover:border-amber-500/70"
+                          : readyToEvolve
+                            ? "border-emerald-400 bg-emerald-950/60 text-emerald-100 shadow-[0_0_12px_rgba(52,211,153,0.35)] hover:bg-emerald-900/60"
+                            : owned
+                              ? `${meta.borderClass}/80 bg-[#1a151c]/90 text-slate-200 hover:bg-[#2a212d]`
+                              : "border-amber-900/60 bg-black/45 text-amber-100/70 hover:border-amber-500/70"
                       }`}
                     >
+                      {readyToEvolve && (
+                        <span
+                          title="Đủ mảnh tiến hóa!"
+                          className="animate-evo-pulse absolute -right-1.5 -top-2 z-20 inline-flex items-center gap-0.5 rounded-full border border-emerald-100 bg-emerald-500 px-1.5 py-0.5 font-mono text-[8px] font-black text-slate-950 shadow-md"
+                        >
+                          <ArrowUpCircle className="h-2.5 w-2.5" />
+                          UP
+                        </span>
+                      )}
                       <span
                         className={`absolute left-1 top-0.5 font-mono text-[9px] font-black ${
                           active ? "text-[#6b4423]" : meta.textClass
@@ -842,7 +888,7 @@ export function BestiaryTab({ save, onUpdateSave, onNotify }: BestiaryTabProps) 
                         <CreatureSprite
                           creatureId={c.id}
                           stage={owned ? owned.stage : 1}
-                          size={42}
+                          size={36}
                           silhouette={!owned}
                         />
                         {!owned && (
@@ -854,7 +900,9 @@ export function BestiaryTab({ save, onUpdateSave, onNotify }: BestiaryTabProps) 
                       <span className="mt-0.5 w-full truncate text-[9px] font-bold">
                         {c.name}
                       </span>
-                      {owned ? (
+                      {readyToEvolve ? (
+                        <span className="text-[8px] text-emerald-400 font-black">▲ TIẾN HÓA</span>
+                      ) : owned ? (
                         <span className="text-[8px] text-emerald-500 font-black">● ĐÃ CÓ</span>
                       ) : (
                         <span className="text-[8px] text-amber-400/70 font-bold">🔒 CHƯA CÓ</span>

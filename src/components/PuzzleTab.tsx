@@ -4,8 +4,9 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import {
   ArrowLeft,
   CheckCircle2,
+  Clock,
   Coins,
-  Heart,
+  Flame,
   Lock,
   RotateCcw,
   Shield,
@@ -50,8 +51,8 @@ import { CreatureSprite } from "@/components/CreatureSprite";
 import { ElementBadge } from "@/components/Badges";
 import { PixelFxCanvas } from "@/components/PixelFxCanvas";
 import {
-  ELEMENT_PALETTE_KEY,
-  getElementAttackFx,
+  getCritAttackFx,
+  getNormalAttackFx,
   isValidFxId,
   type FxId,
 } from "@/lib/fxMap";
@@ -68,6 +69,7 @@ interface FloatingText {
   text: string;
   color: string;
   target: "enemy" | "team";
+  isCrit?: boolean;
 }
 
 interface ActiveFxEvent {
@@ -118,6 +120,17 @@ const CARD_KIND_BADGE: Record<SkillCardDef["kind"], { label: string; cls: string
 };
 
 const ENEMY_MAX_MANA = 8;
+const TURN_TIME_SECONDS = 15;
+const CRIT_MULTIPLIER = 1.45;
+
+function isBossStage(stage: StageDef): boolean {
+  return (
+    stage.id % 10 === 0 ||
+    stage.enemyStage === 3 ||
+    /boss/i.test(stage.name) ||
+    /boss/i.test(stage.description)
+  );
+}
 
 const ENEMY_BOSS_SKILL_FX: Record<string, { fx: FxId; pal: string; name: string }> = {
   kim: { fx: "lightningStrike", pal: "volt", name: "Lôi Quang Phạt" },
@@ -157,6 +170,10 @@ export function PuzzleTab({
   const [comboCount, setComboCount] = useState(0);
   const [extraTurnBanner, setExtraTurnBanner] = useState<string | null>(null);
   const [shuffleNotice, setShuffleNotice] = useState(false);
+  const [turnTimeLeft, setTurnTimeLeft] = useState<number>(TURN_TIME_SECONDS);
+  const [showStageIntro, setShowStageIntro] = useState(false);
+  const [castingLabel, setCastingLabel] = useState<string | null>(null);
+  const [arenaShake, setArenaShake] = useState(false);
 
   // 1v1 active fighter + individual HP / MP per squad member
   const [activeFighterId, setActiveFighterId] = useState<string | null>(null);
@@ -184,6 +201,11 @@ export function PuzzleTab({
   const dragStartRef = useRef<{ pos: GridPos; x: number; y: number } | null>(null);
   const floatIdRef = useRef(1);
   const fxIdRef = useRef(1);
+  const fxResolversRef = useRef<Map<number, () => void>>(new Map());
+  const introTimerRef = useRef<number | null>(null);
+  const timeoutHandledRef = useRef(false);
+  const boardRef = useRef(board);
+  const activeStageRef = useRef<StageDef | null>(activeStage);
   const mountedRef = useRef(true);
 
   const saveRef = useRef(save);
@@ -198,10 +220,17 @@ export function PuzzleTab({
 
   useEffect(() => {
     mountedRef.current = true;
+    const resolvers = fxResolversRef.current;
     return () => {
       mountedRef.current = false;
+      if (introTimerRef.current) window.clearTimeout(introTimerRef.current);
+      resolvers.forEach((resolve) => resolve());
+      resolvers.clear();
     };
   }, []);
+
+  useEffect(() => { boardRef.current = board; }, [board]);
+  useEffect(() => { activeStageRef.current = activeStage; }, [activeStage]);
 
   useEffect(() => { saveRef.current = save; }, [save]);
   useEffect(() => { enemyHpRef.current = enemyHp; }, [enemyHp]);
@@ -219,22 +248,65 @@ export function PuzzleTab({
     [teamStats.members, activeFighterId]
   );
 
+  const resolveFxKey = useCallback((key: number) => {
+    const resolver = fxResolversRef.current.get(key);
+    if (resolver) {
+      fxResolversRef.current.delete(key);
+      resolver();
+    }
+  }, []);
+
   const fireEnemyFx = useCallback((id: FxId, paletteKey: string, isBig = false) => {
-    setEnemyFx({ key: fxIdRef.current++, id, paletteKey, isBig });
+    const key = fxIdRef.current++;
+    setEnemyFx({ key, id, paletteKey, isBig });
+    return key;
   }, []);
 
   const fireTeamFx = useCallback((id: FxId, paletteKey: string, isBig = false) => {
-    setTeamFx({ key: fxIdRef.current++, id, paletteKey, isBig });
+    const key = fxIdRef.current++;
+    setTeamFx({ key, id, paletteKey, isBig });
+    return key;
+  }, []);
+
+  /** Phát FX và đợi hiệu ứng chạy xong (có giới hạn thời gian tối đa tránh kẹt trận) */
+  const playFxAndWait = useCallback(
+    async (
+      target: "enemy" | "team",
+      id: FxId,
+      paletteKey: string,
+      isBig = true,
+      maxMs = 1150
+    ) => {
+      const key = target === "enemy"
+        ? fireEnemyFx(id, paletteKey, isBig)
+        : fireTeamFx(id, paletteKey, isBig);
+
+      await Promise.race([
+        new Promise<void>((resolve) => {
+          fxResolversRef.current.set(key, resolve);
+        }),
+        sleep(maxMs),
+      ]);
+      fxResolversRef.current.delete(key);
+    },
+    [fireEnemyFx, fireTeamFx]
+  );
+
+  const triggerArenaShake = useCallback(() => {
+    setArenaShake(true);
+    window.setTimeout(() => {
+      if (mountedRef.current) setArenaShake(false);
+    }, 380);
   }, []);
 
   const spawnFloat = useCallback(
-    (text: string, color: string, target: "enemy" | "team") => {
+    (text: string, color: string, target: "enemy" | "team", isCrit = false) => {
       const id = floatIdRef.current++;
-      setFloatingTexts((prev) => [...prev.slice(-6), { id, text, color, target }]);
+      setFloatingTexts((prev) => [...prev.slice(-6), { id, text, color, target, isCrit }]);
       window.setTimeout(() => {
         if (!mountedRef.current) return;
         setFloatingTexts((prev) => prev.filter((f) => f.id !== id));
-      }, 950);
+      }, isCrit ? 1100 : 950);
     },
     []
   );
@@ -249,13 +321,32 @@ export function PuzzleTab({
   const isStageUnlocked = (stage: StageDef) =>
     stage.id === 1 || save.clearedStages.includes(stage.id - 1);
 
+  const resetTurnTimer = useCallback(() => {
+    timeoutHandledRef.current = false;
+    setTurnTimeLeft(TURN_TIME_SECONDS);
+  }, []);
+
+  const dismissStageIntro = useCallback(() => {
+    if (introTimerRef.current) {
+      window.clearTimeout(introTimerRef.current);
+      introTimerRef.current = null;
+    }
+    setShowStageIntro(false);
+    resetTurnTimer();
+  }, [resetTurnTimer]);
+
   const startStage = (stage: StageDef) => {
     if (teamStats.members.length === 0) {
       onNotify("Hãy chọn ít nhất 1 chiến thú ở tab Bộ sưu tập!", "warn");
       onGoToBestiary();
       return;
     }
-    sfx.playClick();
+    if (introTimerRef.current) {
+      window.clearTimeout(introTimerRef.current);
+      introTimerRef.current = null;
+    }
+    const boss = isBossStage(stage);
+    sfx.playStageIntro(boss);
     const initHp: Record<string, number> = {};
     const initMana: Record<string, number> = {};
     teamStats.members.forEach((m, idx) => {
@@ -275,6 +366,8 @@ export function PuzzleTab({
     setComboCount(0);
     setExtraTurnBanner(null);
     setShuffleNotice(false);
+    setCastingLabel(null);
+    setArenaShake(false);
     setActiveFighterId(firstId);
     activeFighterIdRef.current = firstId;
     setMemberHpMap(initHp);
@@ -298,6 +391,11 @@ export function PuzzleTab({
     outcomeRef.current = "ongoing";
     setEarnedCoins(0);
     setIsFirstClearWin(false);
+    resetTurnTimer();
+    setShowStageIntro(true);
+    introTimerRef.current = window.setTimeout(() => {
+      if (mountedRef.current) setShowStageIntro(false);
+    }, boss ? 2600 : 2000);
     setBattleLog(`1v1 Bắt đầu! ${teamStats.members[0].def.name} đối đầu ${stage.enemyName}.`);
   };
 
@@ -368,6 +466,7 @@ export function PuzzleTab({
     setAwaitingSwap(false);
     setTurnOwner("player");
     setFighterAnim("idle");
+    resetTurnTimer();
     fireTeamFx("levelUp", "gold", true);
     setBattleLog(`${chosen.def.name} lao ra thay sân! Lượt của bạn.`);
   };
@@ -490,20 +589,36 @@ export function PuzzleTab({
         }
 
         if (totalDmg > 0) {
+          const critChance = 0.15 + (hadAdv ? 0.1 : 0) + (combo >= 3 ? 0.1 : 0);
+          const isCrit = Math.random() < critChance;
+          const finalPlayerDmg = isCrit ? Math.round(totalDmg * CRIT_MULTIPLIER) : totalDmg;
+
           setFighterAnim("attack");
           setEnemyAnim("hit");
-          sfx.playAttack(hadAdv);
-          const atkFx = getElementAttackFx(primaryEl, hadAdv);
-          fireEnemyFx(atkFx.id, atkFx.paletteKey, hadAdv);
+          sfx.playAttack(hadAdv, isCrit, primaryEl);
+          const atkFx = isCrit ? getCritAttackFx(primaryEl) : getNormalAttackFx(primaryEl);
+          fireEnemyFx(atkFx.id, atkFx.paletteKey, isCrit || hadAdv);
+          if (isCrit) {
+            triggerArenaShake();
+          }
 
-          const nextEnemyHp = Math.max(0, enemyHpRef.current - totalDmg);
+          const nextEnemyHp = Math.max(0, enemyHpRef.current - finalPlayerDmg);
           enemyHpRef.current = nextEnemyHp;
           setEnemyHp(nextEnemyHp);
-          spawnFloat(`${hadAdv ? "★ " : ""}-${totalDmg}`, hadAdv ? "#facc15" : "#fb923c", "enemy");
+          spawnFloat(
+            isCrit
+              ? `CHÍ MẠNG -${finalPlayerDmg}!`
+              : `${hadAdv ? "★ " : ""}-${finalPlayerDmg}`,
+            isCrit ? "#fde047" : hadAdv ? "#fbbf24" : "#fb923c",
+            "enemy",
+            isCrit
+          );
           setBattleLog(
-            combo > 1
-              ? `COMBO x${combo}! ${fighter.def.name} gây ${totalDmg} ST${hadAdv ? " (KHẮC HỆ!)" : ""}`
-              : `${fighter.def.name} gây ${totalDmg} ST • +${mpGain}MP`
+            isCrit
+              ? `CHÍ MẠNG! ${fighter.def.name} gây ${finalPlayerDmg} ST${combo > 1 ? ` (Combo x${combo})` : ""}!`
+              : combo > 1
+                ? `COMBO x${combo}! ${fighter.def.name} gây ${finalPlayerDmg} ST${hadAdv ? " (KHẮC HỆ!)" : ""}`
+                : `${fighter.def.name} gây ${finalPlayerDmg} ST • +${mpGain}MP`
           );
         }
 
@@ -537,7 +652,7 @@ export function PuzzleTab({
       setComboCount(0);
       return { board: curBoard, earnedExtraTurn, ended: false };
     },
-    [fireEnemyFx, fireTeamFx, getTeamAtkMult, handleVictory, healActiveFighter, spawnFloat, teamStats.members]
+    [fireEnemyFx, fireTeamFx, getTeamAtkMult, handleVictory, healActiveFighter, spawnFloat, teamStats.members, triggerArenaShake]
   );
 
   // ==================== ENEMY AI TURN ====================
@@ -588,15 +703,24 @@ export function PuzzleTab({
         setEnemyMana(0);
         const bossSkill = ENEMY_BOSS_SKILL_FX[stage.enemyElement] ?? ENEMY_BOSS_SKILL_FX.hoa;
         setEnemyAnim("attack");
-        fireTeamFx(bossSkill.fx, bossSkill.pal, true);
-        sfx.playSkill();
+        setCastingLabel(`${stage.enemyName}: ${bossSkill.name}`);
+        setBattleLog(`${stage.enemyName} đang vận NỘ [${bossSkill.name}]...`);
+        sfx.playEnemyUltimate();
+
+        // Chờ FX tuyệt chiêu chạy xong rồi mới tính sát thương!
+        await playFxAndWait("team", bossSkill.fx, bossSkill.pal, true, 1200);
+        if (!mountedRef.current || outcomeRef.current !== "ongoing") return curBoard;
+
+        setCastingLabel(null);
         const fEl = activeFighter?.def.element;
         const adv = fEl ? getElementMultiplier(stage.enemyElement, fEl).multiplier : 1;
         const { finalDmg } = applyDamageToFighter(stage.enemyAtk * 1.65 * adv);
         setFighterAnim("hit");
-        spawnFloat(`NỘ -${finalDmg}`, "#f43f5e", "team");
+        sfx.playImpact(true);
+        triggerArenaShake();
+        spawnFloat(`NỘ -${finalDmg}!`, "#f43f5e", "team", true);
         setBattleLog(`${stage.enemyName} tung tuyệt chiêu [${bossSkill.name}] gây ${finalDmg} ST!`);
-        await sleep(760);
+        await sleep(520);
         setEnemyAnim("idle");
         setFighterAnim("idle");
         if (checkFighterKo()) return curBoard;
@@ -674,24 +798,26 @@ export function PuzzleTab({
             }
 
             if (rawDmg > 0) {
+              const isEnemyCrit = enemyCombo >= 3;
+              const { finalDmg } = applyDamageToFighter(isEnemyCrit ? rawDmg * 1.3 : rawDmg);
               setEnemyAnim("attack");
               setFighterAnim("hit");
-              const { finalDmg } = applyDamageToFighter(rawDmg);
               sfx.playEnemyHit();
-              fireTeamFx(
-                hitEl === "hoa"
-                  ? "smallExplosion"
-                  : hitEl === "thuy"
-                    ? "splash"
-                    : hitEl === "moc"
-                      ? "vineWhip"
-                      : hitEl === "tho"
-                        ? "boulder"
-                        : "bluntHit",
-                ELEMENT_PALETTE_KEY[hitEl],
-                true
+              if (isEnemyCrit) {
+                sfx.playImpact(true);
+                triggerArenaShake();
+                const critFx = getCritAttackFx(hitEl);
+                fireTeamFx(critFx.id, critFx.paletteKey, true);
+              } else {
+                const normalFx = getNormalAttackFx(hitEl);
+                fireTeamFx(normalFx.id, normalFx.paletteKey, false);
+              }
+              spawnFloat(
+                isEnemyCrit ? `CHÍ MẠNG -${finalDmg}` : `-${finalDmg}`,
+                isEnemyCrit ? "#fda4af" : "#fb7185",
+                "team",
+                isEnemyCrit
               );
-              spawnFloat(`-${finalDmg}`, "#fb7185", "team");
               setBattleLog(`${stage.enemyName} nối ngọc ${ELEMENT_META[hitEl].label} gây ${finalDmg} ST!`);
               await sleep(360);
               setEnemyAnim("idle");
@@ -737,7 +863,8 @@ export function PuzzleTab({
       curBoard = await ensurePlayableBoard(curBoard);
       if (mountedRef.current && outcomeRef.current === "ongoing") {
         setTurnOwner("player");
-        setBattleLog("Lượt của bạn! Nối ngọc hoặc dùng thẻ kỹ năng.");
+        resetTurnTimer();
+        setBattleLog("Lượt của bạn! Nối ngọc hoặc dùng thẻ kỹ năng (15s).");
       }
       return curBoard;
     },
@@ -751,7 +878,10 @@ export function PuzzleTab({
       flashExtraTurn,
       handleVictory,
       healActiveFighter,
+      playFxAndWait,
+      resetTurnTimer,
       spawnFloat,
+      triggerArenaShake,
     ]
   );
 
@@ -790,7 +920,8 @@ export function PuzzleTab({
         const playable = await ensurePlayableBoard(afterPlayer);
         setBoard(playable);
         flashExtraTurn("NỐI 4+ • +1 LƯỢT!");
-        setBattleLog("Nối 4+ viên! Bạn được ĐI TIẾP THÊM 1 LƯỢT!");
+        resetTurnTimer();
+        setBattleLog("Nối 4+ viên! Bạn được ĐI TIẾP THÊM 1 LƯỢT (15s)!");
         setIsBusy(false);
         return;
       }
@@ -798,8 +929,65 @@ export function PuzzleTab({
       await runEnemyAiTurn(afterPlayer, activeStage);
       if (mountedRef.current) setIsBusy(false);
     },
-    [activeStage, awaitingSwap, battleOutcome, board, ensurePlayableBoard, flashExtraTurn, isBusy, resolvePlayerCascades, runEnemyAiTurn, turnOwner]
+    [activeStage, awaitingSwap, battleOutcome, board, ensurePlayableBoard, flashExtraTurn, isBusy, resetTurnTimer, resolvePlayerCascades, runEnemyAiTurn, turnOwner]
   );
+
+  // ==================== 15s TURN TIMER ====================
+  const handleTurnTimeout = useCallback(async () => {
+    const stage = activeStageRef.current;
+    if (!stage || timeoutHandledRef.current || outcomeRef.current !== "ongoing") return;
+    timeoutHandledRef.current = true;
+    setSelectedCell(null);
+    setIsBusy(true);
+    sfx.playTimeout();
+    flashExtraTurn("HẾT GIỜ • BỎ LƯỢT!");
+    setBattleLog("Hết 15s! Bạn bị bỏ lượt và không nhận được gì.");
+    await sleep(620);
+    if (!mountedRef.current || outcomeRef.current !== "ongoing") {
+      setIsBusy(false);
+      return;
+    }
+    await runEnemyAiTurn(boardRef.current, stage);
+    if (mountedRef.current) setIsBusy(false);
+  }, [flashExtraTurn, runEnemyAiTurn]);
+
+  useEffect(() => {
+    if (
+      !activeStage ||
+      showStageIntro ||
+      battleOutcome !== "ongoing" ||
+      turnOwner !== "player" ||
+      isBusy ||
+      awaitingSwap
+    ) {
+      return;
+    }
+
+    if (turnTimeLeft <= 0) {
+      void handleTurnTimeout();
+      return;
+    }
+
+    const id = window.setTimeout(() => {
+      if (!mountedRef.current) return;
+      const next = turnTimeLeft - 1;
+      setTurnTimeLeft(next);
+      if (next > 0 && next <= 5) {
+        sfx.playTimerTick(next <= 3);
+      }
+    }, 1000);
+
+    return () => window.clearTimeout(id);
+  }, [
+    activeStage,
+    awaitingSwap,
+    battleOutcome,
+    handleTurnTimeout,
+    isBusy,
+    showStageIntro,
+    turnOwner,
+    turnTimeLeft,
+  ]);
 
   const handleCellClick = (r: number, c: number) => {
     if (isBusy || awaitingSwap || battleOutcome !== "ongoing" || turnOwner !== "player") return;
@@ -832,9 +1020,9 @@ export function PuzzleTab({
     }
   };
 
-  // ==================== CAST SKILL CARD (HUGE FX, KHÔNG MẤT LƯỢT) ====================
+  // ==================== CAST SKILL CARD (ĐỢI FX XONG MỚI TÍNH DAMAGE, KHÔNG MẤT LƯỢT) ====================
   const handleCastCard = async (card: SkillCardDef) => {
-    if (!activeStage || !activeFighter || isBusy || awaitingSwap || battleOutcome !== "ongoing" || turnOwner !== "player") return;
+    if (!activeStage || !activeFighter || isBusy || awaitingSwap || showStageIntro || battleOutcome !== "ongoing" || turnOwner !== "player") return;
     const fId = activeFighter.def.id;
     const curMp = manaMapRef.current[fId] ?? 0;
     if (curMp < card.manaCost) return;
@@ -845,32 +1033,51 @@ export function PuzzleTab({
     setManaMap(nextMana);
 
     setFighterAnim("attack");
-    sfx.playSkill();
+    setCastingLabel(`${activeFighter.def.name}: ${card.name}`);
+    setBattleLog(`Đang thi triển [${card.name}]...`);
+    sfx.playSkillByKind(card.kind, activeFighter.def.element);
 
     const fxId: FxId = isValidFxId(card.fxId) ? card.fxId : "manaBurst";
-    if (card.damageMult > 0) {
-      fireEnemyFx(fxId, card.fxPalette, true);
-    } else {
-      fireTeamFx(fxId, card.fxPalette, true);
+    const fxTarget: "enemy" | "team" = card.damageMult > 0 ? "enemy" : "team";
+
+    // Đợi kỹ năng cast FX chạy xong rồi mới áp dụng sát thương / hiệu ứng!
+    await playFxAndWait(fxTarget, fxId, card.fxPalette, true, 1200);
+    if (!mountedRef.current || outcomeRef.current !== "ongoing") {
+      setCastingLabel(null);
+      setIsBusy(false);
+      return;
     }
+
+    setCastingLabel(null);
 
     const atkMult = getTeamAtkMult();
     const adv = getElementMultiplier(activeFighter.def.element, activeStage.enemyElement);
     let dmg = 0;
     let heal = 0;
+    let isSkillCrit = false;
 
     if (card.damageMult > 0) {
-      dmg = Math.round(activeFighter.evo.atk * atkMult * card.damageMult * adv.multiplier);
+      isSkillCrit = Math.random() < (adv.relation === "advantage" ? 0.25 : 0.15);
+      const rawSkillDmg = activeFighter.evo.atk * atkMult * card.damageMult * adv.multiplier;
+      dmg = Math.round(isSkillCrit ? rawSkillDmg * CRIT_MULTIPLIER : rawSkillDmg);
       setEnemyAnim("hit");
+      sfx.playImpact(isSkillCrit);
+      if (isSkillCrit) triggerArenaShake();
       const nextHp = Math.max(0, enemyHpRef.current - dmg);
       enemyHpRef.current = nextHp;
       setEnemyHp(nextHp);
-      spawnFloat(`-${dmg}`, adv.relation === "advantage" ? "#facc15" : "#fb923c", "enemy");
+      spawnFloat(
+        isSkillCrit ? `CHÍ MẠNG -${dmg}!` : `-${dmg}`,
+        isSkillCrit ? "#fde047" : adv.relation === "advantage" ? "#facc15" : "#fb923c",
+        "enemy",
+        isSkillCrit
+      );
     }
 
     if (card.healMult > 0) {
       heal = healActiveFighter(Math.round(activeFighter.evo.atk * card.healMult));
       if (card.damageMult > 0) fireTeamFx("heal", "heal", true);
+      sfx.playHeal();
       spawnFloat(`+${heal} HP`, "#4ade80", "team");
     }
 
@@ -894,13 +1101,12 @@ export function PuzzleTab({
     }
 
     setBattleLog(
-      `${activeFighter.def.name} dùng [${card.name}]${dmg > 0 ? ` • -${dmg} ST` : ""}${
-        heal > 0 ? ` • +${heal} HP` : ""
-      }${card.effect ? ` • ${card.effect.label}` : ""} (Vẫn lượt của bạn!)`
+      `${activeFighter.def.name} dùng [${card.name}]${
+        dmg > 0 ? ` • -${dmg} ST${isSkillCrit ? " (CHÍ MẠNG!)" : ""}` : ""
+      }${heal > 0 ? ` • +${heal} HP` : ""}${card.effect ? ` • ${card.effect.label}` : ""} (Vẫn lượt của bạn!)`
     );
 
-    // Kéo dài nhịp chờ để chiêm ngưỡng trọn vẹn FX to!
-    await sleep(820);
+    await sleep(340);
     if (!mountedRef.current) return;
     setEnemyAnim("idle");
     setFighterAnim("idle");
@@ -912,7 +1118,7 @@ export function PuzzleTab({
   // ==================== STAGE SELECT VIEW ====================
   if (!activeStage) {
     return (
-      <div className="space-y-4">
+      <div className="flex flex-1 flex-col gap-3">
         <section className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-700/80 bg-[#0d162c] p-4">
           <div className="flex items-center gap-3">
             <div className="flex -space-x-2">
@@ -949,16 +1155,18 @@ export function PuzzleTab({
         <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 rounded-xl border border-slate-800 bg-slate-950/70 px-3 py-2 text-[11px] font-semibold text-slate-300">
           <span className="text-yellow-300 font-bold">Đấu 1v1 Pokiwar:</span>
           <span>Ta bên trái ↔ Quái bên phải</span>
-          <span>• Hẹo thì chọn 1 trong 2 thú dự bị ra thay</span>
+          <span>• Mỗi lượt <strong>15s</strong></span>
           <span>• Nối 4+ = +1 Lượt</span>
+          <span>• Hẹo chọn thú dự bị ra thay</span>
         </div>
 
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid flex-1 grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:auto-rows-fr lg:gap-4">
           {STAGES.map((stage) => {
             const unlocked = isStageUnlocked(stage);
             const cleared = save.clearedStages.includes(stage.id);
             const eMeta = ELEMENT_META[stage.enemyElement];
             const aiLevel = stage.aiLevel ?? "normal";
+            const boss = isBossStage(stage);
 
             return (
               <button
@@ -968,15 +1176,25 @@ export function PuzzleTab({
                 onClick={() => startStage(stage)}
                 className={`group relative flex flex-col justify-between rounded-2xl border p-4 text-left transition ${
                   unlocked
-                    ? `border-slate-700/90 bg-gradient-to-b ${stage.bgTone} hover:-translate-y-0.5 hover:border-yellow-400/70 active:scale-[0.98]`
+                    ? boss
+                      ? `border-rose-500/80 bg-gradient-to-b ${stage.bgTone} shadow-[0_0_18px_rgba(244,63,94,0.2)] hover:-translate-y-0.5 hover:border-yellow-300 active:scale-[0.98]`
+                      : `border-slate-700/90 bg-gradient-to-b ${stage.bgTone} hover:-translate-y-0.5 hover:border-yellow-400/70 active:scale-[0.98]`
                     : "cursor-not-allowed border-slate-800/80 bg-slate-950/70 opacity-55"
                 }`}
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="rounded-md bg-slate-950/80 border border-slate-700 px-2 py-0.5 font-mono text-xs font-black text-yellow-300">
-                      ẢI {stage.code}
-                    </span>
+                    <div className="flex items-center gap-1">
+                      <span className="rounded-md bg-slate-950/80 border border-slate-700 px-2 py-0.5 font-mono text-xs font-black text-yellow-300">
+                        ẢI {stage.code}
+                      </span>
+                      {boss && (
+                        <span className="inline-flex items-center gap-0.5 rounded-md border border-rose-400/80 bg-rose-600/30 px-1.5 py-0.5 font-mono text-[9px] font-black text-rose-200">
+                          <Flame className="h-2.5 w-2.5" />
+                          BOSS
+                        </span>
+                      )}
+                    </div>
                     <div className="flex items-center gap-1">
                       <span className="rounded bg-slate-900/90 border border-slate-700 px-1.5 py-0.5 text-[9px] font-bold text-slate-300">
                         {AI_LABEL[aiLevel]}
@@ -989,21 +1207,24 @@ export function PuzzleTab({
                     </div>
                   </div>
 
-                  <div className="my-3 flex items-center gap-3">
-                    <div className={`flex h-16 w-16 shrink-0 items-center justify-center rounded-xl border bg-slate-950/70 ${eMeta.borderClass}`}>
+                  <div className="my-4 flex items-center gap-3.5">
+                    <div className={`flex h-20 w-20 shrink-0 items-center justify-center rounded-xl border bg-slate-950/70 ${eMeta.borderClass}`}>
                       <CreatureSprite
                         creatureId={stage.enemyCreatureId}
                         stage={stage.enemyStage}
-                        size={52}
+                        size={64}
                         silhouette={!unlocked}
                       />
                     </div>
                     <div className="min-w-0">
-                      <h3 className="truncate text-sm font-extrabold text-white">{stage.name}</h3>
+                      <h3 className="truncate text-sm sm:text-base font-extrabold text-white">{stage.name}</h3>
                       <div className="mt-1"><ElementBadge element={stage.enemyElement} size="xs" /></div>
-                      <p className="mt-1 font-mono text-[10px] text-slate-300">HP {stage.enemyHp} • ATK {stage.enemyAtk}</p>
+                      <p className="mt-1.5 font-mono text-[11px] text-slate-300">HP {stage.enemyHp} • ATK {stage.enemyAtk}</p>
                     </div>
                   </div>
+                  <p className="line-clamp-2 text-xs leading-relaxed text-slate-400">
+                    {stage.description}
+                  </p>
                 </div>
                 <div className="flex items-center justify-between border-t border-slate-800/80 pt-2.5 text-[11px] font-mono">
                   <span className="flex items-center gap-1 text-yellow-300 font-bold">
@@ -1037,8 +1258,13 @@ export function PuzzleTab({
     (m) => m.def.id !== activeFighter?.def.id && (memberHpMap[m.def.id] ?? 0) > 0
   );
 
+  const stageIsBoss = isBossStage(activeStage);
+  const timerUrgent = turnOwner === "player" && !showStageIntro && turnTimeLeft <= 5;
+  const timerWarn = turnOwner === "player" && !showStageIntro && turnTimeLeft <= 8 && turnTimeLeft > 5;
+  const timerPct = Math.max(0, Math.min(100, (turnTimeLeft / TURN_TIME_SECONDS) * 100));
+
   return (
-    <div className="mx-auto max-w-4xl space-y-2.5">
+    <div className="mx-auto w-full max-w-7xl space-y-2.5">
       {/* Top Bar */}
       <div className="flex items-center justify-between gap-2">
         <button
@@ -1068,8 +1294,15 @@ export function PuzzleTab({
 
       {/* ==================== 1v1 FACE-OFF STAGE (TA TRÁI ↔ QUÁI PHẢI) ==================== */}
       <section
-        className={`relative rounded-2xl border border-slate-700/90 bg-gradient-to-r from-[#0f1f3d] via-[#0c1328] to-[#261224] p-3 sm:p-4 overflow-visible`}
+        className={`relative rounded-2xl border border-slate-700/90 bg-gradient-to-r from-[#0f1f3d] via-[#0c1328] to-[#261224] p-3 sm:p-4 overflow-visible ${
+          arenaShake ? "animate-arena-shake" : ""
+        }`}
       >
+        {castingLabel && (
+          <div className="pointer-events-none absolute left-1/2 top-2 z-50 -translate-x-1/2 whitespace-nowrap rounded-full border border-yellow-300/80 bg-slate-950/90 px-3 py-1 font-mono text-[11px] font-black text-yellow-200 shadow-[0_0_20px_rgba(250,204,21,0.45)] animate-pop-in">
+            ⚡ {castingLabel}
+          </div>
+        )}
         <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-4">
           {/* LEFT: PLAYER ACTIVE FIGHTER */}
           <div className="relative flex flex-col items-center sm:items-start gap-1.5 min-w-0">
@@ -1128,7 +1361,10 @@ export function PuzzleTab({
                   paletteKey={teamFx.paletteKey}
                   speed={1.08}
                   light={1.35}
-                  onComplete={() => setTeamFx((cur) => (cur?.key === teamFx.key ? null : cur))}
+                  onComplete={() => {
+                    resolveFxKey(teamFx.key);
+                    setTeamFx((cur) => (cur?.key === teamFx.key ? null : cur));
+                  }}
                   className={`pointer-events-none absolute z-30 object-contain ${
                     teamFx.isBig
                       ? "-inset-16 h-[calc(100%+8rem)] w-[calc(100%+8rem)]"
@@ -1142,7 +1378,9 @@ export function PuzzleTab({
                   <span
                     key={f.id}
                     style={{ color: f.color }}
-                    className="pointer-events-none absolute left-1/2 top-2 whitespace-nowrap font-mono text-base font-black drop-shadow-[0_2px_4px_rgba(0,0,0,0.95)] animate-float-damage z-40"
+                    className={`pointer-events-none absolute left-1/2 top-2 whitespace-nowrap font-mono font-black drop-shadow-[0_2px_4px_rgba(0,0,0,0.95)] z-40 ${
+                      f.isCrit ? "text-xl animate-crit-pop" : "text-base animate-float-damage"
+                    }`}
                   >
                     {f.text}
                   </span>
@@ -1185,7 +1423,7 @@ export function PuzzleTab({
             </div>
           </div>
 
-          {/* CENTER: VS & TURN INDICATOR */}
+          {/* CENTER: VS, TURN & 15s TIMER */}
           <div className="flex flex-col items-center justify-center gap-1.5 px-1 text-center">
             <span className="font-mono text-lg sm:text-2xl font-black italic text-yellow-300 drop-shadow-[0_0_10px_rgba(250,204,21,0.5)]">
               VS
@@ -1199,6 +1437,34 @@ export function PuzzleTab({
             >
               {turnOwner === "player" ? "LƯỢT BẠN" : "LƯỢT QUÁI"}
             </span>
+            {turnOwner === "player" && battleOutcome === "ongoing" && (
+              <div
+                className={`flex w-20 flex-col items-center gap-0.5 rounded-lg border px-1.5 py-1 transition sm:w-24 ${
+                  timerUrgent
+                    ? "border-rose-400 bg-rose-950/80 text-rose-200 animate-pulse"
+                    : timerWarn
+                      ? "border-amber-400 bg-amber-950/60 text-amber-200"
+                      : "border-slate-600/80 bg-slate-950/80 text-emerald-200"
+                }`}
+              >
+                <div className="flex items-center gap-1 font-mono text-xs font-black leading-none sm:text-sm">
+                  <Clock className="h-3 w-3" />
+                  <span>{turnTimeLeft}s</span>
+                </div>
+                <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-800">
+                  <div
+                    className={`h-full transition-all duration-300 ${
+                      timerUrgent
+                        ? "bg-rose-500"
+                        : timerWarn
+                          ? "bg-amber-400"
+                          : "bg-emerald-400"
+                    }`}
+                    style={{ width: `${timerPct}%` }}
+                  />
+                </div>
+              </div>
+            )}
             {comboCount >= 2 && (
               <span className="rounded border border-yellow-400 bg-yellow-400/25 px-1.5 py-0.5 font-mono text-[9px] font-black text-yellow-200 animate-bounce whitespace-nowrap">
                 COMBO x{comboCount}
@@ -1270,7 +1536,10 @@ export function PuzzleTab({
                   paletteKey={enemyFx.paletteKey}
                   speed={1.08}
                   light={1.45}
-                  onComplete={() => setEnemyFx((cur) => (cur?.key === enemyFx.key ? null : cur))}
+                  onComplete={() => {
+                    resolveFxKey(enemyFx.key);
+                    setEnemyFx((cur) => (cur?.key === enemyFx.key ? null : cur));
+                  }}
                   className={`pointer-events-none absolute z-30 object-contain ${
                     enemyFx.isBig
                       ? "-inset-20 h-[calc(100%+10rem)] w-[calc(100%+10rem)]"
@@ -1284,7 +1553,9 @@ export function PuzzleTab({
                   <span
                     key={f.id}
                     style={{ color: f.color }}
-                    className="pointer-events-none absolute left-1/2 top-2 whitespace-nowrap font-mono text-base font-black drop-shadow-[0_2px_4px_rgba(0,0,0,0.95)] animate-float-damage z-40"
+                    className={`pointer-events-none absolute left-1/2 top-2 whitespace-nowrap font-mono font-black drop-shadow-[0_2px_4px_rgba(0,0,0,0.95)] z-40 ${
+                      f.isCrit ? "text-xl animate-crit-pop" : "text-base animate-float-damage"
+                    }`}
                   >
                     {f.text}
                   </span>
@@ -1315,6 +1586,7 @@ export function PuzzleTab({
               fighterHp > 0 &&
               !isBusy &&
               !awaitingSwap &&
+              !showStageIntro &&
               battleOutcome === "ongoing" &&
               turnOwner === "player";
             const badge = CARD_KIND_BADGE[card.kind];
@@ -1354,10 +1626,14 @@ export function PuzzleTab({
         <p className="truncate text-center text-[11px] font-medium text-slate-300">{battleLog}</p>
       </section>
 
-      {/* Match-3 Board (6x6 Shared Duel Board) */}
+      {/* Match-3 Board (6x6 Shared Duel Board - Phóng to rõ ràng hơn) */}
       <div
-        className={`relative mx-auto w-full max-w-[348px] rounded-2xl border-2 bg-[#090f20] p-2 shadow-[0_10px_40px_rgba(0,0,0,0.65)] sm:max-w-[368px] sm:p-2.5 transition ${
-          turnOwner === "enemy" ? "border-rose-500/80" : "border-slate-700"
+        className={`relative mx-auto w-full max-w-[420px] rounded-2xl border-2 bg-[#090f20] p-2.5 shadow-[0_10px_40px_rgba(0,0,0,0.65)] sm:max-w-[500px] md:max-w-[540px] sm:p-3 transition ${
+          turnOwner === "enemy"
+            ? "border-rose-500/80"
+            : timerUrgent
+              ? "border-rose-400 shadow-[0_0_24px_rgba(244,63,94,0.35)]"
+              : "border-slate-700"
         }`}
       >
         {shuffleNotice && (
@@ -1368,7 +1644,7 @@ export function PuzzleTab({
         )}
 
         <div
-          className="grid grid-cols-6 gap-1.5 select-none touch-none sm:gap-2"
+          className="grid grid-cols-6 gap-2 select-none touch-none sm:gap-2.5"
           onPointerUp={handlePointerUp}
           onPointerCancel={() => { dragStartRef.current = null; }}
         >
@@ -1385,11 +1661,11 @@ export function PuzzleTab({
                 <button
                   key={cell.id}
                   type="button"
-                  disabled={isBusy || awaitingSwap || battleOutcome !== "ongoing" || turnOwner !== "player"}
+                  disabled={isBusy || awaitingSwap || showStageIntro || battleOutcome !== "ongoing" || turnOwner !== "player"}
                   onClick={() => handleCellClick(r, c)}
                   onPointerDown={(e) => handlePointerDown(r, c, e)}
                   aria-label={`${style.label} (${r + 1}, ${c + 1})`}
-                  className={`relative flex aspect-square items-center justify-center rounded-xl border-2 bg-gradient-to-br text-lg font-black shadow-md transition-transform duration-150 sm:text-xl ${
+                  className={`relative flex aspect-square items-center justify-center rounded-xl border-2 bg-gradient-to-br text-2xl font-black shadow-md transition-transform duration-150 sm:text-3xl ${
                     style.bg
                   } ${style.border} ${
                     isSelected
@@ -1400,13 +1676,111 @@ export function PuzzleTab({
                   } ${isMatched ? "animate-gem-pop" : ""}`}
                 >
                   <span className="drop-shadow-[0_1px_2px_rgba(0,0,0,0.6)] leading-none">{style.icon}</span>
-                  <span className="pointer-events-none absolute left-1 top-1 h-2 w-2 rounded-full bg-white/45 blur-[1px]" />
+                  <span className="pointer-events-none absolute left-1.5 top-1.5 h-2.5 w-2.5 rounded-full bg-white/45 blur-[1px]" />
                 </button>
               );
             })
           )}
         </div>
       </div>
+
+      {/* Stage Intro / Boss Alert Overlay */}
+      {showStageIntro && (
+        <div
+          onClick={dismissStageIntro}
+          role="dialog"
+          aria-modal="true"
+          className="fixed inset-0 z-50 flex cursor-pointer items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className={`relative w-full max-w-lg overflow-hidden rounded-3xl border-2 p-6 text-center shadow-2xl animate-pop-in ${
+              stageIsBoss
+                ? "border-rose-400 bg-gradient-to-b from-[#3b0b1a] via-[#170b1f] to-[#0a0f1f] shadow-[0_0_50px_rgba(244,63,94,0.45)]"
+                : "border-yellow-400/90 bg-gradient-to-b from-[#132447] via-[#0d162c] to-[#090f20] shadow-[0_0_40px_rgba(250,204,21,0.3)]"
+            }`}
+          >
+            <div className="mb-2 flex items-center justify-center gap-2">
+              {stageIsBoss ? (
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-rose-300 bg-rose-600/35 px-3 py-1 font-mono text-xs font-black tracking-wider text-rose-100 animate-pulse">
+                  <Flame className="h-3.5 w-3.5" />
+                  CẢNH BÁO BOSS XUẤT HIỆN!
+                </span>
+              ) : (
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-yellow-300/80 bg-yellow-400/20 px-3 py-1 font-mono text-xs font-black tracking-wider text-yellow-200">
+                  <Sparkles className="h-3.5 w-3.5" />
+                  MỞ MÀN ẢI {activeStage.code}
+                </span>
+              )}
+            </div>
+
+            <h2 className="text-xl font-black text-white sm:text-2xl">{activeStage.name}</h2>
+            <p className="mt-1 text-xs text-slate-300">{activeStage.description}</p>
+
+            <div className="mt-5 grid grid-cols-[1fr_auto_1fr] items-center gap-2">
+              <div className="flex flex-col items-center gap-1.5 animate-intro-left">
+                <div className="flex h-24 w-24 items-center justify-center rounded-2xl border-2 border-sky-400/70 bg-slate-950/75 shadow-lg">
+                  {activeFighter && (
+                    <CreatureSprite creatureId={activeFighter.def.id} stage={activeFighter.owned.stage} size={76} />
+                  )}
+                </div>
+                <span className="text-xs font-extrabold text-sky-200 truncate max-w-[130px]">
+                  {activeFighter?.def.name}
+                </span>
+              </div>
+
+              <span className="font-mono text-2xl font-black italic text-yellow-300 drop-shadow-[0_0_12px_rgba(250,204,21,0.7)] sm:text-3xl">
+                VS
+              </span>
+
+              <div className="flex flex-col items-center gap-1.5 animate-intro-right">
+                <div
+                  className={`flex items-center justify-center rounded-2xl border-2 bg-slate-950/75 shadow-lg ${
+                    stageIsBoss
+                      ? "h-28 w-28 border-rose-400 shadow-[0_0_24px_rgba(244,63,94,0.45)]"
+                      : "h-24 w-24 border-rose-400/70"
+                  }`}
+                >
+                  <CreatureSprite
+                    creatureId={activeStage.enemyCreatureId}
+                    stage={activeStage.enemyStage}
+                    size={stageIsBoss ? 92 : 76}
+                    flipX
+                  />
+                </div>
+                <span className={`text-xs font-extrabold truncate max-w-[140px] ${stageIsBoss ? "text-rose-300" : "text-rose-200"}`}>
+                  {activeStage.enemyName}
+                </span>
+              </div>
+            </div>
+
+            <div className="mt-4 flex flex-wrap items-center justify-center gap-2 font-mono text-[11px] font-bold">
+              <ElementBadge element={activeStage.enemyElement} size="xs" />
+              <span className="rounded border border-slate-700 bg-slate-900/90 px-2 py-0.5 text-emerald-300">
+                HP {activeStage.enemyHp}
+              </span>
+              <span className="rounded border border-slate-700 bg-slate-900/90 px-2 py-0.5 text-orange-300">
+                ATK {activeStage.enemyAtk}
+              </span>
+              <span className="rounded border border-slate-700 bg-slate-900/90 px-2 py-0.5 text-slate-300">
+                {AI_LABEL[activeStage.aiLevel ?? "normal"]}
+              </span>
+            </div>
+
+            <button
+              type="button"
+              onClick={dismissStageIntro}
+              className={`mt-5 w-full rounded-xl px-4 py-2.5 text-sm font-black shadow-lg transition hover:brightness-110 active:scale-[0.98] ${
+                stageIsBoss
+                  ? "bg-gradient-to-r from-rose-500 via-red-500 to-amber-400 text-slate-950"
+                  : "bg-gradient-to-r from-yellow-400 to-amber-400 text-slate-950"
+              }`}
+            >
+              VÀO TRẬN NGAY! (15s / lượt)
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* Replacement Picker Modal (When active 1v1 fighter is KO!) */}
       {awaitingSwap && battleOutcome === "ongoing" && (

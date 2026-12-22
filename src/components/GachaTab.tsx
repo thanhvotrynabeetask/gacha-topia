@@ -120,9 +120,9 @@ export function GachaTab({
   const flashMeta = RARITY_META[flashRarity];
 
   return (
-    <div className="space-y-4">
+    <div className="flex flex-1 flex-col gap-4">
       {/* Banner Selector */}
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+      <div className="grid shrink-0 grid-cols-1 gap-3 sm:grid-cols-2 lg:gap-4">
         {BANNERS.map((b) => {
           const active = b.id === selectedBannerId;
           const bPity = save.pity[b.id];
@@ -178,9 +178,9 @@ export function GachaTab({
       </div>
 
       {/* Main Machine Panel */}
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
+      <div className="grid flex-1 grid-cols-1 gap-4 lg:grid-cols-12">
         <section
-          className={`relative overflow-hidden rounded-2xl border p-4 sm:p-6 lg:col-span-8 ${
+          className={`relative flex flex-col overflow-hidden rounded-2xl border p-4 sm:p-6 lg:col-span-8 ${
             banner.id === "premium"
               ? "border-yellow-400/50 bg-gradient-to-b from-[#1a1830] via-[#0e162f] to-[#0a1022]"
               : "border-sky-400/40 bg-gradient-to-b from-[#0e1f38] via-[#0e162f] to-[#0a1022]"
@@ -248,7 +248,7 @@ export function GachaTab({
           </div>
 
           {/* Gacha Capsule Stage */}
-          <div className="relative mt-5 flex min-h-[210px] flex-col items-center justify-center rounded-2xl border border-slate-700/80 bg-slate-950/70 p-4 overflow-hidden">
+          <div className="relative mt-5 flex flex-1 min-h-[240px] flex-col items-center justify-center rounded-2xl border border-slate-700/80 bg-slate-950/70 p-4 sm:min-h-[280px] sm:p-6 overflow-hidden">
             {/* Radial flash on drop */}
             {pullPhase === "dropping" && (
               <>
@@ -378,27 +378,27 @@ export function GachaTab({
             )}
 
             {pullPhase === "idle" && (
-              <div className="flex flex-col items-center gap-3 text-center">
+              <div className="flex flex-col items-center gap-4 text-center">
                 {/* Arcade Gacha Machine illustration */}
                 <div
-                  className={`relative flex h-28 w-28 flex-col items-center justify-center rounded-3xl border-2 bg-gradient-to-b from-slate-800 to-slate-950 ${
+                  className={`relative flex h-32 w-32 sm:h-36 sm:w-36 lg:h-40 lg:w-40 flex-col items-center justify-center rounded-3xl border-2 bg-gradient-to-b from-slate-800 to-slate-950 ${
                     banner.id === "premium"
                       ? "border-yellow-400 animate-legendary-glow"
-                      : "border-sky-400 shadow-[0_0_24px_rgba(56,189,248,0.28)]"
+                      : "border-sky-400 shadow-[0_0_28px_rgba(56,189,248,0.3)]"
                   }`}
                 >
-                  <div className="flex gap-1.5 -mt-1">
-                    <span className="h-4 w-4 rounded-full bg-[#4ade80] border border-white/40" />
-                    <span className="h-4 w-4 rounded-full bg-[#38bdf8] border border-white/40" />
-                    <span className="h-4 w-4 rounded-full bg-[#c084fc] border border-white/40" />
+                  <div className="flex gap-2 -mt-1">
+                    <span className="h-5 w-5 rounded-full bg-[#4ade80] border border-white/40" />
+                    <span className="h-5 w-5 rounded-full bg-[#38bdf8] border border-white/40" />
+                    <span className="h-5 w-5 rounded-full bg-[#c084fc] border border-white/40" />
                   </div>
-                  <div className="mt-1.5 flex gap-1.5">
-                    <span className="h-5 w-5 rounded-full bg-[#facc15] border border-white/60 shadow-[0_0_8px_#facc15]" />
-                    <span className="h-4 w-4 rounded-full bg-orange-400 border border-white/40 self-end" />
+                  <div className="mt-2 flex gap-2">
+                    <span className="h-6 w-6 rounded-full bg-[#facc15] border border-white/60 shadow-[0_0_10px_#facc15]" />
+                    <span className="h-5 w-5 rounded-full bg-orange-400 border border-white/40 self-end" />
                   </div>
-                  <div className="mt-2 h-3 w-12 rounded-full bg-slate-950 border border-slate-600" />
+                  <div className="mt-3 h-3.5 w-16 rounded-full bg-slate-950 border border-slate-600" />
                 </div>
-                <p className="text-xs font-medium text-slate-300">
+                <p className="text-xs sm:text-sm font-medium text-slate-300">
                   Chọn <strong className="text-white">Quay x1</strong> hoặc{" "}
                   <strong className="text-yellow-300">Quay x5</strong> để mở bóng chiến thú!
                 </p>
@@ -406,22 +406,22 @@ export function GachaTab({
             )}
 
             {pullPhase === "shaking" && (
-              <div className="flex flex-col items-center gap-3">
+              <div className="flex flex-col items-center gap-4">
                 <div
-                  className={`flex h-28 w-28 flex-col items-center justify-center rounded-3xl border-2 bg-gradient-to-b from-slate-700 to-slate-950 animate-gacha-shake ${
+                  className={`flex h-32 w-32 sm:h-36 sm:w-36 lg:h-40 lg:w-40 flex-col items-center justify-center rounded-3xl border-2 bg-gradient-to-b from-slate-700 to-slate-950 animate-gacha-shake ${
                     banner.id === "premium" ? "border-yellow-400" : "border-sky-400"
                   }`}
                 >
-                  <div className="flex gap-2">
-                    <span className="h-5 w-5 rounded-full bg-[#facc15]" />
-                    <span className="h-5 w-5 rounded-full bg-[#c084fc]" />
+                  <div className="flex gap-2.5">
+                    <span className="h-6 w-6 rounded-full bg-[#facc15]" />
+                    <span className="h-6 w-6 rounded-full bg-[#c084fc]" />
                   </div>
-                  <div className="mt-2 flex gap-2">
-                    <span className="h-5 w-5 rounded-full bg-[#38bdf8]" />
-                    <span className="h-5 w-5 rounded-full bg-[#4ade80]" />
+                  <div className="mt-2.5 flex gap-2.5">
+                    <span className="h-6 w-6 rounded-full bg-[#38bdf8]" />
+                    <span className="h-6 w-6 rounded-full bg-[#4ade80]" />
                   </div>
                 </div>
-                <span className="font-mono text-xs font-extrabold tracking-widest text-yellow-300 animate-pulse">
+                <span className="font-mono text-xs sm:text-sm font-extrabold tracking-widest text-yellow-300 animate-pulse">
                   ĐANG LẮC MÁY...
                 </span>
               </div>
@@ -485,7 +485,7 @@ export function GachaTab({
                 <div
                   className={`grid gap-2.5 ${
                     lastResults.length === 1
-                      ? "grid-cols-1 max-w-[240px] mx-auto"
+                      ? "grid-cols-1 max-w-[280px] mx-auto"
                       : "grid-cols-2 sm:grid-cols-5"
                   }`}
                 >
@@ -632,41 +632,50 @@ export function GachaTab({
           </div>
 
           {/* Recent Logs */}
-          <div className="flex-1 rounded-2xl border border-slate-800 bg-[#0d162c] p-4">
-            <div className="mb-2.5 flex items-center gap-2">
-              <History className="h-4 w-4 text-slate-400" />
-              <h3 className="text-sm font-extrabold text-white">Lịch Sử Quay Gần Đây</h3>
+          <div className="flex min-h-[240px] flex-1 flex-col rounded-2xl border border-slate-800 bg-[#0d162c] p-4">
+            <div className="mb-2.5 flex shrink-0 items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <History className="h-4 w-4 text-slate-400" />
+                <h3 className="text-sm font-extrabold text-white">Lịch Sử Quay Gần Đây</h3>
+              </div>
+              {save.gachaLogs.length > 0 && (
+                <span className="font-mono text-[11px] text-slate-500">
+                  {Math.min(save.gachaLogs.length, 30)} lượt gần nhất
+                </span>
+              )}
             </div>
             {save.gachaLogs.length === 0 ? (
-              <p className="py-6 text-center text-xs text-slate-500">
+              <p className="flex flex-1 items-center justify-center py-6 text-center text-xs text-slate-500">
                 Chưa có lượt quay nào. Hãy thử vận may!
               </p>
             ) : (
-              <div className="max-h-[220px] space-y-1.5 overflow-y-auto pr-1">
-                {save.gachaLogs.slice(0, 12).map((log) => {
-                  const def = getCreatureById(log.creatureId);
-                  if (!def) return null;
-                  return (
-                    <div
-                      key={log.id}
-                      className="flex items-center justify-between gap-2 rounded-lg border border-slate-800 bg-slate-950/60 px-2.5 py-1.5 text-xs"
-                    >
-                      <div className="flex items-center gap-2 min-w-0">
-                        <RarityBadge rarity={log.rarity} size="xs" />
-                        <span className="truncate font-semibold text-slate-200">{def.name}</span>
+              <div className="relative flex-1 min-h-[180px]">
+                <div className="max-h-[260px] space-y-1.5 overflow-y-auto pr-1 lg:absolute lg:inset-0 lg:max-h-none">
+                  {save.gachaLogs.slice(0, 30).map((log) => {
+                    const def = getCreatureById(log.creatureId);
+                    if (!def) return null;
+                    return (
+                      <div
+                        key={log.id}
+                        className="flex items-center justify-between gap-2 rounded-lg border border-slate-800 bg-slate-950/60 px-3 py-2 text-xs"
+                      >
+                        <div className="flex items-center gap-2 min-w-0">
+                          <RarityBadge rarity={log.rarity} size="xs" />
+                          <span className="truncate font-semibold text-slate-200">{def.name}</span>
+                        </div>
+                        <span className="shrink-0 font-mono text-[10px]">
+                          {log.isNew ? (
+                            <span className="text-emerald-400 font-bold">NEW</span>
+                          ) : log.coinsRefunded > 0 ? (
+                            <span className="text-yellow-300">+{log.coinsRefunded}Xu</span>
+                          ) : (
+                            <span className="text-sky-300">+{log.shardsGained}M</span>
+                          )}
+                        </span>
                       </div>
-                      <span className="shrink-0 font-mono text-[10px]">
-                        {log.isNew ? (
-                          <span className="text-emerald-400 font-bold">NEW</span>
-                        ) : log.coinsRefunded > 0 ? (
-                          <span className="text-yellow-300">+{log.coinsRefunded}Xu</span>
-                        ) : (
-                          <span className="text-sky-300">+{log.shardsGained}M</span>
-                        )}
-                      </span>
-                    </div>
-                  );
-                })}
+                    );
+                  })}
+                </div>
               </div>
             )}
           </div>

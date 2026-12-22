@@ -79,13 +79,7 @@ export const ELEMENT_PALETTE_KEY: Record<ElementType, string> = {
   tho: "earth",
 };
 
-export function getElementAttackFx(
-  element: ElementType,
-  isCrit: boolean
-): { id: FxId; paletteKey: string } {
-  if (isCrit) {
-    return { id: "critHit", paletteKey: ELEMENT_PALETTE_KEY[element] };
-  }
+export function getNormalAttackFx(element: ElementType): { id: FxId; paletteKey: string } {
   switch (element) {
     case "kim":
       return { id: "doubleSlash", paletteKey: "metal" };
@@ -98,6 +92,20 @@ export function getElementAttackFx(
     case "tho":
       return { id: "earthSpike", paletteKey: "earth" };
   }
+}
+
+export function getCritAttackFx(element: ElementType): { id: FxId; paletteKey: string } {
+  return { id: "critHit", paletteKey: element === "kim" ? "gold" : ELEMENT_PALETTE_KEY[element] };
+}
+
+export function getElementAttackFx(
+  element: ElementType,
+  isCrit: boolean
+): { id: FxId; paletteKey: string } {
+  if (isCrit) {
+    return getCritAttackFx(element);
+  }
+  return getNormalAttackFx(element);
 }
 
 export function getSkillFx(

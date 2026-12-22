@@ -4,7 +4,13 @@ import React, { useCallback, useEffect, useState } from "react";
 import { BookOpen, Sparkles, Swords } from "lucide-react";
 import type { PlayerSaveState } from "@/types/game";
 import { getSaveRepository } from "@/repositories";
-import { getNextDailyReward, getTodayKey, isDailyAvailable, syncRuntimeCreatures } from "@/lib/gameData";
+import {
+  countEvolvableCreatures,
+  getNextDailyReward,
+  getTodayKey,
+  isDailyAvailable,
+  syncRuntimeCreatures,
+} from "@/lib/gameData";
 import { sfx } from "@/lib/sfx";
 import { TopBar } from "@/components/TopBar";
 import { DailyModal } from "@/components/DailyModal";
@@ -131,15 +137,26 @@ export function GachaGameApp() {
   }
 
   const dailyReady = isDailyAvailable(save);
+  const evolvableCount = countEvolvableCreatures(save);
 
-  const tabs: Array<{ id: ActiveTab; label: string; icon: React.ReactNode }> = [
+  const tabs: Array<{
+    id: ActiveTab;
+    label: string;
+    icon: React.ReactNode;
+    badge?: number;
+  }> = [
     { id: "gacha", label: "Máy Gacha", icon: <Sparkles className="h-4 w-4" /> },
-    { id: "bestiary", label: "Bộ Sưu Tập", icon: <BookOpen className="h-4 w-4" /> },
+    {
+      id: "bestiary",
+      label: "Bộ Sưu Tập",
+      icon: <BookOpen className="h-4 w-4" />,
+      badge: evolvableCount > 0 ? evolvableCount : undefined,
+    },
     { id: "puzzle", label: "Ải Puzzle", icon: <Swords className="h-4 w-4" /> },
   ];
 
   return (
-    <div className="flex min-h-screen flex-col pb-20 sm:pb-8">
+    <div className="flex min-h-screen flex-col pb-20 sm:pb-2">
       <TopBar
         coins={save.coins}
         dailyAvailable={dailyReady}
@@ -153,7 +170,7 @@ export function GachaGameApp() {
       />
 
       {/* Desktop Tabs */}
-      <nav className="mx-auto mt-4 hidden w-full max-w-6xl px-5 sm:block">
+      <nav className="mx-auto mt-3 hidden w-full max-w-[1920px] px-3 sm:block sm:px-6 lg:px-8">
         <div className="grid grid-cols-3 gap-2 rounded-2xl border border-slate-800 bg-[#0b1227]/90 p-1.5">
           {tabs.map((tab) => {
             const active = activeTab === tab.id;
@@ -165,7 +182,7 @@ export function GachaGameApp() {
                   sfx.playClick();
                   setActiveTab(tab.id);
                 }}
-                className={`flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-extrabold transition ${
+                className={`relative flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-extrabold transition ${
                   active
                     ? "bg-gradient-to-r from-yellow-400/90 to-amber-400/90 text-slate-950 shadow-[0_0_16px_rgba(250,204,21,0.3)]"
                     : "text-slate-300 hover:bg-slate-800/80 hover:text-white"
@@ -173,6 +190,14 @@ export function GachaGameApp() {
               >
                 {tab.icon}
                 <span>{tab.label}</span>
+                {tab.badge && (
+                  <span
+                    title={`${tab.badge} chiến thú đủ mảnh tiến hóa!`}
+                    className="animate-evo-pulse inline-flex h-5 min-w-5 items-center justify-center rounded-full border border-emerald-200 bg-emerald-500 px-1.5 font-mono text-[10px] font-black text-slate-950 shadow-md"
+                  >
+                    ↑{tab.badge}
+                  </span>
+                )}
               </button>
             );
           })}
@@ -180,7 +205,7 @@ export function GachaGameApp() {
       </nav>
 
       {/* Main Content */}
-      <main className="mx-auto w-full max-w-6xl flex-1 px-3 py-4 sm:px-5 sm:py-5">
+      <main className="mx-auto flex w-full max-w-[1920px] flex-1 flex-col px-3 py-3 sm:px-6 sm:py-4 lg:px-8">
         {activeTab === "gacha" && (
           <GachaTab
             save={save}
@@ -217,12 +242,20 @@ export function GachaGameApp() {
                   sfx.playClick();
                   setActiveTab(tab.id);
                 }}
-                className={`flex flex-col items-center justify-center gap-1 rounded-xl py-2 text-[11px] font-extrabold transition ${
+                className={`relative flex flex-col items-center justify-center gap-1 rounded-xl py-2 text-[11px] font-extrabold transition ${
                   active
                     ? "bg-yellow-400/20 text-yellow-300 border border-yellow-400/50"
                     : "text-slate-400 border border-transparent"
                 }`}
               >
+                {tab.badge && (
+                  <span
+                    aria-label={`${tab.badge} chiến thú đủ mảnh tiến hóa`}
+                    className="animate-evo-pulse absolute right-3 top-1 inline-flex h-4 min-w-4 items-center justify-center rounded-full border border-emerald-100 bg-emerald-500 px-1 font-mono text-[9px] font-black text-slate-950"
+                  >
+                    ↑{tab.badge}
+                  </span>
+                )}
                 {tab.icon}
                 <span>{tab.label}</span>
               </button>

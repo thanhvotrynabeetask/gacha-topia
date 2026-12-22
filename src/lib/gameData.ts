@@ -68,6 +68,23 @@ export function getNextEvolutionShards(
   return null;
 }
 
+export function canCreatureEvolve(save: PlayerSaveState, creatureId: string): boolean {
+  const owned = save.creatures[creatureId];
+  if (!owned || owned.stage >= 3) return false;
+  const def = getCreatureById(creatureId);
+  if (!def) return false;
+  const req = getNextEvolutionShards(def, owned.stage);
+  return req !== null && owned.shards >= req;
+}
+
+export function getEvolvableCreatureIds(save: PlayerSaveState): string[] {
+  return Object.keys(save.creatures).filter((id) => canCreatureEvolve(save, id));
+}
+
+export function countEvolvableCreatures(save: PlayerSaveState): number {
+  return getEvolvableCreatureIds(save).length;
+}
+
 export function calcCreaturePower(creature: CreatureDef, stage: 1 | 2 | 3): number {
   const evo = getEvolutionStats(creature, stage);
   return Math.round(evo.hp * 0.55 + evo.atk * 3.1 + evo.spd * 1.4);
